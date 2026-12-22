@@ -3,17 +3,16 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files; keep this one short._
 
 ## Handoff
-- **Goal right now:** Capture the requirements, then plan the architecture.
-- **Last verified state:** Scaffold created 2026-12-23.
-- **Next action:** Gather requirements from the user into docs/REQUIREMENTS.md and docs/PROJECT_BRIEF.md.
-- **Blockers:** none
+- **Goal right now:** Recreate the site and improve About and Projects (see docs/PROJECT_BRIEF.md).
+- **Last verified state:** Route stubs scaffolded 2026-12-23; dependencies not installed, so lint, type check and build have not run.
+- **Next action:** Owner builds on Dec 23 at 06:00 IST: `npm install && npm run dev`.
+- **Blockers:** none (check Superset for the written brief and deadline).
 
 ## Board
 | ID | Task | Owner role | Owned paths | Status | Branch / result |
 |---|---|---|---|---|---|
-| T-001 | Requirements and brief | coordinator | docs/REQUIREMENTS.md, docs/PROJECT_BRIEF.md | todo | — |
-| T-002 | Research the stack options for the main technical choices | researcher → critic | docs/research/ | todo | — |
-| T-003 | Write the architecture ADR and the module ownership table | architect | docs/ARCHITECTURE.md, docs/decisions/, AGENTS.md#ownership (proposal) | todo | — |
+| T-001 | Scaffold route stubs and layout | frontend-dev | src/, configs, README.md | review | main |
+| T-002 | Improve About and Projects | owner | src/app/about, src/app/projects | todo | — |
 
 Status values: todo · in progress · review · done · blocked · pending user approval
 
