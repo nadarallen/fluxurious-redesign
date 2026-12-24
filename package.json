@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node -e \"console.log('no tests yet')\""
+    "test": "node --test tests/"
   },
   "dependencies": {
     "next": "^16.5.3",
