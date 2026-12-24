@@ -16,8 +16,8 @@ type Profile = {
 
 const HALF_WIDTH = 0.92;
 const HALF_DEPTH = 0.66;
-const HALF_HEIGHT = 0.12;
-const BEVEL = 0.055;
+const HALF_HEIGHT = 0.085;
+const BEVEL = 0.034;
 const CORNER_RADIUS = 0.17;
 const CORNER_SEGMENTS = 8;
 
@@ -166,6 +166,8 @@ function ring(outline: Point[], inset: number, z: number): Array<Point & { z: nu
       z,
       nx: point.nx,
       ny: point.ny,
+      cornerX: point.cornerX,
+      cornerY: point.cornerY,
     };
   });
 }

@@ -10,8 +10,14 @@ import {
   rotationZ,
   translation,
   type Mat4,
+  type Vec3,
 } from "./math";
 import { fragmentShader, vertexShader } from "./shaders";
+
+const EYE: Vec3 = [3.35, -4.8, 3.65];
+const TARGET: Vec3 = [0, 0, -0.04];
+const PLATE_GAP = 0.3;
+const GROUND = -0.6;
 
 type Uniforms = {
   model: WebGLUniformLocation;
@@ -21,6 +27,8 @@ type Uniforms = {
   gold: WebGLUniformLocation;
   sweep: WebGLUniformLocation;
   sweepPosition: WebGLUniformLocation;
+  opacity: WebGLUniformLocation;
+  covered: WebGLUniformLocation;
 };
 
 export type RenderState = {
@@ -78,6 +86,8 @@ export function createPlateRenderer(canvas: HTMLCanvasElement): PlateRenderer | 
     gl.enable(gl.CULL_FACE);
     gl.cullFace(gl.BACK);
     gl.frontFace(gl.CCW);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.clearColor(0, 0, 0, 0);
 
     let viewProjection = new Float32Array(16);
@@ -92,8 +102,11 @@ export function createPlateRenderer(canvas: HTMLCanvasElement): PlateRenderer | 
           canvas.height = pixelHeight;
         }
         gl.viewport(0, 0, pixelWidth, pixelHeight);
-        const projection = perspective((36 * Math.PI) / 180, pixelWidth / pixelHeight, 0.1, 40);
-        const view = lookAt([3.35, -4.8, 3.65], [0, 0, 0], [0, 0, 1]);
+        // Below a 1.15 aspect the width is the tight side, so widen the lens to keep the stack whole.
+        const aspect = pixelWidth / pixelHeight;
+        const lens = 2 * Math.atan(Math.tan((22 * Math.PI) / 360) * Math.max(1, 1.15 / aspect));
+        const projection = perspective(lens, aspect, 0.1, 40);
+        const view = lookAt(EYE, TARGET, [0, 0, 1]);
         viewProjection = multiplyMat4(projection, view);
       },
       render(state) {
@@ -110,20 +123,32 @@ export function createPlateRenderer(canvas: HTMLCanvasElement): PlateRenderer | 
         gl.useProgram(program);
         gl.bindVertexArray(vertexArray);
         gl.uniformMatrix4fv(uniforms.viewProjection, false, viewProjection);
-        gl.uniform3f(uniforms.cameraPosition, 3.35, -4.8, 3.65);
-        gl.uniform1f(uniforms.sweep, sweep);
+        gl.uniform3f(uniforms.cameraPosition, EYE[0], EYE[1], EYE[2]);
+        // Brightest halfway across, gone at both ends.
+        gl.uniform1f(uniforms.sweep, Math.sin(sweep * Math.PI));
         gl.uniform1f(uniforms.sweepPosition, -1.25 + sweep * 2.5);
+
+        const first = state.reducedMotion ? 1 : easeOutCubic(clamp(progress * 4, 0, 1));
+        const ground = multiplyMat4(rotationZ(stackTurn + state.spin), translation(0, 0, GROUND));
+        gl.depthMask(false);
+        gl.uniformMatrix4fv(uniforms.model, false, scaleXY(ground, 2.1));
+        gl.uniform1i(uniforms.plate, -1);
+        gl.uniform1f(uniforms.opacity, first);
+        gl.uniform1f(uniforms.gold, 0);
+        gl.uniform1f(uniforms.covered, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, geometry.vertexCount);
+        gl.depthMask(true);
 
         for (let plate = 0; plate < 4; plate += 1) {
           const arrival = state.reducedMotion ? 1 : clamp(progress * 4 - plate, 0, 1);
           if (arrival <= 0) continue;
 
           const settled = easeOutCubic(arrival);
-          const drop = (1 - settled) * 1.22;
+          const drop = (1 - settled) * 0.95;
           const dropRotation = (1 - settled) * 0.105;
           let model: Mat4 = multiplyMat4(
             stackModel,
-            translation(0, 0, (plate - 1.5) * 0.3 + drop),
+            translation(0, 0, (plate - 1.5) * PLATE_GAP + drop),
           );
           model = multiplyMat4(model, rotationY(dropRotation));
           model = multiplyMat4(model, rotationX(-dropRotation * 0.64));
@@ -131,7 +156,10 @@ export function createPlateRenderer(canvas: HTMLCanvasElement): PlateRenderer | 
 
           gl.uniformMatrix4fv(uniforms.model, false, model);
           gl.uniform1i(uniforms.plate, plate);
-          gl.uniform1f(uniforms.gold, settled);
+          gl.uniform1f(uniforms.gold, clamp((arrival - 0.35) / 0.65, 0, 1));
+          gl.uniform1f(uniforms.opacity, clamp(arrival / 0.3, 0, 1));
+          const above = state.reducedMotion ? 1 : clamp(progress * 4 - plate - 1, 0, 1);
+          gl.uniform1f(uniforms.covered, plate === 3 ? 0 : easeOutCubic(above));
           gl.drawArrays(gl.TRIANGLES, 0, geometry.vertexCount);
         }
 
@@ -154,6 +182,13 @@ export function createPlateRenderer(canvas: HTMLCanvasElement): PlateRenderer | 
   }
 }
 
+/** Scales a model's own x and y axes, leaving its position alone. */
+function scaleXY(matrix: Mat4, amount: number): Mat4 {
+  const result = new Float32Array(matrix);
+  for (let index = 0; index < 8; index += 1) result[index] *= amount;
+  return result;
+}
+
 function getUniforms(gl: WebGL2RenderingContext, program: WebGLProgram): Uniforms {
   return {
     model: requiredUniform(gl, program, "uModel"),
@@ -163,6 +198,8 @@ function getUniforms(gl: WebGL2RenderingContext, program: WebGLProgram): Uniform
     gold: requiredUniform(gl, program, "uGold"),
     sweep: requiredUniform(gl, program, "uSweep"),
     sweepPosition: requiredUniform(gl, program, "uSweepPosition"),
+    opacity: requiredUniform(gl, program, "uOpacity"),
+    covered: requiredUniform(gl, program, "uCovered"),
   };
 }
 

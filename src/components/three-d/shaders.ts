@@ -12,9 +12,9 @@ uniform mat4 uViewProjection;
 out vec3 vWorldPosition;
 out vec3 vNormal;
 out vec3 vTangent;
-out vec3 vBitangent;
 out vec2 vLocal;
 out float vBrushed;
+out float vHeight;
 
 void main() {
   vec4 worldPosition = uModel * vec4(aPosition, 1.0);
@@ -22,9 +22,9 @@ void main() {
   vWorldPosition = worldPosition.xyz;
   vNormal = normalize(modelRotation * aNormal);
   vTangent = normalize(modelRotation * vec3(1.0, 0.0, 0.0));
-  vBitangent = normalize(modelRotation * vec3(0.0, 1.0, 0.0));
   vLocal = aLocal;
   vBrushed = aBrushed;
+  vHeight = aPosition.z;
   gl_Position = uViewProjection * worldPosition;
 }`;
 
@@ -34,21 +34,22 @@ precision highp float;
 in vec3 vWorldPosition;
 in vec3 vNormal;
 in vec3 vTangent;
-in vec3 vBitangent;
 in vec2 vLocal;
 in float vBrushed;
+in float vHeight;
 
 uniform vec3 uCameraPosition;
 uniform int uPlate;
 uniform float uGold;
 uniform float uSweep;
 uniform float uSweepPosition;
+uniform float uOpacity;
+uniform float uCovered;
 
 out vec4 outColor;
 
-const float PI = 3.14159265359;
-const vec3 GOLD_F0 = vec3(1.0, 0.78, 0.38);
-const vec3 GOLD_BASE = vec3(0.72, 0.47, 0.14);
+// Deeper than measured gold, to match the page's gold once lit and tone mapped.
+const vec3 GOLD_F0 = vec3(1.0, 0.61, 0.17);
 
 float lineDistance(vec2 point, vec2 start, vec2 end) {
   vec2 segment = end - start;
@@ -63,9 +64,9 @@ float boxLine(vec2 point, vec2 center, vec2 halfSize) {
 
 float engraving(vec2 point) {
   if (uPlate == 0) {
-    vec2 grid = abs(fract((point + 1.0) * 13.0) - 0.5);
+    vec2 grid = abs(fract((point + 1.0) * 7.0) - 0.5);
     float line = min(grid.x, grid.y);
-    return 1.0 - smoothstep(0.018, 0.075, line);
+    return 1.0 - smoothstep(0.02, 0.06, line);
   }
   if (uPlate == 1) {
     float blocks = boxLine(point, vec2(-0.43, 0.22), vec2(0.28, 0.19));
@@ -90,71 +91,36 @@ float engraving(vec2 point) {
   return 1.0 - smoothstep(0.012, 0.03, abs(radius - 0.39));
 }
 
-// The room is evaluated in reflection space; roughness widens the softbox edges into a simple prefilter.
-float softbox(vec3 direction, vec3 center, vec3 axisLong, vec3 axisShort, float roughness, vec2 halfSize) {
-  float blur = 0.015 + roughness * 0.28;
-  float along = abs(dot(direction - center, axisLong));
-  float across = abs(dot(direction - center, axisShort));
-  return (1.0 - smoothstep(halfSize.x, halfSize.x + blur, along)) *
-         (1.0 - smoothstep(halfSize.y, halfSize.y + blur, across));
+// A photographer's room, written as light levels in reflection space. Polished metal only shows what
+// surrounds it, so the contrast between these panels is what makes the plates read as gold.
+// "side" runs left to right on screen and "up" is height. Roughness softens every edge.
+float studioLight(vec3 direction, float roughness) {
+  float side = dot(direction, vec3(0.8203, 0.5719, 0.0));
+  float up = direction.z;
+  float blur = 0.03 + roughness * 0.5;
+
+  // Upper room: a large window whose diagonal edge crosses the top faces.
+  float windowEdge = smoothstep(-0.16 - blur, 0.2 + blur, side * 0.75 + (up - 0.55) * 1.35);
+  float ceiling = mix(0.52, 0.98, windowEdge);
+  // A narrow second panel: the pale streak that foil shows when it is tilted.
+  float streak = side * 0.85 + (up - 0.55) * 0.9;
+  ceiling += 1.0 * exp(-pow((streak + 0.03) / (0.03 + blur * 0.35), 2.0));
+  ceiling += 0.9 * smoothstep(0.78 - blur, 0.96, up);
+
+  // Lower room: a pale floor, lit from the left, that the plate edges reflect.
+  float floorLight = mix(1.25, 0.42, smoothstep(-0.85, 0.85, side));
+  floorLight *= mix(0.62, 1.12, smoothstep(-0.85, -0.25, up));
+
+  float room = mix(floorLight, ceiling, smoothstep(-0.05 - blur * 0.5, 0.05 + blur * 0.5, up));
+  // A dark band at the horizon with a bright strip above it: the crisp line along each bevel.
+  room *= 1.0 - 0.72 * exp(-pow((up + 0.04) / (0.09 + blur * 0.5), 2.0));
+  room += 2.6 * exp(-pow((up - 0.24) / (0.05 + blur * 0.4), 2.0)) * smoothstep(0.75, -0.55, side);
+  return room;
 }
 
-vec3 studioEnvironment(vec3 direction, float roughness) {
-  vec3 sky = mix(vec3(0.82, 0.83, 0.84), vec3(1.0, 0.99, 0.96), smoothstep(-0.2, 0.8, direction.z));
-  vec3 floorBounce = vec3(0.56, 0.42, 0.23) * (1.0 - smoothstep(-0.25, 0.04, direction.z));
-  vec3 keyCenter = normalize(vec3(-0.38, -0.72, 0.58));
-  vec3 fillCenter = normalize(vec3(0.62, 0.28, 0.73));
-  vec3 keyLong = normalize(vec3(0.86, -0.46, 0.0));
-  vec3 keyShort = normalize(cross(keyCenter, keyLong));
-  vec3 fillLong = normalize(vec3(0.42, 0.9, 0.0));
-  vec3 fillShort = normalize(cross(fillCenter, fillLong));
-  float key = softbox(direction, keyCenter, keyLong, keyShort, roughness, vec2(0.79, 0.105));
-  float fill = softbox(direction, fillCenter, fillLong, fillShort, roughness, vec2(0.64, 0.095));
-  float darkStrip = smoothstep(0.985, 0.998, dot(direction, normalize(vec3(0.0, -0.96, 0.22))));
-  return max(sky + floorBounce + key * vec3(4.4, 4.0, 3.4) +
-    fill * vec3(2.3, 2.45, 2.65) - darkStrip * 0.48, vec3(0.015));
-}
-
-float distributionGGXAnisotropic(vec3 halfVector, vec3 normal, vec3 tangent, vec3 bitangent, float roughness, float brushed) {
-  float alpha = max(0.035, roughness * roughness);
-  float alphaX = alpha * mix(1.0, 2.3, brushed);
-  float alphaY = alpha * mix(1.0, 0.42, brushed);
-  float hT = dot(halfVector, tangent);
-  float hB = dot(halfVector, bitangent);
-  float hN = max(dot(halfVector, normal), 0.0);
-  float distributionTerm = (hT / alphaX) * (hT / alphaX) +
-                           (hB / alphaY) * (hB / alphaY) + hN * hN;
-  return 1.0 / max(PI * alphaX * alphaY * distributionTerm * distributionTerm, 0.0001);
-}
-
-float geometrySchlick(float nDotDirection, float roughness) {
-  float k = (roughness + 1.0) * (roughness + 1.0) / 8.0;
-  return nDotDirection / max(nDotDirection * (1.0 - k) + k, 0.0001);
-}
-
-vec3 fresnelSchlick(float cosine, vec3 f0) {
-  return f0 + (1.0 - f0) * pow(1.0 - clamp(cosine, 0.0, 1.0), 5.0);
-}
-
-vec3 directSoftbox(vec3 lightDirection, vec3 radiance, vec3 normal, vec3 viewDirection,
-                   vec3 tangent, vec3 bitangent, vec3 baseColor, vec3 f0,
-                   float metallic, float roughness, float brushed) {
-  float nDotL = max(dot(normal, lightDirection), 0.0);
-  float nDotV = max(dot(normal, viewDirection), 0.001);
-  if (nDotL <= 0.0) return vec3(0.0);
-  vec3 halfVector = normalize(lightDirection + viewDirection);
-  float nDotH = max(dot(normal, halfVector), 0.0);
-  float vDotH = max(dot(viewDirection, halfVector), 0.0);
-  float distribution = distributionGGXAnisotropic(halfVector, normal, tangent, bitangent, roughness, brushed);
-  float geometry = geometrySchlick(nDotV, roughness) * geometrySchlick(nDotL, roughness);
-  vec3 fresnel = fresnelSchlick(vDotH, f0);
-  vec3 specular = distribution * geometry * fresnel / max(4.0 * nDotV * nDotL, 0.001);
-  vec3 diffuse = (1.0 - metallic) * baseColor / PI;
-  return (diffuse + specular) * radiance * nDotL;
-}
-
-vec3 acesToneMap(vec3 color) {
-  return clamp((color * (2.51 * color + 0.03)) / (color * (2.43 * color + 0.59) + 0.14), 0.0, 1.0);
+vec3 toneMap(vec3 color) {
+  // Rolls off highlights per channel while keeping mid-tone gold saturated.
+  return color * (1.0 + color / 5.2) / (1.0 + color * 0.86);
 }
 
 vec3 linearToSrgb(vec3 color) {
@@ -164,47 +130,56 @@ vec3 linearToSrgb(vec3 color) {
 }
 
 void main() {
+  if (uPlate < 0) {
+    // The ground plane reuses the slab's top face, scaled up, as a soft contact shadow.
+    if (vBrushed > 0.5 || vNormal.z < 0.5) discard;
+    vec2 edge = abs(vLocal) - vec2(0.36, 0.22);
+    float away = length(max(edge, 0.0)) + min(max(edge.x, edge.y), 0.0);
+    float shade = (1.0 - smoothstep(-0.12, 0.36, away)) * 0.34 * uOpacity;
+    outColor = vec4(vec3(0.36, 0.23, 0.07) * shade, shade);
+    return;
+  }
+
   vec3 normal = normalize(vNormal);
   vec3 tangent = normalize(vTangent - normal * dot(vTangent, normal));
   vec3 bitangent = normalize(cross(normal, tangent));
   float groove = 0.0;
-  float roughness = mix(0.23, 0.2, uGold);
+  float roughness = mix(0.34, 0.1, uGold);
+  float occlusion = 1.0;
 
   if (vBrushed < 0.5) {
-    vec2 texel = vec2(0.0025, 0.0025);
+    const float texel = 0.004;
     groove = engraving(vLocal);
-    float slopeX = engraving(vLocal + vec2(texel.x, 0.0)) - engraving(vLocal - vec2(texel.x, 0.0));
-    float slopeY = engraving(vLocal + vec2(0.0, texel.y)) - engraving(vLocal - vec2(0.0, texel.y));
-    normal = normalize(normal - tangent * slopeX * 0.12 - bitangent * slopeY * 0.12);
-    roughness += groove * 0.14;
+    float slopeX = engraving(vLocal + vec2(texel, 0.0)) - engraving(vLocal - vec2(texel, 0.0));
+    float slopeY = engraving(vLocal + vec2(0.0, texel)) - engraving(vLocal - vec2(0.0, texel));
+    normal = normalize(normal - tangent * slopeX * 0.3 - bitangent * slopeY * 0.3);
+    roughness += groove * 0.2;
+    occlusion -= groove * 0.38;
+    // Plates above keep some light off the ones below.
+    occlusion *= mix(1.0, 0.72, uCovered);
   } else {
-    float brushGrain = sin(vLocal.x * 880.0 + sin(vLocal.y * 17.0) * 1.8);
-    normal = normalize(normal + tangent * brushGrain * 0.002);
-    roughness += 0.045 * (0.5 + 0.5 * brushGrain);
+    // Brushed edge: fine horizontal streaks that catch the light unevenly.
+    float grain = sin(vHeight * 520.0) * 0.5 + sin(vHeight * 1270.0 + 1.7) * 0.5;
+    normal = normalize(normal + vec3(0.0, 0.0, 1.0) * grain * 0.022);
+    roughness += 0.12;
+    occlusion *= mix(1.0, 0.8, uCovered * smoothstep(0.0, 0.08, vHeight));
   }
 
   vec3 viewDirection = normalize(uCameraPosition - vWorldPosition);
-  vec3 f0 = mix(vec3(0.04), GOLD_F0, uGold);
-  vec3 baseColor = mix(vec3(0.965, 0.958, 0.94), GOLD_BASE, uGold);
-  float metallic = uGold * 0.98;
-  roughness = clamp(roughness, 0.12, 0.65);
-  float nDotV = max(dot(normal, viewDirection), 0.0);
-  vec3 fresnel = fresnelSchlick(nDotV, f0);
-  vec3 diffuseEnvironment = studioEnvironment(normal, 1.0);
-  vec3 specularEnvironment = studioEnvironment(reflect(-viewDirection, normal), roughness);
-  vec3 color = diffuseEnvironment * baseColor * (1.0 - metallic) * 0.58;
-  color += specularEnvironment * fresnel * (0.66 + 0.34 * (1.0 - roughness));
+  float facing = max(dot(normal, viewDirection), 0.0);
+  float reflected = studioLight(reflect(-viewDirection, normal), roughness);
+  vec3 goldFresnel = GOLD_F0 + (vec3(1.0, 0.9, 0.68) - GOLD_F0) * pow(1.0 - facing, 5.0);
+  // Bright reflections drift from saturated gold to the pale champagne of foil, never to lemon.
+  goldFresnel = mix(goldFresnel, vec3(0.98, 0.8, 0.5), smoothstep(0.75, 2.2, reflected) * 0.85);
+  vec3 gold = goldFresnel * reflected;
 
-  vec3 keyDirection = normalize(vec3(-0.48, -0.38, 0.79));
-  vec3 fillDirection = normalize(vec3(0.58, 0.36, 0.73));
-  color += directSoftbox(keyDirection, vec3(0.035, 0.031, 0.026), normal, viewDirection,
-    tangent, bitangent, baseColor, f0, metallic, roughness, vBrushed);
-  color += directSoftbox(fillDirection, vec3(0.022, 0.024, 0.027), normal, viewDirection,
-    tangent, bitangent, baseColor, f0, metallic, roughness, vBrushed);
+  float daylight = 0.62 + 0.3 * max(normal.z, 0.0) - 0.2 * dot(normal, vec3(0.8203, 0.5719, 0.0));
+  float gloss = 0.04 + 0.5 * pow(1.0 - facing, 5.0);
+  vec3 porcelain = vec3(1.0, 0.975, 0.93) * daylight * 1.5 + reflected * gloss;
 
-  float sweepBand = exp(-pow((vLocal.x - uSweepPosition) * 3.4, 2.0));
-  color += vec3(1.0, 0.79, 0.43) * sweepBand * uSweep * (1.0 - vBrushed) * 0.42;
-  color = linearToSrgb(acesToneMap(color));
-  float alpha = 1.0;
-  outColor = vec4(color * alpha, alpha);
+  vec3 color = mix(porcelain, gold, uGold) * occlusion;
+  // The finishing light passes once and leaves nothing behind.
+  float band = exp(-pow((vLocal.x + vLocal.y * 0.35 - uSweepPosition) * 4.2, 2.0));
+  color += vec3(1.0, 0.8, 0.44) * band * uSweep * 1.3;
+  outColor = vec4(linearToSrgb(clamp(toneMap(color), 0.0, 1.0)) * uOpacity, uOpacity);
 }`;

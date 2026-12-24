@@ -76,3 +76,19 @@ Container 76rem. Sections 72px on phones, 128px on desktop. Buttons are pills, 4
 ## Rules that never change
 
 The notice bar with "Assignment redesign by Allen, not the official Fluxurious Tech site" stays visible on every page. The form sends nothing and says so. Samples and placeholders are labelled. No images or logos from the live site.
+
+## 3D
+
+Depth is used in three places and nowhere else.
+
+| Piece | How it is built | Where |
+|---|---|---|
+| Gold plates | `GoldPlates3D`, raw WebGL2, no package | Home hero and sprint stage, About "How we work" |
+| Tilting scenes | CSS 3D transforms, at most 7 degrees | Projects cards, case study scene, pricing plans (4 degrees) |
+| Project reel | CSS 3D transforms, at most 14 degrees | Home |
+
+- The plates mean something: one plate is one week of the sprint. They land white and turn gold as the week is finished.
+- `GoldPlates3D` takes its size from `className`, so always give it a height. `progressRef` runs from 0 to 1; without it the finished stack is shown.
+- It draws only when something changes and only while it is near the screen. It starts after the page is idle.
+- Every 3D piece has a flat version: an SVG when WebGL2 or JavaScript is missing, and a still view under reduced motion.
+- Tilt follows fine pointers only. Touch and keyboard focus never move a card.

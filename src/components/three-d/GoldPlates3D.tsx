@@ -26,7 +26,6 @@ type IdleWindow = Window & {
   cancelIdleCallback?: (handle: number) => void;
 };
 
-const GOLDEN_RATIO = 1.25;
 const MAX_LEAN = (10 * Math.PI) / 180;
 
 export function GoldPlates3D({
@@ -38,11 +37,12 @@ export function GoldPlates3D({
 }: GoldPlates3DProps) {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const fallbackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const wrapper = wrapperRef.current;
-    const canvas = canvasRef.current;
-    if (!wrapper || !canvas) return;
+    if (!wrapperRef.current || !canvasRef.current) return;
+    const wrapper: HTMLDivElement = wrapperRef.current;
+    const canvas: HTMLCanvasElement = canvasRef.current;
 
     const idleWindow = window as IdleWindow;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -64,8 +64,8 @@ export function GoldPlates3D({
     let height = 0;
     let pixelRatio = 1;
     let lastFrameTime = 0;
-    let lastRenderedProgress = Number.NaN;
     let firstGoodFrame = false;
+    let settleFrames = 0;
 
     let targetLeanX = 0;
     let targetLeanY = 0;
@@ -80,6 +80,11 @@ export function GoldPlates3D({
     let previousPointerTime = 0;
 
     const clampLeanTarget = (value: number) => clamp(value, -MAX_LEAN, MAX_LEAN);
+
+    function showCanvas(visible: boolean): void {
+      canvas.style.opacity = visible ? "1" : "0";
+      if (fallbackRef.current) fallbackRef.current.style.visibility = visible ? "hidden" : "visible";
+    }
 
     function cancelFrame(): void {
       if (frameHandle) {
@@ -150,13 +155,13 @@ export function GoldPlates3D({
         failRenderer();
         return;
       }
-      lastRenderedProgress = progress;
 
       if (!firstGoodFrame) {
         firstGoodFrame = true;
-        canvas.style.opacity = "1";
+        showCanvas(true);
       }
-      if (shouldAnimate()) scheduleFrame();
+      if (settleFrames > 0) settleFrames -= 1;
+      if (shouldAnimate() || settleFrames > 0) scheduleFrame();
     }
 
     function failRenderer(): void {
@@ -164,7 +169,7 @@ export function GoldPlates3D({
       renderer?.dispose();
       renderer = null;
       cancelFrame();
-      canvas.style.opacity = "0";
+      showCanvas(false);
     }
 
     function readProgress(): number {
@@ -212,7 +217,7 @@ export function GoldPlates3D({
         scheduleFrame();
       } catch {
         failed = true;
-        canvas.style.opacity = "0";
+        showCanvas(false);
       }
     }
 
@@ -229,7 +234,9 @@ export function GoldPlates3D({
 
     function onScroll(): void {
       if (!intersectionObserver) updateProximity();
-      if (nearViewport && pageVisible && progressRef && readProgress() !== lastRenderedProgress) {
+      if (nearViewport && pageVisible && progressRef && !reducedMotion) {
+        // The stage may write progress after this event, so keep reading for a few frames.
+        settleFrames = 4;
         scheduleFrame();
       }
     }
@@ -316,7 +323,7 @@ export function GoldPlates3D({
       renderer = null;
       cancelIdleStart();
       cancelFrame();
-      canvas.style.opacity = "0";
+      showCanvas(false);
       firstGoodFrame = false;
     }
 
@@ -326,7 +333,6 @@ export function GoldPlates3D({
       if (nearViewport && pageVisible) startWhenIdle();
     }
 
-    canvas.style.opacity = "0";
     canvas.style.transition = reducedMotion ? "none" : "opacity 220ms ease-out";
     updateSize();
 
@@ -348,12 +354,8 @@ export function GoldPlates3D({
       intersectionObserver.observe(wrapper);
     }
 
-    if ("ResizeObserver" in window) {
-      resizeObserver = new ResizeObserver(updateSize);
-      resizeObserver.observe(wrapper);
-    } else {
-      window.addEventListener("resize", updateSize, { passive: true });
-    }
+    resizeObserver = new ResizeObserver(updateSize);
+    resizeObserver.observe(wrapper);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibilityChange);
@@ -376,7 +378,6 @@ export function GoldPlates3D({
       intersectionObserver?.disconnect();
       resizeObserver?.disconnect();
       renderer?.dispose();
-      window.removeEventListener("resize", updateSize);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       motionPreference.removeEventListener("change", onMotionPreferenceChange);
@@ -399,16 +400,10 @@ export function GoldPlates3D({
       aria-label={label}
       style={{
         position: "relative",
-        width: "100%",
-        maxWidth: "560px",
-        minHeight: "280px",
-        maxHeight: "480px",
-        aspectRatio: `${GOLDEN_RATIO} / 1`,
-        overflow: "hidden",
         touchAction: "pan-y",
       }}
     >
-      <div style={{ position: "absolute", inset: 0 }}>{fallback}</div>
+      <div ref={fallbackRef} style={{ position: "absolute", inset: 0 }}>{fallback}</div>
       <canvas
         ref={canvasRef}
         aria-hidden="true"
@@ -420,8 +415,6 @@ export function GoldPlates3D({
           width: "100%",
           height: "100%",
           opacity: 0,
-          background:
-            "radial-gradient(ellipse at 50% 81%, rgb(60 42 8 / 0.17) 0%, rgb(60 42 8 / 0.08) 25%, transparent 58%)",
         }}
       />
     </div>

@@ -1,5 +1,5 @@
 export type Vec3 = readonly [number, number, number];
-export type Mat4 = Float32Array;
+export type Mat4 = Float32Array<ArrayBuffer>;
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
