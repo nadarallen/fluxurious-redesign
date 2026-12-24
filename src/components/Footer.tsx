@@ -84,7 +84,7 @@ export default function Footer() {
               <li>
                 <a
                   href={contact.phone.href}
-                  className="inline-block py-1 hover:text-white hover:underline underline-offset-4"
+                  className="inline-block max-w-full py-1 wrap-anywhere hover:text-white hover:underline underline-offset-4"
                 >
                   {contact.phone.label}
                 </a>
@@ -92,7 +92,7 @@ export default function Footer() {
               <li>
                 <a
                   href={contact.email.href}
-                  className="inline-block py-1 hover:text-white hover:underline underline-offset-4"
+                  className="inline-block max-w-full py-1 wrap-anywhere hover:text-white hover:underline underline-offset-4"
                 >
                   {contact.email.label}
                 </a>
@@ -102,7 +102,7 @@ export default function Footer() {
                   href={contact.whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-1 hover:text-white hover:underline underline-offset-4"
+                  className="inline-block max-w-full py-1 wrap-anywhere hover:text-white hover:underline underline-offset-4"
                 >
                   {contact.whatsapp.label}
                   <span className="sr-only"> (opens in a new tab)</span>

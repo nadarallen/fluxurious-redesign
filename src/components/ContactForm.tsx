@@ -37,7 +37,7 @@ export function ContactForm() {
     }
 
     if (!details.trim()) {
-      nextErrors.details = "Please share a few details about your project.";
+      nextErrors.details = "Please add some project details.";
     }
 
     setErrors(nextErrors);

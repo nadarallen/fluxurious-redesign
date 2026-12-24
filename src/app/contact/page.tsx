@@ -59,7 +59,7 @@ export default function ContactPage() {
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="inline-flex min-h-11 items-center gap-3 text-white hover:underline underline-offset-4"
+                    className="inline-flex min-h-11 max-w-full items-center gap-3 text-white hover:underline underline-offset-4"
                   >
                     <svg
                       aria-hidden="true"
@@ -93,7 +93,7 @@ export default function ContactPage() {
                         />
                       )}
                     </svg>
-                    <span>
+                    <span className="min-w-0 wrap-anywhere">
                       {item.label}
                       {item.icon === "whatsapp" && (
                         <span className="sr-only"> (opens in a new tab)</span>

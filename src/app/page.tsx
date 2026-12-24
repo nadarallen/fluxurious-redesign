@@ -92,9 +92,9 @@ function SprintPlanIllustration() {
       aria-hidden="true"
       className="rounded-2xl border border-line bg-panel p-5"
     >
-      <h2 className="font-display text-lg font-semibold text-white">
+      <p className="font-display text-lg font-semibold text-white">
         4-week sprint plan
-      </h2>
+      </p>
       <ol className="mt-4 space-y-4">
         {roadmap.map((step) => (
           <li key={step.week}>

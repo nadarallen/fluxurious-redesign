@@ -77,3 +77,37 @@ test("every page says it is not affiliated and loads no raster images", () => {
     assert.doesNotMatch(body(html), /<img|\.(png|jpe?g|webp|avif)/i, name);
   }
 });
+
+test("every page shows the assignment banner and tells search engines to stay away", () => {
+  for (const [name, html] of Object.entries(pages)) {
+    assert.match(
+      text(html),
+      /Assignment redesign by Allen, not the official Fluxurious Tech site/,
+      name,
+    );
+    assert.match(html, /<meta name="robots" content="noindex, nofollow"/, name);
+  }
+  const routes = readFileSync(new URL("../../routes-manifest.json", root), "utf8");
+  assert.match(routes, /X-Robots-Tag",\s*"value":\s*"noindex, nofollow"/i);
+});
+
+test("contact links match the ones on the studio's live site", () => {
+  const expected = [
+    "https://wa.me/918591903004?text=Hi%20Fluxurious%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20new%20project.",
+    "mailto:fluxurioustech@gmail.com",
+    "tel:+918591903004",
+  ];
+  for (const [name, html] of Object.entries(pages)) {
+    const found = [...body(html).matchAll(/href="((?:tel:|mailto:|https?:\/\/)[^"]*)"/g)];
+    assert.deepEqual([...new Set(found.map((m) => m[1]))].sort(), expected, name);
+  }
+});
+
+test("the contact form has nowhere to send data", () => {
+  const form = body(pages.contact).match(/<form[^>]*>/)[0];
+  assert.doesNotMatch(form, /action=|method=/);
+  assert.match(text(pages.contact), /nothing you type here is sent or saved/);
+  const source = readFileSync(new URL("../src/components/ContactForm.tsx", import.meta.url), "utf8");
+  assert.match(source, /preventDefault/);
+  assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|sendBeacon|axios|WebSocket|localStorage/);
+});
