@@ -33,11 +33,19 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileTop, setMobileTop] = useState(0);
+  const [lastPathname, setLastPathname] = useState(pathname);
   const headerRef = useRef<HTMLElement>(null);
   const servicesRef = useRef<HTMLLIElement>(null);
   const servicesButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
+
+  // Close both menus on any route change, including the browser's back button.
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setServicesOpen(false);
+    setMenuOpen(false);
+  }
 
   const closeMenu = useCallback((returnFocus = false) => {
     setMenuOpen(false);
@@ -50,11 +58,6 @@ export default function Navbar() {
     window.addEventListener("scroll", updateScroll, { passive: true });
     return () => window.removeEventListener("scroll", updateScroll);
   }, []);
-
-  useEffect(() => {
-    setServicesOpen(false);
-    closeMenu();
-  }, [pathname, closeMenu]);
 
   useEffect(() => {
     if (!servicesOpen) return;
@@ -134,11 +137,14 @@ export default function Navbar() {
       <div className="w-full bg-gold px-4 py-1.5 text-center text-[13px] font-semibold text-white sm:text-sm">
         <p>Assignment redesign by Allen, not the official Fluxurious Tech site</p>
       </div>
+      <div
+        className={`border-b bg-canvas/92 backdrop-blur-md transition-colors ${
+          scrolled ? "border-line" : "border-transparent"
+        }`}
+      >
       <nav
         aria-label="Main"
-        className={`relative mx-auto flex max-w-[76rem] items-center justify-between gap-4 border-b px-5 py-4 backdrop-blur-md transition-colors sm:px-8 ${
-          scrolled ? "border-line bg-canvas/92" : "border-transparent bg-canvas/92"
-        }`}
+        className="relative mx-auto flex max-w-[76rem] items-center justify-between gap-4 px-5 py-4 sm:px-8"
       >
         <Link
           href="/"
@@ -202,6 +208,7 @@ export default function Navbar() {
                   <Link
                     key={service.slug}
                     href={`/services#${service.slug}`}
+                    onClick={() => setServicesOpen(false)}
                     className="group flex min-h-16 items-start gap-3 rounded-xl p-3 hover:bg-paper focus-visible:bg-paper"
                   >
                     <Icon
@@ -221,6 +228,7 @@ export default function Navbar() {
               </div>
               <Link
                 href="/services"
+                onClick={() => setServicesOpen(false)}
                 className="mt-4 inline-flex min-h-11 items-center border-t border-line pt-3 font-semibold text-gold hover:underline underline-offset-4"
               >
                 All services
@@ -259,6 +267,7 @@ export default function Navbar() {
           {menuOpen ? "Close" : "Menu"}
         </button>
       </nav>
+      </div>
 
       {menuOpen && (
         <div
