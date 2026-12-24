@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navLinks = [
   { href: "/about", label: "About Us" },
@@ -14,12 +14,14 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -71,10 +73,10 @@ export default function Navbar() {
         </ul>
 
         <button
+          ref={menuButtonRef}
           type="button"
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((prev) => !prev)}
           className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line bg-panel px-3 text-sm font-medium text-white md:hidden"
         >
@@ -97,7 +99,7 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={`block rounded-xl px-3 py-2.5 text-sm font-medium ${
+                    className={`flex min-h-11 items-center rounded-xl px-3 py-2.5 text-sm font-medium ${
                       isActive
                         ? "bg-panel text-white"
                         : "text-muted hover:bg-panel hover:text-white"
