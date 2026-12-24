@@ -13,7 +13,7 @@ Before is the live site as measured on 24 December 2026. After is this repo's pr
 | Projects | 6 one-line cards | 8 case studies with search, filters and detail pages | Shows results, not only names |
 | Pricing | "Transparent", no prices | 3 sample prices and an estimator | Visitors can qualify themselves |
 | axe violations | On 6 of 6 pages | None on the 7 pages checked | Usable by more people |
-| Page weight, Home | 11,432 KB | 521 KiB on a phone | Quicker on mobile data |
+| Page weight, Home | 11,432 KB | 449 KiB on a phone | Quicker on mobile data |
 
 The business impact column is a reasoned expectation, not a measured result. Page weights are comparable. Load times are not: the live site was measured over the internet and this build on the same machine.
 
@@ -27,12 +27,17 @@ Phone profile, on a laptop with built-in graphics. Live scores are from the same
 |---|---|---|---|---|
 | Home | 53 | 95 | 94 | 100 |
 | About | 70 | 99 | 98 | 100 |
-| Services | 53 | 97 | 98 | 100 |
-| Projects | 66 | 84 | 98 | 100 |
-| Pricing | 64 | 89 | 98 | 100 |
+| Services | 53 | 96 | 98 | 100 |
+| Projects | 66 | 93 | 98 | 100 |
+| Pricing | 64 | 95 | 98 | 100 |
 | Contact | 64 | 97 | 98 | 100 |
 
-Performance moves by several points between runs. The redesign scores 60 to 63 for SEO because it deliberately tells search engines to stay away. On the desktop profile Home scores 84, because its 3D starts at once there.
+| Page weight on a phone | Live | Redesign |
+|---|---|---|
+| Home | 11,432 KB | 449 KiB |
+| Projects | 20,465 KB | 378 KiB |
+
+Performance moves by several points between runs. The redesign scores 60 to 63 for SEO because it deliberately tells search engines to stay away. On the desktop profile Home scores 99 and Contact 100. Redesign scores are for `04513f8`.
 
 ## Tools
 
@@ -40,7 +45,7 @@ Performance moves by several points between runs. The redesign scores 60 to 63 f
 |---|---|
 | axe 4.12, Chrome, curl | Audit of the live site, checks on this build |
 | Lighthouse 13.9.1 | Speed, page weight and accessibility on both sites |
-| `npm test` | 11 checks on the built pages |
+| `npm test` | 13 checks on the built pages |
 | Code0 | Not used yet: its agents run only inside the IDE, signed in to the owner's account |
 
 The Skill column names the design or engineering skill whose guidance shaped each change. For the first rows it was filled in afterwards.
