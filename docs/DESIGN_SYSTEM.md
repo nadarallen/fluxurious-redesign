@@ -17,7 +17,7 @@ Sources: the live site's look; UI UX Pro Max (`trust-authority-conversion` page 
 | `brand` | #a855f7 | decoration only, never under white text | - |
 | `brand-deep` / `brand-hover` | #7e22ce / #6b21a8 | primary button, white text | over 6:1 |
 
-One accent. Color never carries meaning alone: selected filters also change weight and show a check mark.
+One accent. Color never carries meaning alone: the selected filter also shows a check mark.
 
 ## Type (Syne display, Plus Jakarta Sans body)
 | Class | Size | Use |
@@ -25,6 +25,7 @@ One accent. Color never carries meaning alone: selected filters also change weig
 | `type-hero` | clamp(2.25rem, 6vw, 3.75rem), line-height 1.08 | h1 |
 | `type-title` | clamp(1.75rem, 4vw, 2.5rem), 1.15 | h2 |
 | `type-card` | 1.25rem, 1.3 | h3 |
+| `type-figure` | clamp(1.75rem, 3vw, 2.25rem), 1.15, body font | stats and prices |
 | `type-lead` | clamp(1.0625rem, 1.6vw, 1.25rem), 1.6 | intros |
 | body | 1rem, 1.65 | text |
 | `type-label` | 0.875rem, 600 | labels, chips |
@@ -32,7 +33,7 @@ One accent. Color never carries meaning alone: selected filters also change weig
 Headings use `text-wrap: balance`. Text blocks stop at 65ch. Nothing is smaller than 14px.
 
 ## Space and shape
-4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96. Section padding 64px mobile, 96px desktop. Card padding 24px. Container 72rem with 16px (mobile) or 24px gutters. Radius: 16px cards, 12px controls, full for chips.
+4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96. Section padding 48px mobile, 64px desktop. Card padding 24px. Container 72rem with 16px (mobile) or 24px gutters. Radius: 16px cards, 12px controls, full for chips.
 
 ## Components
 Section, PageHero, ButtonLink, Card, Chip, StatCard, ProjectCard, ProjectVisual, SprintTimeline, CtaBand, Breadcrumbs.
@@ -43,7 +44,7 @@ Section, PageHero, ButtonLink, Card, Chip, StatCard, ProjectCard, ProjectVisual,
 - **Empty state:** says why it is empty and offers one action.
 
 ## Motion
-150ms for hover, 200ms for enter. Only `transform` and `opacity`. Nothing is hidden until scroll. Under `prefers-reduced-motion`, all of it is off.
+150ms for hover, 200ms for cards after a filter change. Only `transform` and `opacity`. Nothing is hidden until scroll. Under `prefers-reduced-motion`, all of it is off.
 
 ## Breakpoints
 Designed at 360px first; checked at 360, 768, 1024 and 1440.

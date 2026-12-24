@@ -1,36 +1,57 @@
-# Assignment redesign of fluxurioustech.com (not affiliated)
+# Fluxurious Tech redesign (assignment)
 
-## Brief
-Recreate the site and improve any two pages. The written brief and deadline were not in
-the email; they may be on Superset (check there).
+A rebuild of fluxurioustech.com with improved About and Projects pages. It is an assignment and is not affiliated with the studio. Team, testimonials, case-study results and prices are placeholders, labelled as such on the page.
 
-## Plan
-- **About:** team, story, values, process, and a fix for the "7 Days average delivery"
-  stat that clashes with "4-week sprints".
-- **Projects:** case-study cards (problem, result, stack, timeline) and a list matching
-  the home page.
-- **Pricing:** backup page if one of the two changes.
+## Run it
 
-## Assets
-Placeholders only. No copied logos, images or text.
-
-## Run
 Requires Node.js 20.9 or newer.
 
 ```sh
-npm install && npm run dev
+npm install
+npm run dev
 ```
 
-Then open http://localhost:3000. Production build: `npm run build`, then `npm start`.
-Lint: `npm run lint`. There are no tests yet.
+Open http://localhost:3000. For the production version run `npm run build`, then `npm start`. After a build, `npm test` checks the finished pages and `npm run lint` checks the code.
 
-## Routes
-| Route | Page |
+## What I improved and why
+
+The measured before and after for each item is in [docs/REDESIGN_LOG.md](docs/REDESIGN_LOG.md).
+
+### About
+
+| Before | Now | Why |
+|---|---|---|
+| "7 Days average delivery" next to 4-week sprints elsewhere | 4 weeks, 4 demos, 1 lead, 100% ownership | One promise that matches the rest of the site |
+| A heading, a quote and four stats | Story, what the studio doesn't do, weekly process, values and team | Visitors come to About to learn who does the work and how |
+| No next step | Start a project, See our work and See pricing | A convinced reader can act straight away |
+
+### Projects
+
+| Before | Now | Why |
+|---|---|---|
+| Six one-line cards | Eight case studies with problem, build, stack, timeline and result | Shows what changed for the client |
+| No filters | Filters with counts, a shareable address and a helpful empty state | People can find work like theirs and send it on |
+| No detail pages | One page per project at `/projects/<name>` | Interested visitors can go deeper |
+| Home and Projects listed different projects | Both read the same list | No dead ends |
+
+### Other pages
+
+- **Home:** the headline now says 4-week sprints instead of "MVPs Built in 1 Week", which the roadmap contradicted.
+- **Services:** each service names what you receive at the end, so the eight cards are easier to compare.
+- **Pricing:** shows starting prices and what changes them. The old page said "Transparent" but had no prices.
+- **Contact:** labelled fields, an error beside each field and a clear note that this demo sends nothing.
+
+### Every page
+
+- One design system for type, spacing, color and components: [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
+- No axe violations on the seven pages checked, visible keyboard focus, and no sideways scroll at 360 px or with text at 200%.
+- All content is in the HTML, with no text hidden until you scroll and no image files.
+
+## Pages
+
+| Address | Page |
 |---|---|
 | `/` | Home |
-| `/about` | About Us (chosen for redesign) |
-| `/services` | Services |
-| `/projects` | Projects (chosen for redesign) |
-| `/projects/[slug]` | Project detail |
-| `/pricing` | Pricing (backup) |
-| `/contact` | Contact Us |
+| `/about` | About (improved) |
+| `/projects` and `/projects/<name>` | Projects (improved) |
+| `/services`, `/pricing`, `/contact` | Services, Pricing, Contact |

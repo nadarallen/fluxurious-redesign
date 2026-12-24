@@ -1,30 +1,25 @@
-# Project context — fluxurious-redesign
+# Project context: fluxurious-redesign
 
-The concise, always-current knowledge base for agents. **Keep it ≤ 80 lines.** Read it before
-exploring code; update it in the same change that alters what it describes. Details belong in
-`docs/ARCHITECTURE.md`, `docs/API_CONTRACTS.md` and `docs/decisions/`; link, don't copy.
-
-_Last reviewed: 2026-12-23 at commit `<sha>`_
+Keep this under 80 lines and update it with the change that alters it.
 
 ## Purpose
-_One or two sentences: what this project does and for whom._
+Assignment: rebuild fluxurioustech.com and improve About and Projects. Not affiliated. Local only: no push or deploy without the owner's OK.
 
 ## Architecture
-_Main components and how they talk to each other (3–8 bullets). Entry points with paths._
-
-## Stack and key dependencies
-_Language/runtime versions, frameworks, and every dependency that shapes the design (why it's here)._
+- Next.js App Router, every page prerendered. Pages are in `src/app`, shared components in `src/components`.
+- `src/data/projects.ts` is the only project list; Home, Projects and the detail pages read it.
+- `src/data/site.ts` holds `SPRINT_WEEKS` and the roadmap; About, Pricing and the cards use them.
+- Client components: `Navbar`, `ProjectFilter`, `ContactForm`. Everything else is a server component.
 
 ## Conventions
-_Layout, naming, error handling, logging, testing style, commit style: only what differs from defaults._
+- Follow `docs/DESIGN_SYSTEM.md`: tokens and `type-*` classes, no raw colors in components.
+- No image files. Pictures are inline SVG or CSS.
+- Placeholders (team, quotes, results, prices) must stay labelled.
 
 ## Commands
-- Setup: `npm ci`
-- Test: `npm test`
-- All checks: `~/Projects/.workspace/quality/quality.sh .`
-
-## Important decisions
-_One line per accepted ADR: `NNNN — decision — why`._
+- `npm run lint`, `npx tsc --noEmit`, `npm run build`, then `npm test` (reads `.next`, so build first).
 
 ## Known pitfalls
-_Things that have bitten agents before (flaky tests, generated files, env quirks)._
+- `next dev` and `next build` rewrite `next-env.d.ts`; do not commit that change.
+- The Projects page renders the grid twice in code: the no-JavaScript fallback in `page.tsx` and `ProjectFilter.tsx`. Change both.
+- `docs/redesign-log.csv` and `docs/REDESIGN_LOG.md` hold the same rows. Change both.
