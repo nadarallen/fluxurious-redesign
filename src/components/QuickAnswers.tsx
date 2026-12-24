@@ -143,7 +143,7 @@ export function QuickAnswers() {
         className="pressable foil inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full px-4 font-semibold shadow-warm sm:px-5"
       >
         <Icon name="chat" className="h-5 w-5" />
-        <span className="hidden sm:inline">Quick answers</span>
+        <span className="hidden sm:inline [@media(max-height:30rem)]:hidden">Quick answers</span>
       </button>
     </div>
   );

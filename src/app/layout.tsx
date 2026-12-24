@@ -28,6 +28,12 @@ export const metadata: Metadata = {
   },
   description:
     "Product engineering studio delivering web applications, design systems, and cloud backends in focused 4-week sprints.",
+  openGraph: {
+    type: "website",
+    siteName: "Fluxurious redesign (assignment)",
+    locale: "en_IN",
+  },
+  twitter: { card: "summary_large_image" },
   robots: {
     index: false,
     follow: false,

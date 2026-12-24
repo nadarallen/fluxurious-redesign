@@ -17,7 +17,7 @@ const pages = Object.fromEntries(
   ].map((name) => [name, read(`${name}.html`)]),
 );
 const body = (html) =>
-  html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<!--.*?-->/g, "");
+  html.slice(html.indexOf("<body")).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<!--.*?-->/g, "");
 const text = (html) => body(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const projectLinks = (html) =>
   new Set([...body(html).matchAll(/href="\/projects\/([\w-]+)"/g)].map((m) => m[1]));
@@ -113,4 +113,23 @@ test("the contact form has nowhere to send data", () => {
   const source = readFileSync(new URL("../src/components/ContactForm.tsx", import.meta.url), "utf8");
   assert.match(source, /preventDefault/);
   assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|sendBeacon|axios|WebSocket|localStorage/);
+});
+
+test("security headers are set on every path", () => {
+  const { headers } = JSON.parse(readFileSync(new URL("../../routes-manifest.json", root), "utf8"));
+  const all = Object.fromEntries(
+    headers.find((rule) => rule.source === "/:path*").headers.map(({ key, value }) => [key, value]),
+  );
+  assert.equal(all["X-Content-Type-Options"], "nosniff");
+  assert.equal(all["X-Frame-Options"], "DENY");
+  assert.ok(all["Referrer-Policy"] && all["Permissions-Policy"] && all["Strict-Transport-Security"]);
+  const policy = all["Content-Security-Policy"];
+  for (const rule of ["default-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'"])
+    assert.ok(policy.includes(rule), rule);
+  assert.doesNotMatch(policy, /unsafe-eval|https?:|\*/);
+});
+
+test("moving pictures can be paused", () => {
+  assert.match(body(pages.contact), /aria-label="Pause animation"/);
+  assert.match(body(pages.index), /aria-label="Pause animation"/);
 });
