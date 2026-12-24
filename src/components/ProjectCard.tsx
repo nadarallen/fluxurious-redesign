@@ -18,11 +18,26 @@ export function ProjectCard({
   return (
     <article
       className={`group relative flex h-full w-full flex-col rounded-2xl border border-line bg-panel p-6 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-brand-soft focus-within:border-brand-soft ${
-        featured ? "lg:grid lg:grid-cols-2 lg:items-center lg:gap-8" : ""
+        featured ? "lg:grid lg:grid-cols-2 lg:gap-8" : ""
       }`}
     >
-      <div className={featured ? "lg:flex lg:items-center" : ""}>
+      <div>
         <ProjectVisual project={project} />
+        {featured && (
+          <div className="mt-6 hidden text-sm lg:block">
+            <p className="font-semibold text-white">What we built</p>
+            <ul className="mt-2 space-y-1.5 text-muted">
+              {project.built.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <span aria-hidden="true" className="text-brand-soft">
+                    &bull;
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="flex h-full flex-col">
