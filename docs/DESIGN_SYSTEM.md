@@ -92,3 +92,39 @@ Depth is used in three places and nowhere else.
 - It draws only when something changes and only while it is near the screen. It starts after the page is idle.
 - Every 3D piece has a flat version: an SVG when WebGL2 or JavaScript is missing, and a still view under reduced motion.
 - Tilt follows fine pointers only. Touch and keyboard focus never move a card.
+
+## Cursor and ambient effects
+
+The idea is light moving over gold. Every effect is a version of that, so the site feels like one material and not a set of tricks.
+
+| Effect | What it does | Where |
+|---|---|---|
+| Cursor light | A soft gold glow trails the pointer, and a thin gold ring follows it. The ring opens around links and buttons and shows a word ("View", "Drag") where that helps | Every page |
+| Magnetic buttons | Gold and outlined buttons lean up to 6px toward the pointer, and the foil highlight slides to where the pointer is | Every page |
+| Gold threads | Fine gold lines, like silk, that bend away from the pointer and ripple as you scroll | Behind each page's hero and the footer call to action |
+| Headline rise | Words rise into place one after another from behind a clean edge, once per page load | Each page's h1 |
+| Scroll thread | A thin foil line under the header shows how far down the page you are | Every page |
+| Page change | The new page fades up while a foil line crosses the top | Between pages |
+
+Rules:
+- The normal cursor always stays visible. The ring is decoration, never the only pointer.
+- Cursor effects run on a mouse or trackpad only. Touch gets the threads, the headline rise and the scroll thread.
+- Nothing moves for ever. Threads drift for up to 5 seconds, then rest until the pointer or the page moves.
+- One shared animation loop, which stops when nothing is changing. Only transform and opacity move, except inside the threads canvas.
+- Reduced motion turns all of it off, and shows the threads as a still drawing.
+- Text is in the HTML and readable without JavaScript. Effects never catch clicks and are hidden from screen readers.
+- Threads stay faint enough behind text that contrast is still at least 4.5:1.
+
+## Page structure
+
+Layers, from back to front: threads, page content, cursor light, quick answers, header, cursor ring. Each page opens with `HeroShell`, which holds the threads and the h1 as `RiseText`. Below it, sections alternate between white and paper, and each page has one main scroll moment:
+
+| Page | Main moment |
+|---|---|
+| Home | Four gold plates stacking, week by week |
+| About | The gold line drawing through four weeks, plates beside it |
+| Projects | Scenes that lean toward the pointer |
+| Case study | The scene standing up, then the drawn timeline |
+| Services | Service cards stacking |
+| Pricing | The estimator total |
+| Contact | None: the form gets full attention |
