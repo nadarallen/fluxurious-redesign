@@ -100,6 +100,7 @@ The idea is light moving over gold. Every effect is a version of that, so the si
 | Effect | What it does | Where |
 |---|---|---|
 | Cursor light | A soft gold glow trails the pointer, and a thin gold ring follows it. The ring opens around links and buttons and shows a word ("View", "Drag") where that helps | Every page |
+| Cursor silk | Fine gold silk strands flow out behind the pointer. They fan apart on fast moves, catch the light, and draw back in when the pointer stops | Every page, fainter over text and forms |
 | Magnetic buttons | Gold and outlined buttons lean up to 6px toward the pointer, and the foil highlight slides to where the pointer is | Every page |
 | Gold threads | Fine gold lines, like silk, that bend away from the pointer and ripple as you scroll | Behind each page's hero and the footer call to action |
 | Headline rise | Words rise into place one after another from behind a clean edge, once per page load | Each page's h1 |
