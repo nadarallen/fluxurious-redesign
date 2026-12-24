@@ -71,10 +71,13 @@ test("Pricing shows prices and says they are samples", () => {
   assert.match(t, /sample prices/i);
 });
 
-test("every page says it is not affiliated and loads no raster images", () => {
+test("every page says it is not affiliated and loads only pictures of our own 3D models", () => {
   for (const [name, html] of Object.entries(pages)) {
     assert.match(text(html), /Assignment redesign, not affiliated/, name);
-    assert.doesNotMatch(body(html), /<img|\.(png|jpe?g|webp|avif)/i, name);
+    const images = [...body(html).matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(images.length, (body(html).match(/<img/g) ?? []).length, name);
+    for (const source of images) assert.match(source, /^\/stills\/[a-z]+-\d\.webp$/, name);
+    assert.doesNotMatch(body(html), /\.(png|jpe?g|avif)/i, name);
   }
 });
 

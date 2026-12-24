@@ -1,64 +1,19 @@
 import type { Metadata } from "next";
-import {
-  ButtonLink,
-  Card,
-  CtaBand,
-  PageHero,
-  Section,
-} from "@/components/ui";
+import type { CSSProperties } from "react";
+import { HeroShell } from "@/components/effects/HeroShell";
+import { RiseText } from "@/components/effects/RiseText";
+import { Icon } from "@/components/Icon";
+import { ScopeEstimator } from "@/components/pricing/ScopeEstimator";
+import styles from "@/components/pricing/pricing.module.css";
+import { Tilt3D } from "@/components/projects/Tilt3D";
+import { ButtonLink, CtaBand, Section } from "@/components/ui";
+import { comparison, formatRupees, plans } from "@/data/pricing";
 
 export const metadata: Metadata = {
   title: "Pricing | Fluxurious",
   description:
     "Clear sprint pricing for design prototypes, full-stack web platforms, and mobile applications.",
 };
-
-const plans = [
-  {
-    name: "Design and prototype",
-    audience: "For founders validating a flow or preparing a pitch.",
-    price: "From ₹40,000",
-    timeline: "3 to 7 days",
-    featured: false,
-    inclusions: [
-      "Core user flow and information architecture",
-      "High-contrast UI kit and design tokens",
-      "Clickable desktop and mobile prototype",
-      "Accessibility and contrast check",
-      "Clean Figma handover",
-    ],
-  },
-  {
-    name: "Full-stack web platform",
-    audience: "For teams launching a complete web product or SaaS.",
-    price: "From ₹1,80,000",
-    timeline: "One 4-week sprint",
-    featured: true,
-    inclusions: [
-      "Technical spec, schema, and route map",
-      "Responsive Next.js frontend and UI system",
-      "Database, auth, and core API endpoints",
-      "Payment or third-party webhook integration",
-      "Weekly staging demos and QA pass",
-      "Production deployment and repo handover",
-    ],
-  },
-  {
-    name: "Mobile app",
-    audience: "For products that need iOS and Android in users' hands.",
-    price: "From ₹2,20,000",
-    timeline: "One 4-week sprint",
-    featured: false,
-    inclusions: [
-      "Cross-platform React Native & Expo build",
-      "Navigation, forms, and offline-friendly state",
-      "Push notifications and deep linking",
-      "Connected API and authentication",
-      "TestFlight and internal APK builds",
-      "Store submission checklist and handover",
-    ],
-  },
-];
 
 const priceFactors = [
   {
@@ -78,111 +33,141 @@ const priceFactors = [
   },
 ];
 
+function Cell({ value }: { value: string | boolean }) {
+  if (typeof value === "string") return <span className="text-ink">{value}</span>;
+  return (
+    <>
+      <Icon name={value ? "check" : "close"} className={`h-5 w-5 ${value ? "text-gold" : "text-muted/60"}`} />
+      <span className="sr-only">{value ? "Included" : "Not included"}</span>
+    </>
+  );
+}
+
 export default function PricingPage() {
   return (
     <>
-      <PageHero
-        title="Fixed-scope sprints with clear deliverables"
-        intro="Pick the engagement that matches your stage, with no surprise retainers or open-ended billing."
-        primaryAction={{ href: "/contact", label: "Start a project" }}
-        secondaryAction={{ href: "/services", label: "Explore services" }}
-      />
+      <HeroShell traces="full">
+        <section className="pt-14 pb-14 md:pt-20 md:pb-20">
+          <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+              <h1 className="type-hero max-w-[14ch] text-ink lg:col-span-8">
+                <RiseText text="Fixed scope, fixed price, clear deliverables" />
+              </h1>
+              <div className="lg:col-span-4">
+                <p className="type-lead max-w-[42ch] text-muted">
+                  Pick the engagement that matches your stage, with no surprise retainers or
+                  open-ended billing.
+                </p>
+                <p className="mt-4 text-sm font-semibold text-gold">
+                  Sample prices for this assignment, not the studio&apos;s real rates.
+                </p>
+              </div>
+            </div>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="rounded-xl border border-line bg-paper px-4 py-3 text-sm text-muted">
-          Sample prices for this assignment, not the studio&apos;s real rates.
-        </p>
-      </div>
+            <h2 className="sr-only">Sprint packages</h2>
+            <div className={`${styles.plans} mt-14 md:mt-20`}>
+              {plans.map((plan) => (
+                <Tilt3D key={plan.slug} max={3} className={plan.featured ? styles.raised : ""}>
+                  <article className={`${styles.plan} ${plan.featured ? styles.featured : ""}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+                    <img src={plan.picture} alt="" loading="lazy" width={1100} height={900} className={styles.picture} />
+                    <h3 className="type-card text-ink">{plan.name}</h3>
+                    {plan.featured && (
+                      <p className="mt-1 text-sm font-semibold text-gold">Recommended for most launches</p>
+                    )}
+                    <p className="mt-2 text-[0.9375rem] text-muted">{plan.audience}</p>
+                    <p className="mt-6 text-sm text-muted">From</p>
+                    <p className="type-figure text-ink tabular-nums">{formatRupees(plan.price)}</p>
+                    <p className="type-label mt-2 text-gold">{plan.timeline}</p>
+                    <ul className="mt-6 mb-8 space-y-3 border-t border-line pt-6 text-[0.9375rem] text-ink">
+                      {plan.inclusions.map((item) => (
+                        <li key={item} className="flex items-start gap-3">
+                          <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-gold" />
+                          <span className="min-w-0">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <ButtonLink
+                      href="/contact"
+                      variant={plan.featured ? "primary" : "secondary"}
+                      className="mt-auto w-full"
+                    >
+                      Start a project
+                    </ButtonLink>
+                  </article>
+                </Tilt3D>
+              ))}
+            </div>
+          </div>
+        </section>
+      </HeroShell>
 
-      <Section title="Sprint packages">
-        <div className="grid gap-6 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <Card
-              key={plan.name}
-              className={`flex flex-col justify-between ${
-                plan.featured ? "border-gold" : ""
-              }`}
-            >
-              <div>
-                <h3 className="type-card text-ink">{plan.name}</h3>
-                <p className="mt-2 text-sm text-muted">{plan.audience}</p>
+      <Section
+        title="Build your own scope"
+        intro="Choose a plan, switch on the extras, and watch the sample total change."
+        tone="paper"
+      >
+        <ScopeEstimator />
+      </Section>
 
-                <div className="mt-6 border-y border-line py-4">
-                  <p className="text-sm font-semibold text-muted">
-                    From
-                  </p>
-                  <p className="type-figure mt-1 text-ink">
-                    {plan.price.replace("From ", "")}
-                  </p>
-                  <p className="type-label mt-1 text-gold">
-                    {plan.timeline}
-                  </p>
-                </div>
-
-                <ul className="mt-6 space-y-2 text-sm text-muted">
-                  {plan.inclusions.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="text-gold">
-                        &bull;
-                      </span>
-                      <span>{item}</span>
-                    </li>
+      <Section title="Compare the plans">
+        <div className={styles.scroller} role="region" aria-label="Plan comparison" tabIndex={0}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col">
+                  <span className="sr-only">Feature</span>
+                </th>
+                {plans.map((plan) => (
+                  <th key={plan.slug} scope="col" className="type-label text-ink" data-featured={plan.featured || undefined}>
+                    {plan.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map((row) => (
+                <tr key={row.feature}>
+                  <th scope="row" className="font-semibold text-ink">
+                    {row.feature}
+                  </th>
+                  {row.values.map((value, index) => (
+                    <td key={plans[index].slug} data-featured={plans[index].featured || undefined}>
+                      <Cell value={value} />
+                    </td>
                   ))}
-                </ul>
-              </div>
-
-              <div className="mt-8">
-                <ButtonLink
-                  href="/contact"
-                  variant={plan.featured ? "primary" : "secondary"}
-                  className="w-full"
-                >
-                  Start a project
-                </ButtonLink>
-              </div>
-            </Card>
-          ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Section>
 
       <Section
         title="What changes the price"
         intro="Three things that move a project above the starting rate."
+        noTopPadding
       >
-        <div className="grid gap-6 md:grid-cols-3">
-          {priceFactors.map((factor) => (
-            <Card key={factor.title}>
+        <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+          {priceFactors.map((factor, index) => (
+            <div
+              key={factor.title}
+              data-reveal
+              style={{ "--i": index } as CSSProperties}
+              className="border-t border-line-strong pt-6"
+            >
               <h3 className="type-card text-ink">{factor.title}</h3>
-              <p className="mt-2 max-w-[65ch] text-sm text-muted">
-                {factor.detail}
-              </p>
-            </Card>
+              <p className="mt-3 max-w-[42ch] text-muted">{factor.detail}</p>
+            </div>
           ))}
         </div>
       </Section>
 
-      <Section>
-        <Card className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-[65ch]">
-            <h2 className="type-title text-ink">
-              Design, web, and mobile together
-            </h2>
-            <p className="type-lead mt-3 text-muted">
-              Need a unified launch across web and mobile? We run them under one
-              scope, one lead, and one shared design system.
-            </p>
-          </div>
-          <ButtonLink href="/contact" variant="primary">
-            Request a combined scope
-          </ButtonLink>
-        </Card>
-      </Section>
-
-      <Section>
+      <Section noTopPadding>
         <CtaBand
-          title="Have a specific scope in mind?"
-          text="Send us a short brief and we will reply with a fixed timeline and breakdown."
-          primaryAction={{ href: "/contact", label: "Start a project" }}
+          title="Need web and mobile together?"
+          text="We run both under one scope, one lead, and one shared design system. Send a short brief and we will reply with a fixed timeline."
+          primaryAction={{ href: "/contact", label: "Request a combined scope" }}
           secondaryAction={{ href: "/projects", label: "See our work" }}
         />
       </Section>

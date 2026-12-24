@@ -40,14 +40,16 @@ export function ButtonLink({
 }: {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "ink";
   size?: "sm" | "md";
   className?: string;
 }) {
   const styles =
     variant === "primary"
       ? "foil border border-transparent"
-      : "btn-outline border border-line-strong bg-canvas text-ink hover:bg-tint";
+      : variant === "ink"
+        ? "border border-ink bg-ink text-white hover:bg-[#2b241a]"
+        : "btn-outline border border-line-strong bg-canvas text-ink hover:bg-tint";
 
   return (
     <Link
@@ -187,7 +189,7 @@ export function CtaBand({
           <p className="type-lead mt-4 text-ink">{text}</p>
         </div>
         <div className="flex flex-wrap gap-3 sm:shrink-0 sm:flex-nowrap">
-          <ButtonLink href={primaryAction.href}>
+          <ButtonLink href={primaryAction.href} variant="ink">
             {primaryAction.label}
           </ButtonLink>
           <ButtonLink
