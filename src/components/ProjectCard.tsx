@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { SPRINT_WEEKS } from "@/data/site";
-import { Chip } from "@/components/ui";
-import { ProjectVisual } from "@/components/ProjectVisual";
+import { Spotlight } from "@/components/Spotlight";
+import { backdrop, ProjectVisual } from "@/components/ProjectVisual";
+import { Tilt3D } from "@/components/projects/Tilt3D";
+import styles from "@/components/projects/projects.module.css";
 
 export function ProjectCard({
   project,
@@ -14,83 +16,52 @@ export function ProjectCard({
   featured?: boolean;
 }) {
   const Heading = headingLevel;
-  const textSize = featured ? "text-sm lg:text-base" : "text-sm";
+  const ground = backdrop(project);
+  const facts = [
+    ["Problem", project.problem],
+    ["Result", project.result],
+    ["Timeline", `${SPRINT_WEEKS} weeks`],
+    ["Stack", project.stack.join(", ")],
+  ];
 
-  return (
-    <article
-      className={`project-card group relative flex h-full w-full min-w-0 flex-col rounded-2xl border border-line bg-paper p-6 hover:border-gold focus-within:border-gold ${
-        featured ? "lg:grid lg:grid-cols-2 lg:gap-8" : ""
-      }`}
-    >
-      <div>
-        <ProjectVisual project={project} />
-        {featured && (
-          <div className="mt-6 hidden lg:block">
-            <p className="font-semibold text-ink">What we built</p>
-            <ul className="mt-2 space-y-1.5 text-muted">
-              {project.built.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="text-gold">
-                    &bull;
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+  const content = (
+    <>
+      <div className={`${styles.cardScene} ${ground.className}`} style={ground.style}>
+        <ProjectVisual project={project} bare />
       </div>
-
-      <div className="flex h-full flex-col">
-        <div className={`flex flex-wrap gap-2 ${featured ? "mt-5 lg:mt-0" : "mt-5"}`}>
-          {project.categories.map((category) => (
-            <Chip key={category}>{category}</Chip>
-          ))}
-        </div>
-
-        <Heading
-          className={`type-card mt-4 text-ink ${featured ? "lg:text-2xl" : ""}`}
-        >
+      <div className={`flex min-w-0 flex-1 flex-col p-5 sm:p-7 ${featured ? "lg:px-9 lg:py-7" : ""}`}>
+        <Heading className={`text-ink ${featured ? "type-card lg:text-[2.25rem] lg:leading-[1.15]" : "type-card"}`}>
           <Link
             href={`/projects/${project.slug}`}
-            className="after:absolute after:inset-0 after:rounded-2xl hover:underline underline-offset-4 focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-gold focus-visible:after:outline-offset-2"
+            data-cursor="View"
+            className={`${styles.cardLink} scroll-mt-24 underline-offset-4 hover:underline`}
           >
             {project.name}
           </Link>
         </Heading>
-
-        <p className={`mt-2 max-w-[65ch] text-muted ${textSize}`}>
-          {project.summary}
-        </p>
-
-        <dl
-          className={`mt-5 space-y-2 border-t border-line pt-4 ${textSize}`}
-        >
-          <div>
-            <dt className="inline font-semibold text-ink">Problem: </dt>
-            <dd className="inline text-muted">{project.problem}</dd>
-          </div>
-          <div>
-            <dt className="inline font-semibold text-ink">Result: </dt>
-            <dd className="inline text-muted">{project.result}</dd>
-          </div>
-          <div>
-            <dt className="inline font-semibold text-ink">Timeline: </dt>
-            <dd className="inline text-muted">{SPRINT_WEEKS} weeks</dd>
-          </div>
-          <div>
-            <dt className="inline font-semibold text-ink">Stack: </dt>
-            <dd className="inline text-muted">{project.stack.join(", ")}</dd>
-          </div>
+        <p className={`mt-3 max-w-[62ch] text-muted ${featured ? "text-base" : "text-sm"}`}>{project.summary}</p>
+        <dl className="mt-5 text-sm">
+          {facts.map(([term, value]) => (
+            <div key={term} className="grid gap-x-4 border-t border-line py-2.5 min-[22.5rem]:grid-cols-[5rem_minmax(0,1fr)]">
+              <dt className="font-semibold text-ink">{term}</dt>
+              <dd className="text-muted">{value}</dd>
+            </div>
+          ))}
         </dl>
-
-        <p
-          aria-hidden="true"
-          className="type-label mt-auto inline-flex items-center gap-1.5 pt-6 text-gold"
-        >
+        <p aria-hidden="true" className="type-label mt-auto border-t border-line pt-4 text-gold">
           Read case study
         </p>
       </div>
-    </article>
+    </>
+  );
+
+  return (
+    <Tilt3D max={featured ? 7 : 3} className="h-full">
+      {featured ? (
+        <Spotlight className={`${styles.card} ${styles.featured} !isolation-auto`}>{content}</Spotlight>
+      ) : (
+        <article className={styles.card}>{content}</article>
+      )}
+    </Tilt3D>
   );
 }
