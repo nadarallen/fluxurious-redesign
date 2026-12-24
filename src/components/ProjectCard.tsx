@@ -14,7 +14,7 @@ export function ProjectCard({
   const Heading = headingLevel;
 
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-line bg-panel p-6 transition-all duration-150 hover:-translate-y-0.5 hover:border-brand-soft focus-within:border-brand-soft">
+    <article className="group relative flex flex-col rounded-2xl border border-line bg-panel p-6 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-brand-soft focus-within:border-brand-soft">
       <ProjectVisual project={project} />
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -26,7 +26,7 @@ export function ProjectCard({
       <Heading className="type-card mt-4 text-white">
         <Link
           href={`/projects/${project.slug}`}
-          className="after:absolute after:inset-0 focus:outline-none"
+          className="after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand-soft focus-visible:after:outline-offset-2"
         >
           {project.name}
         </Link>

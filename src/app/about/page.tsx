@@ -239,7 +239,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section title="How we work">
+      <Section id="how-we-work" title="How we work">
         <SprintTimeline steps={sprintSteps} />
         <p className="mt-6 max-w-[65ch] text-muted">
           Small pieces such as a landing page can take 3 to 7 days. A full

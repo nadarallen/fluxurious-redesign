@@ -1,12 +1,51 @@
-// TODO: chosen for redesign
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { projects, RESULT_NOTE } from "@/data/projects";
+import { CtaBand, PageHero, Section } from "@/components/ui";
+import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectFilter } from "@/components/ProjectFilter";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Explore web design, web development, app, and backend case studies shipped in focused four-week sprints.",
+};
+
+function ProjectsFallbackGrid() {
+  return (
+    <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {projects.map((project) => (
+        <ProjectCard key={project.slug} project={project} />
+      ))}
+    </div>
+  );
+}
+
 export default function ProjectsPage() {
   return (
     <>
-      <div className="mb-8 border-2 border-dashed border-amber-600 bg-amber-100 p-4 font-bold text-amber-900">
-        TODO: chosen for redesign
-      </div>
-      <h1 className="text-3xl font-bold">Projects</h1>
-      <p className="mt-4">Placeholder paragraph. Lorem ipsum dolor sit amet.</p>
+      <PageHero
+        title="Projects built in four-week sprints"
+        intro="Each case study shows the problem we started with, what we shipped, and how the four weeks unfolded."
+        primaryAction={{ href: "/contact", label: "Start a project" }}
+        secondaryAction={{ href: "/about#how-we-work", label: "How we work" }}
+      />
+
+      <Section title="Case studies">
+        <p className="mb-6 text-sm text-muted">{RESULT_NOTE}</p>
+        <Suspense fallback={<ProjectsFallbackGrid />}>
+          <ProjectFilter />
+        </Suspense>
+      </Section>
+
+      <Section>
+        <CtaBand
+          title="Have a product in mind?"
+          text="Share your goals and we will map out a focused four-week sprint."
+          primaryAction={{ href: "/contact", label: "Start a project" }}
+          secondaryAction={{ href: "/about#how-we-work", label: "How we work" }}
+        />
+      </Section>
     </>
   );
 }
