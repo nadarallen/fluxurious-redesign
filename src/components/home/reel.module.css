@@ -1,0 +1,237 @@
+/* A swipe carousel by default; pinned into a sideways reel on large screens. */
+.section {
+  --header-h: 7.25rem;
+  --card-w: min(85vw, 40rem);
+  position: relative;
+  padding-block: 4.5rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+
+.intro {
+  margin-top: 0.5rem;
+  max-width: 48ch;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.counter {
+  color: var(--color-muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar {
+  display: block;
+  width: 10rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+}
+
+.viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  padding-block: 0.75rem 2.5rem;
+  padding-inline: calc((100vw - var(--card-w)) / 2);
+}
+
+.slide {
+  display: flex;
+  width: var(--card-w);
+  flex: none;
+  scroll-snap-align: center;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-canvas);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-warm);
+  overflow-wrap: anywhere;
+}
+
+.card:focus-within {
+  border-color: var(--color-gold);
+}
+
+.visual {
+  opacity: calc(1 - var(--dim, 0));
+}
+
+.body {
+  padding: 1.25rem 0.75rem 0.5rem;
+}
+
+/* The name is the link; its target is the whole card. */
+.link::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 24px;
+  content: "";
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  padding-top: 0.75rem;
+  color: var(--color-gold);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.categories li {
+  line-height: 1.3;
+}
+
+.categories li + li {
+  margin-left: 0.75rem;
+  border-left: 1px solid var(--color-gold-mid);
+  padding-left: 0.75rem;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.arrows {
+  display: none;
+  gap: 0.75rem;
+}
+
+.arrow {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.arrow:hover {
+  background: var(--color-tint);
+}
+
+.arrow[aria-disabled="true"] {
+  border-color: var(--color-line);
+  color: var(--color-muted);
+  opacity: 0.55;
+}
+
+@media (scripting: enabled) {
+  .arrows {
+    display: flex;
+  }
+}
+
+@media (min-width: 48rem) {
+  .section {
+    padding-block: 8rem;
+  }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 38rem) {
+  .pinnable:not([data-pin="off"]) {
+    /* One screen to pin, then about 80svh of scroll for each card after the first. */
+    height: calc(420vh - var(--header-h));
+    height: calc(420svh - var(--header-h));
+    padding-block: 0;
+    /* Sized so the scene, the text and the header all fit the pinned screen. */
+    --card-w: clamp(24rem, calc((100svh - var(--header-h) - 23.5rem) * 1.45), min(40rem, 62vw));
+  }
+
+  .pinnable:not([data-pin="off"]) .sticky {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    height: calc(100svh - var(--header-h));
+    overflow: clip;
+  }
+
+  .pinnable:not([data-pin="off"]) .content {
+    height: 100%;
+    justify-content: safe center;
+    gap: 0.5rem;
+    padding-block: 1rem;
+  }
+
+  .pinnable:not([data-pin="off"]) .viewport {
+    flex: none;
+    /* The sticky frame does the clipping, so card shadows are not cut. */
+    overflow: visible;
+  }
+
+  .pinnable:not([data-pin="off"]) .track {
+    gap: 2rem;
+    padding: 0.75rem 0 1.25rem;
+  }
+
+  .pinnable:not([data-pin="off"]) .slide {
+    scroll-snap-align: none;
+  }
+
+  .pinnable:not([data-pin="off"]) .arrows {
+    display: none;
+  }
+}

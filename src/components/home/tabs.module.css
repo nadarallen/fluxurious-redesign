@@ -1,0 +1,215 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.list {
+  position: relative;
+  display: none;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-line);
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+/* A 1px square stretched into place, so only transform moves. */
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scale(0);
+  transform-origin: 0 0;
+  transition: transform 250ms var(--ease-out);
+}
+
+.tab {
+  display: flex;
+  min-height: 3.25rem;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 1rem;
+  color: var(--color-muted);
+  font-weight: 600;
+  text-align: left;
+  transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+
+.tab:hover {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--color-tint);
+  color: var(--color-ink);
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.panels {
+  display: grid;
+  min-width: 0;
+  gap: 1.5rem;
+}
+
+.panel {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-canvas);
+  box-shadow: var(--shadow-warm);
+  padding: 1.5rem;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.highlights {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-block: 0.875rem;
+  color: var(--color-ink);
+}
+
+.more {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 0.75rem;
+  text-underline-offset: 4px;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+.side {
+  min-width: 0;
+}
+
+.emblem {
+  position: relative;
+  display: none;
+  max-width: 17rem;
+  margin: 0 auto 1.5rem;
+}
+
+.emblem svg {
+  display: block;
+  width: 100%;
+}
+
+/* Laid onto the plate's top face with the plate's own slant. */
+.emblem .glyph {
+  position: absolute;
+  top: calc(42% - 18%);
+  left: 37%;
+  display: block;
+  width: 26%;
+  aspect-ratio: 1;
+  color: var(--color-ink);
+  transform: scaleY(0.62);
+}
+
+.emblem .glyph svg {
+  width: 100%;
+  height: 100%;
+}
+
+.output {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@media (scripting: enabled) {
+  .list {
+    display: flex;
+  }
+
+  .panels {
+    gap: 0;
+  }
+
+  /* All panels share one cell, so changing tab never moves the page. */
+  .panel {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 250ms var(--ease-out), visibility 0s 250ms;
+    visibility: hidden;
+  }
+
+  .panel[data-active="true"] {
+    opacity: 1;
+    transition: opacity 250ms var(--ease-out);
+    visibility: visible;
+  }
+}
+
+@media (min-width: 48rem) {
+  .panel {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3rem;
+    padding: 2.5rem;
+  }
+
+  .emblem {
+    display: block;
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .list {
+    flex-direction: column;
+    align-self: start;
+    overflow: visible;
+    border-bottom: 0;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .tab {
+    min-height: 3.5rem;
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker,
+  .panel,
+  .panel[data-active="true"] {
+    transition: none;
+  }
+}
