@@ -122,10 +122,28 @@ Layers, from back to front: threads, page content, cursor light, quick answers, 
 
 | Page | Main moment |
 |---|---|
-| Home | Four gold plates stacking, week by week |
+| Home | The silk rope: every discipline is a strand, and scrolling winds them into one. The four gold plates follow as the week-by-week view |
 | About | The gold line drawing through four weeks, plates beside it |
 | Projects | Scenes that lean toward the pointer |
 | Case study | The scene standing up, then the drawn timeline |
 | Services | Service cards stacking |
 | Pricing | The estimator total |
 | Contact | None: the form gets full attention |
+
+## The silk rope story
+
+Home tells one story: a product is a rope, and each discipline is a strand of it. One strand alone is thin. Wound together they hold weight.
+
+| Scroll | What you see | Words on screen |
+|---|---|---|
+| 0.00 to 0.12 | One loose gold thread drifts in | It starts with one thread: your idea. |
+| 0.12 to 0.26 | A pale champagne strand joins and starts to wind | Design. How it looks, reads and feels. |
+| 0.26 to 0.40 | A bright foil strand | Frontend. Every screen people touch. |
+| 0.40 to 0.54 | A deep gold strand | Backend. The rules that make it work. |
+| 0.54 to 0.68 | A dark bronze strand, the core the others wrap | Database. Everything it has to remember. |
+| 0.68 to 0.80 | A white silk strand | Cloud. Where it runs, day and night. |
+| 0.80 to 1.00 | The strands pull tight into one rope, light runs along it, the camera draws back | One rope. One team. Four weeks. |
+
+- Strands differ in weave as well as color, and each is named in words, so color is never the only clue.
+- The same thread links the site: it leaves the cursor as silk, lies behind the headlines, becomes the rope on Home, and is the line that draws through the timelines.
+- Reduced motion and no JavaScript: the finished rope as a still, with all the words as a normal list.
