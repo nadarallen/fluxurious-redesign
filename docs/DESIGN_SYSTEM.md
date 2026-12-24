@@ -83,11 +83,19 @@ Everything is raw WebGL2 with no package, lit by one shared studio (`three-d/stu
 
 | Piece | File | Where |
 |---|---|---|
-| Drone and circuit board | `three-d/hardware/Hardware3D` | Home hero, sprint stage, About timeline, Services hero (board), Contact hero (drone) |
+| Drone and circuit board | `three-d/hardware/Hardware3D` | Home sprint stage, About timeline, Services hero (board) |
 | Four gold devices with a particle interface | `three-d/devices/Devices3D` | Home, "One design, every screen" |
 | Silk rope | `three-d/rope/SilkRope3D` | Home story |
 | Tilting scenes | CSS 3D transforms, at most 7 degrees | Projects cards, case study scene, pricing plans (3 degrees) |
 
+Drawn scenes (SVG and CSS, original artwork):
+
+| Piece | File | Where |
+|---|---|---|
+| Idea at a laptop | `idea/IdeaScene` | Home hero. Rests 5 seconds after the last scroll or pointer move |
+| Support person in a phone | `support/SupportScene` | Contact hero, Home contact section. A 9 second loop with a pause button |
+
+- Any motion that runs longer than 5 seconds needs a pause button.
 - The board means something: week 1 draws its copper, week 2 adds chips, week 3 adds ports, and in week 4 the drone takes off.
 - Always give a scene a height through `className`. `progressRef` runs from 0 to 1; without it the finished object is shown.
 - Scenes draw only near the screen and only while something changes. Shaders compile in the background and models are built in small steps.
@@ -130,7 +138,7 @@ Layers, from back to front: circuits, page content, cursor light, quick answers,
 | Case study | The scene standing up, then the drawn timeline |
 | Services | Service cards stacking |
 | Pricing | The estimator total |
-| Contact | None: the form gets full attention |
+| Contact | The support scene in the hero; the form then gets full attention |
 
 ## The silk rope story
 

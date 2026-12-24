@@ -7,7 +7,7 @@ Before is the live site as measured on 24 December 2026. After is this repo's pr
 | | Live site | Redesign | Why it matters |
 |---|---|---|---|
 | Delivery promise | 1 week, 7 days and 4 weeks | 4-week sprints everywhere | One promise a client can hold the studio to |
-| First impression | Purple gradients | A gold drone and circuit board in 3D | Visitors see a technology studio at once |
+| First impression | Purple gradients | A person having an idea, then gold hardware in 3D | Visitors see a technology studio at once |
 | Process | A list of weeks | A board built week by week as you scroll | People remember what they watched |
 | About | 2 headings, 4 unsourced stats | Story, process, values, team, call to action | Shows who does the work and how |
 | Projects | 6 one-line cards | 8 case studies with search, filters and detail pages | Shows results, not only names |
@@ -592,3 +592,73 @@ The Skill column names the design or engineering skill whose guidance shaped eac
 - **Skill:** Remove Animations, Fix Layout Shift, eng-ui-ux-design
 - **Status:** Done
 - **Commit:** 1c91f1f
+
+### R-40 · Home, Contact · visual
+
+**Problem:** The first redesign hero used a drone, which said little about the service
+
+- **Found with:** Owner review
+- **Test:** Viewed at 768 to 1920 px and on a phone
+- **Before:** A drone beside the headline
+- **Fix:** An original drawing of someone at a laptop having an idea; the eyes follow the pointer
+- **After:** Rests after 5 s; 0 axe violations
+- **Impact:** Visitors see people who turn an idea into software
+- **Skill:** Animate, Choreograph, Apple Design
+- **Status:** Done
+- **Commit:** 996e4a3
+
+### R-41 · Home, Contact · visual
+
+**Problem:** The live contact animation loops for ever with no way to stop it
+
+- **Found with:** Owner request, live site
+- **Test:** Frames of one loop, the pause button, reduced motion
+- **Before:** Looping cartoon, no pause control
+- **Fix:** An original looping scene: a studio person with a headset waves from a phone while a greeting types, a call rings, a letter lands and a date is ticked. It has a pause button
+- **After:** Pause stops all motion; reduced motion shows the finished picture; Contact scores 97 on a phone
+- **Impact:** Contact feels answered by a person, and nobody is forced to watch it move
+- **Skill:** Animate, Choreograph, Animation Performance, eng-ui-ux-design
+- **Status:** Done
+- **Commit:** 85a35c7
+
+### R-42 · All · security
+
+**Problem:** No policy limiting what a page may load, and typed details could reach the address bar with JavaScript off
+
+- **Found with:** Test of our own build
+- **Test:** Response headers, script text in the form, form sent with JavaScript off
+- **Before:** No protective headers
+- **Fix:** Content Security Policy, HSTS, frame, type, referrer and permission headers
+- **After:** 0 violations on 7 pages; 0 requests carried form text; guarded by a test
+- **Impact:** Visitor details stay private and the site cannot be framed by others
+- **Skill:** eng-security-audit
+- **Status:** Done
+- **Commit:** 04513f8
+
+### R-43 · All · reliability
+
+**Problem:** No page for unexpected errors, no share picture
+
+- **Found with:** Production checklist
+- **Test:** Forced a crash; read the page head
+- **Before:** Blank framework error
+- **Fix:** Error pages with a retry button, share picture and Apple icon that keep the assignment notice
+- **After:** Retry recovers and no details leak
+- **Impact:** A fault or a shared link still looks cared for
+- **Skill:** eng-production-readiness
+- **Status:** Done
+- **Commit:** 04513f8
+
+### R-44 · All · responsive
+
+**Problem:** Quick answers covered the search tools on landscape phones
+
+- **Found with:** Production checklist
+- **Test:** 11 sizes from 320 to 3440 px
+- **Before:** Button over the view switch
+- **Fix:** The button shrinks to its icon on short screens
+- **After:** No sideways scroll at any size
+- **Impact:** Search stays easy to reach on a turned phone
+- **Skill:** Mobile Native, eng-production-readiness
+- **Status:** Done
+- **Commit:** 04513f8

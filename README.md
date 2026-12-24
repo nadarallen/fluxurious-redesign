@@ -36,10 +36,10 @@ The measured before and after for each item is in [docs/REDESIGN_LOG.md](docs/RE
 
 ### Other pages
 
-- **Home:** a gold drone and circuit board in 3D, a silk rope wound from each discipline, a board built week by week, and four gold devices whose interface gathers out of particles. The headline now says 4-week sprints instead of "MVPs Built in 1 Week", which the roadmap contradicted.
+- **Home:** an animated scene of someone turning a brief into an idea, a silk rope wound from each discipline, a board built week by week, and four gold devices whose interface gathers out of particles. The headline now says 4-week sprints instead of "MVPs Built in 1 Week", which the roadmap contradicted.
 - **Services:** a marked index beside stacked service blocks. Each service names what you receive at the end, so the eight cards are easier to compare.
 - **Pricing:** sample starting prices, a scope estimator and a comparison table. The old page said "Transparent" but had no prices.
-- **Contact:** large contact rows with copy buttons, labelled fields, an error beside each field and a clear note that this demo sends nothing.
+- **Contact:** a looping scene of a studio person taking your call, with a pause button, large contact rows with copy buttons, labelled fields, an error beside each field and a clear note that this demo sends nothing.
 
 ### Every page
 
