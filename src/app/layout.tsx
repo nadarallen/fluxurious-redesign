@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Syne } from "next/font/google";
+import CursorLight from "@/components/effects/CursorLight";
+import CursorSilk from "@/components/effects/CursorSilk";
+import PageChange from "@/components/effects/PageChange";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Reveals from "@/components/Reveals";
@@ -51,10 +54,12 @@ export default function RootLayout({
         <Navbar />
         <Reveals />
         <main id="main" className="w-full flex-1">
-          {children}
+          <PageChange>{children}</PageChange>
         </main>
         <Footer />
         <QuickAnswers />
+        <CursorSilk />
+        <CursorLight />
       </body>
     </html>
   );

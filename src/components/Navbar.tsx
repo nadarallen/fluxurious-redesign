@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
+import ScrollThread from "@/components/effects/ScrollThread";
 import { Icon, type IconName } from "@/components/Icon";
 import { contact, services } from "@/data/site";
 
@@ -34,6 +35,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileTop, setMobileTop] = useState(0);
   const [lastPathname, setLastPathname] = useState(pathname);
+  const [pageChanges, setPageChanges] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
   const servicesRef = useRef<HTMLLIElement>(null);
   const servicesButtonRef = useRef<HTMLButtonElement>(null);
@@ -43,6 +45,7 @@ export default function Navbar() {
   // Close both menus on any route change, including the browser's back button.
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
+    setPageChanges((count) => count + 1);
     setServicesOpen(false);
     setMenuOpen(false);
   }
@@ -151,7 +154,12 @@ export default function Navbar() {
           aria-current={pathname === "/" ? "page" : undefined}
           className="inline-flex min-h-11 items-center font-display text-xl font-bold tracking-[0.12em] text-ink"
         >
-          FLUXURIOUS
+          <span className="wordmark">
+            FLUXURIOUS
+            <span aria-hidden="true" className="wordmark-light">
+              <span data-word="FLUXURIOUS" />
+            </span>
+          </span>
         </Link>
 
         <ul className="hidden items-center gap-7 md:flex">
@@ -268,6 +276,13 @@ export default function Navbar() {
         </button>
       </nav>
       </div>
+
+      <ScrollThread />
+      {pageChanges > 0 && (
+        <span key={pageChanges} aria-hidden="true" className="page-line">
+          <span />
+        </span>
+      )}
 
       {menuOpen && (
         <div

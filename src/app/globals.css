@@ -130,6 +130,252 @@
     transform: scale(0.97);
   }
 
+  /* The highlight that slides under the pointer on gold buttons. Invisible at rest. */
+  :is(a, button).foil {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  :is(a, button).foil::after {
+    position: absolute;
+    z-index: -1;
+    top: -50%;
+    bottom: -50%;
+    left: -4.5rem;
+    width: 9rem;
+    background: radial-gradient(closest-side, rgb(255 251 232 / 0.85), transparent);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(var(--mx, 0px));
+    transition: opacity 200ms ease;
+  }
+
+  /* Gold threads: the box fades them out downward, the canvas away from the text. */
+  .gold-threads {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 97%);
+  }
+
+  .gold-threads > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1200ms var(--ease-out);
+  }
+
+  .gold-threads > canvas[data-ready] {
+    opacity: 1;
+  }
+
+  .gold-threads[data-mask="right"] > canvas {
+    mask-image: linear-gradient(
+      to right,
+      transparent 30%,
+      rgb(0 0 0 / 0.2) 48%,
+      rgb(0 0 0 / 0.75) 66%,
+      #000 82%
+    );
+  }
+
+  .gold-threads[data-mask="full"] > canvas {
+    mask-image: linear-gradient(
+      to right,
+      #000,
+      rgb(0 0 0 / 0.4) 30%,
+      rgb(0 0 0 / 0.4) 70%,
+      #000
+    );
+  }
+
+  /* On phones the text runs the full width, so the threads stay faint everywhere. */
+  @media (width < 40rem) {
+    .gold-threads[data-mask="right"] > canvas,
+    .gold-threads[data-mask="full"] > canvas {
+      mask-image: linear-gradient(to right, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.55));
+    }
+  }
+
+  /* Headline rise. The padding keeps descenders and wide glyphs clear of the clip edge. */
+  .rise-word {
+    display: inline-block;
+    margin: -0.1em -0.1em -0.2em;
+    padding: 0.1em 0.1em 0.2em;
+    overflow: clip;
+    vertical-align: top;
+  }
+
+  .rise-word > span {
+    display: inline-block;
+    animation: rise 800ms var(--ease-out) backwards;
+  }
+
+  /* Cursor layer, from back to front: glow, silk, then the ring above the header. */
+  .cursor-glow,
+  .cursor-silk,
+  .cursor-ring {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .cursor-glow,
+    .cursor-silk,
+    .cursor-ring {
+      display: block;
+    }
+
+    :is(a, button).foil:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .cursor-glow {
+    z-index: 20;
+    width: 22rem;
+    height: 22rem;
+    margin: -11rem 0 0 -11rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(201 160 71 / 0.09),
+      rgb(201 160 71 / 0.035) 55%,
+      transparent
+    );
+    mix-blend-mode: multiply;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .cursor-silk {
+    z-index: 25;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cursor-ring {
+    z-index: 70;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .cursor-ring > svg {
+    position: absolute;
+    top: -42px;
+    left: -42px;
+    max-width: none;
+    fill: var(--color-gold-mid);
+    fill-opacity: 0;
+    stroke: #a8822f;
+    stroke-width: 1.5px;
+  }
+
+  .cursor-disc {
+    position: absolute;
+    top: -38px;
+    left: -38px;
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    border-radius: 50%;
+    box-shadow: var(--shadow-warm);
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 0;
+  }
+
+  /* Page progress along the bottom edge of the header. Stays empty if the page cannot scroll. */
+  .scroll-thread {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--foil);
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-thread {
+      animation: scroll-thread linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* One foil line crossing under the header when the page changes. */
+  .page-line {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 2px;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .page-line > span {
+    display: block;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #b98d35 45%, #e3c676 80%, transparent);
+    animation: page-line 700ms var(--ease-in-out) both;
+  }
+
+  /* A band of gold light that crosses the wordmark. */
+  .wordmark {
+    position: relative;
+  }
+
+  .wordmark-light {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    mask-image: linear-gradient(105deg, transparent 32%, #000 46%, #000 54%, transparent 68%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-75%);
+  }
+
+  .wordmark-light > span {
+    display: block;
+    color: var(--color-gold-mid);
+    transform: translateX(75%);
+  }
+
+  .wordmark-light > span::before {
+    content: attr(data-word);
+  }
+
+  @media (hover: hover) {
+    a:hover .wordmark-light {
+      animation: wordmark-window 900ms var(--ease-in-out);
+    }
+
+    a:hover .wordmark-light > span {
+      animation: wordmark-word 900ms var(--ease-in-out);
+    }
+  }
+
+  a:focus-visible .wordmark-light {
+    animation: wordmark-window 900ms var(--ease-in-out);
+  }
+
+  a:focus-visible .wordmark-light > span {
+    animation: wordmark-word 900ms var(--ease-in-out);
+  }
+
   .type-hero {
     font-family: var(--font-display);
     font-size: clamp(2.5rem, 6.2vw, 5rem);
@@ -220,6 +466,112 @@
   }
 }
 
+@keyframes rise {
+  from {
+    transform: translateY(calc(105% + 0.2em));
+  }
+}
+
+@keyframes scroll-thread {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes page-line {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(225%);
+  }
+}
+
+@keyframes wordmark-window {
+  from {
+    opacity: 1;
+    transform: translateX(-75%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(75%);
+  }
+}
+
+@keyframes wordmark-word {
+  from {
+    transform: translateX(75%);
+  }
+  to {
+    transform: translateX(-75%);
+  }
+}
+
+/* Page change. Named pieces sit above the incoming page and do not animate themselves. */
+body > header {
+  view-transition-name: flux-header;
+}
+
+body > div:has(> [aria-controls="quick-answers-panel"]) {
+  view-transition-name: flux-quick;
+}
+
+.cursor-ring {
+  view-transition-name: flux-ring;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(flux-quick) {
+  z-index: 30;
+}
+
+::view-transition-group(flux-header) {
+  z-index: 40;
+}
+
+::view-transition-group(flux-ring) {
+  z-index: 70;
+}
+
+::view-transition-old(flux-header),
+::view-transition-old(flux-quick),
+::view-transition-old(flux-ring) {
+  display: none;
+}
+
+::view-transition-new(flux-header),
+::view-transition-new(flux-quick),
+::view-transition-new(flux-ring) {
+  animation: none;
+}
+
+::view-transition-old(.page-exit) {
+  animation: page-exit 140ms ease both;
+}
+
+::view-transition-new(.page-enter) {
+  animation: page-enter 350ms var(--ease-out) both;
+}
+
+@keyframes page-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
 @keyframes project-card-enter {
   from {
     opacity: 0;
@@ -281,5 +633,25 @@
 
   .spotlight-card::before {
     display: none;
+  }
+
+  .rise-word > span,
+  .wordmark-light,
+  .wordmark-light > span {
+    animation: none !important;
+  }
+
+  .scroll-thread,
+  .page-line,
+  .cursor-glow,
+  .cursor-silk,
+  .cursor-ring {
+    display: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
