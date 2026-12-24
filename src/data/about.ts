@@ -86,41 +86,46 @@ export const values: ValueItem[] = [
   },
 ];
 
+export type PortraitKind = "lead" | "designer" | "engineer" | "quality";
+
 export interface TeamMember {
-  name: string;
   role: string;
   summary: string;
-  initials: string;
-  toneClass: string;
+  portrait: PortraitKind;
+  sprint: string;
 }
 
 export const teamMembers: TeamMember[] = [
   {
-    name: "Placeholder Name",
     role: "Founder and lead engineer",
     summary: "Scopes the four-week sprint, architects the system, and leads your weekly demos.",
-    initials: "FL",
-    toneClass: "border-line-strong bg-tint text-ink",
+    portrait: "lead",
+    sprint: "In week 1 to 4 they guard the scope, review every change and run your weekly demo.",
   },
   {
-    name: "Placeholder Name",
     role: "Product designer",
     summary: "Turns rough ideas into clear user flows, design tokens, and responsive screens.",
-    initials: "PD",
-    toneClass: "border-line-strong bg-gold-light text-ink",
+    portrait: "designer",
+    sprint: "In week 1 to 4 they map the flows, draw the screens and refine them against the real build.",
   },
   {
-    name: "Placeholder Name",
     role: "Full-stack engineer",
     summary: "Builds the frontend, APIs, and database layer with strict types and tests.",
-    initials: "FE",
-    toneClass: "border-line-strong bg-paper text-gold",
+    portrait: "engineer",
+    sprint: "In week 1 to 4 they model the data, ship the features and keep staging up to date.",
   },
   {
-    name: "Placeholder Name",
     role: "QA and delivery",
     summary: "Verifies accessibility, mobile layouts, and deployment checks before launch.",
-    initials: "QD",
-    toneClass: "border-line-strong bg-canvas text-ink",
+    portrait: "quality",
+    sprint: "In week 1 to 4 they test each preview on real screen sizes and prepare the release.",
   },
+];
+
+/** What the client reviews at the end of each sprint week, in order. */
+export const weekReviews: string[] = [
+  "the written scope, route map and data model, ready for your sign-off.",
+  "the main screens working on a staging link you can open on your phone.",
+  "sign-in, payments and real data working end to end.",
+  "the live release, the repository and the handover notes.",
 ];

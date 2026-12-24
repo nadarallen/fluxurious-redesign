@@ -1,0 +1,62 @@
+@keyframes plate-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.plate {
+  animation: plate-settle 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.tile {
+  transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sprintLine {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .member:hover .sprintLine,
+  .member:focus-visible .sprintLine {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .member:hover .tile,
+  .member:focus-visible .tile {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .plate {
+    animation: none;
+  }
+
+  .tile,
+  .sprintLine {
+    transition: none;
+  }
+
+  .member:hover .tile,
+  .member:focus-visible .tile {
+    transform: none;
+  }
+}
+
+@media print {
+  .sprintLine {
+    opacity: 1;
+    transform: none;
+  }
+}
