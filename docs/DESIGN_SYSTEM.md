@@ -2,7 +2,7 @@
 
 Direction: a white gallery with gold as a material. Gold marks the thing that matters (the primary action, the finished work, the line that shows progress). Everything else is white, warm ink and thin rules. No purple, no dark sections, no cream-coloured page.
 
-One idea carries the site: **four plates, four weeks**. A sprint is drawn as four stacked plates that turn from outline to solid gold.
+One idea carries the site: **from bare board to takeoff in four weeks**. A sprint is drawn as gold-plated hardware being built, so the site reads as technology and not as jewellery.
 
 ## Sources
 
@@ -32,7 +32,7 @@ One idea carries the site: **four plates, four weeks**. A sprint is drawn as fou
 | `gold-light` | #f4e6b8 | highlights inside foil | |
 | `danger` | #b3261e | errors | 6.5:1 |
 
-`--foil`: `linear-gradient(105deg, #b98d35 0%, #e3c676 28%, #f4e6b8 46%, #d9b75f 64%, #b98d35 100%)`. Text on foil is always `ink` (at least 6:1). Foil appears on the primary button, the selected plate, progress lines and one closing band per page. Never on body text or headings.
+`--foil`: `linear-gradient(105deg, #b98d35 0%, #e3c676 28%, #f4e6b8 46%, #d9b75f 64%, #b98d35 100%)`. Text on foil is always `ink` (at least 6:1). Foil appears on the primary button, progress lines and one closing band per page. Never on body text or headings.
 
 ## Type: Syne for display, Plus Jakarta Sans for text
 
@@ -75,22 +75,24 @@ Container 76rem. Sections 72px on phones, 128px on desktop. Buttons are pills, 4
 
 ## Rules that never change
 
-The notice bar with "Assignment redesign by Allen, not the official Fluxurious Tech site" stays visible on every page. The form sends nothing and says so. Samples and placeholders are labelled. No images or logos from the live site.
+The notice bar with "Assignment redesign by Allen, not the official Fluxurious Tech site" stays visible on every page. The form sends nothing and says so. Samples and placeholders are labelled. No images or logos from the live site: the only picture files are renders of our own 3D models.
 
 ## 3D
 
-Depth is used in three places and nowhere else.
+Everything is raw WebGL2 with no package, lit by one shared studio (`three-d/studio.ts`).
 
-| Piece | How it is built | Where |
+| Piece | File | Where |
 |---|---|---|
-| Gold plates | `GoldPlates3D`, raw WebGL2, no package | Home hero and sprint stage, About "How we work" |
-| Tilting scenes | CSS 3D transforms, at most 7 degrees | Projects cards, case study scene, pricing plans (4 degrees) |
-| Project reel | CSS 3D transforms, at most 14 degrees | Home |
+| Drone and circuit board | `three-d/hardware/Hardware3D` | Home hero, sprint stage, About timeline, Services hero (board), Contact hero (drone) |
+| Four gold devices with a particle interface | `three-d/devices/Devices3D` | Home, "One design, every screen" |
+| Silk rope | `three-d/rope/SilkRope3D` | Home story |
+| Tilting scenes | CSS 3D transforms, at most 7 degrees | Projects cards, case study scene, pricing plans (3 degrees) |
 
-- The plates mean something: one plate is one week of the sprint. They land white and turn gold as the week is finished.
-- `GoldPlates3D` takes its size from `className`, so always give it a height. `progressRef` runs from 0 to 1; without it the finished stack is shown.
-- It draws only when something changes and only while it is near the screen. It starts after the page is idle.
-- Every 3D piece has a flat version: an SVG when WebGL2 or JavaScript is missing, and a still view under reduced motion.
+- The board means something: week 1 draws its copper, week 2 adds chips, week 3 adds ports, and in week 4 the drone takes off.
+- Always give a scene a height through `className`. `progressRef` runs from 0 to 1; without it the finished object is shown.
+- Scenes draw only near the screen and only while something changes. Shaders compile in the background and models are built in small steps.
+- On phones the picture stands first, and 3D starts at the first touch or scroll, or 2.5 seconds after load.
+- Without a graphics chip, or if frames get slow, the pictures in `public/stills` are used and follow the scroll. They are renders of these same models. No picture comes from the studio's site.
 - Tilt follows fine pointers only. Touch and keyboard focus never move a card.
 
 ## Cursor and ambient effects
@@ -102,28 +104,28 @@ The idea is light moving over gold. Every effect is a version of that, so the si
 | Cursor light | A soft gold glow trails the pointer, and a thin gold ring follows it. The ring opens around links and buttons and shows a word ("View", "Drag") where that helps | Every page |
 | Cursor silk | Fine gold silk strands flow out behind the pointer. They fan apart on fast moves, catch the light, and draw back in when the pointer stops | Every page, fainter over text and forms |
 | Magnetic buttons | Gold and outlined buttons lean up to 6px toward the pointer, and the foil highlight slides to where the pointer is | Every page |
-| Gold threads | Fine gold lines, like silk, that bend away from the pointer and ripple as you scroll | Behind each page's hero and the footer call to action |
+| Circuit field | Gold circuit traces. Signals run along them, and the copper lights up near the pointer | Behind each page's hero and the footer call to action |
 | Headline rise | Words rise into place one after another from behind a clean edge, once per page load | Each page's h1 |
 | Scroll thread | A thin foil line under the header shows how far down the page you are | Every page |
 | Page change | The new page fades up while a foil line crosses the top | Between pages |
 
 Rules:
 - The normal cursor always stays visible. The ring is decoration, never the only pointer.
-- Cursor effects run on a mouse or trackpad only. Touch gets the threads, the headline rise and the scroll thread.
-- Nothing moves for ever. Threads drift for up to 5 seconds, then rest until the pointer or the page moves.
-- One shared animation loop, which stops when nothing is changing. Only transform and opacity move, except inside the threads canvas.
-- Reduced motion turns all of it off, and shows the threads as a still drawing.
+- Cursor effects run on a mouse or trackpad only. Touch gets the circuit field, the headline rise and the scroll thread.
+- Nothing moves for ever. Signals run for up to 5 seconds, then rest until the pointer or the page moves.
+- One shared animation loop, which stops when nothing is changing. Only transform and opacity move, except inside a canvas.
+- Reduced motion turns all of it off, and shows the circuits as a still drawing.
 - Text is in the HTML and readable without JavaScript. Effects never catch clicks and are hidden from screen readers.
-- Threads stay faint enough behind text that contrast is still at least 4.5:1.
+- Circuits stay faint enough behind text that contrast is still at least 4.5:1.
 
 ## Page structure
 
-Layers, from back to front: threads, page content, cursor light, quick answers, header, cursor ring. Each page opens with `HeroShell`, which holds the threads and the h1 as `RiseText`. Below it, sections alternate between white and paper, and each page has one main scroll moment:
+Layers, from back to front: circuits, page content, cursor light, quick answers, header, cursor ring. Each page opens with `HeroShell`, which holds the circuits and the h1 as `RiseText`. Below it, sections alternate between white and paper, and each page has one main scroll moment:
 
 | Page | Main moment |
 |---|---|
-| Home | The silk rope: every discipline is a strand, and scrolling winds them into one. The four gold plates follow as the week-by-week view |
-| About | The gold line drawing through four weeks, plates beside it |
+| Home | The silk rope: every discipline is a strand, and scrolling winds them into one. The board and drone follow as the week-by-week view, then the four devices |
+| About | The gold line drawing through four weeks, the board built beside it |
 | Projects | Scenes that lean toward the pointer |
 | Case study | The scene standing up, then the drawn timeline |
 | Services | Service cards stacking |
@@ -145,5 +147,5 @@ Home tells one story: a product is a rope, and each discipline is a strand of it
 | 0.80 to 1.00 | The strands pull tight into one rope, light runs along it, the camera draws back | One rope. One team. Four weeks. |
 
 - Strands differ in weave as well as color, and each is named in words, so color is never the only clue.
-- The same thread links the site: it leaves the cursor as silk, lies behind the headlines, becomes the rope on Home, and is the line that draws through the timelines.
+- The same thread links the site: it leaves the cursor as silk, becomes the rope on Home, and is the line that draws through the timelines.
 - Reduced motion and no JavaScript: the finished rope as a still, with all the words as a normal list.

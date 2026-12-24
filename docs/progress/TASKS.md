@@ -3,10 +3,10 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files; keep this one short._
 
 ## Handoff
-- **Goal right now:** Finish the assignment: the site and docs are done; the Code0 steps are left.
-- **Last verified state:** `5fe46ee` on `t3/fluxurious-redesign` (2026-12-24): lint, type check, build and 8 tests pass; axe finds no violations; no sideways scroll at 360, 768, 1024 and 1440 px or at 200% text.
-- **Next action:** the owner runs the Code0 agents in the IDE; then record their findings in both log files.
-- **Blockers:** Code0 needs the owner's IDE session. Lighthouse needs the owner's OK to install. The written brief and deadline may be on Superset.
+- **Goal right now:** the owner tests the white and gold build at 127.0.0.1:3115 and sends a review.
+- **Last verified state:** `1c91f1f` (2026-12-24): lint, type check, build and 11 tests pass; no axe violations and no sideways scroll on 7 pages at 360, 768, 1024 and 1440 px; Lighthouse phone performance 84 to 99.
+- **Next action:** apply the owner's review, run an independent review, then deploy to Vercel as `allen-fluxurious-redesign` (no custom domain).
+- **Blockers:** the owner's review. Code0 needs the owner's IDE session.
 
 ## Board
 | ID | Task | Owner role | Owned paths | Status | Branch / result |
@@ -16,6 +16,9 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 | T-003 | UX review and fixes | ui-ux-designer, then implementation | src/ | done | `580f20a`, `5fe46ee` |
 | T-004 | README and redesign log | coordinator | README.md, docs/ | done | t3/fluxurious-redesign |
 | T-005 | Code0 audit, tests and fixes | owner and coordinator | docs/, src/ | blocked | needs the IDE |
+| T-006 | White and gold theme, 3D, cursor effects, all pages rebuilt | coordinator, frontend-dev | src/ | review | `1c91f1f` |
+| T-007 | Independent UX and code review | qa-reviewer | docs/progress/reviews/ | todo | |
+| T-008 | Deploy to Vercel | coordinator | | todo | after review |
 
 Status values: todo · in progress · review · done · blocked · pending user approval
 
