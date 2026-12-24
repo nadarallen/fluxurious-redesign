@@ -58,7 +58,7 @@ export function ContactForm() {
   }
 
   const inputClass =
-    "mt-2 block min-h-11 w-full rounded-xl border border-line-strong bg-panel px-4 py-2.5 text-sm text-white placeholder:text-muted focus:border-brand-soft focus:outline-none";
+    "mt-2 block min-h-11 w-full rounded-xl border border-line-strong bg-panel px-4 py-2.5 text-sm text-white placeholder:text-muted focus:border-brand-soft";
 
   return (
     <form
