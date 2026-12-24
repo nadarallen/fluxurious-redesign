@@ -1,50 +1,78 @@
-# Design system
+# Design system: white and gold
 
-Direction: dark navy/purple, calm and precise. The page earns trust with specifics (what was built, when, what you own), not with effects.
+Direction: a white gallery with gold as a material. Gold marks the thing that matters (the primary action, the finished work, the line that shows progress). Everything else is white, warm ink and thin rules. No purple, no dark sections, no cream-coloured page.
 
-Sources: the live site's look; UI UX Pro Max (`trust-authority-conversion` page pattern plus its UX rules for filters, empty states, hover, line length and reduced motion). Its first palette and style match (light pink, brutalist, Inter/Playfair) was rejected because the brief asks for the dark navy/purple theme.
+One idea carries the site: **four plates, four weeks**. A sprint is drawn as four stacked plates that turn from outline to solid gold.
 
-## Color tokens (contrast on `ink` / on `panel`)
+## Sources
+
+| Source | What it decided |
+|---|---|
+| UI UX Pro Max | Luxury palette (warm ink, white, deep gold), contrast and touch rules |
+| Scrolltide AI Studio | Scroll engine, pinned stage, drawn line, sideways reel, reveals, checks down the whole scroll |
+| React Bits | Ideas for the spotlight card and the stacking cards, rebuilt here without packages |
+| Emil Kowalski's skills | Press feedback, easing, durations, choreography, interruptible motion |
+| Impeccable, Taste, Frontend Design, Hallmark | No labels above headings, no arrows on links, no invented numbers, varied section shapes |
+| Brand references: Oura, Saint Laurent, Mercury | Gold on a light page, thin rules in place of boxes, light confident type |
+| Mobile Native, Fix Layout Shift, Break UI | 16px inputs, tap behaviour, reserved space, worst-case text |
+
+## Color tokens
+
 | Token | Value | Use | Contrast |
 |---|---|---|---|
-| `ink` | #0a0a1b | page background | - |
-| `panel` | #171726 | cards, inputs | - |
-| `line` | #2d2d42 | decorative borders | not used for meaning |
-| `line-strong` | #7c7a99 | input and control borders | at least 3:1 |
-| `text` | #ffffff | headings, key text | over 17:1 |
-| `muted` | #b9b7cc | body text | over 8:1 |
-| `brand-soft` | #d8b4fe | links, accents, focus ring | over 9:1 |
-| `brand` | #a855f7 | decoration only, never under white text | - |
-| `brand-deep` / `brand-hover` | #7e22ce / #6b21a8 | primary button, white text | over 6:1 |
+| `canvas` | #ffffff | page | |
+| `paper` | #faf8f3 | quiet alternate sections, inputs | |
+| `tint` | #f3ecd9 | selected and hover surfaces | |
+| `line` | #e8e0cd | decorative rules | not used for meaning |
+| `line-strong` | #8f7440 | control borders | over 4:1 on white |
+| `ink` | #17130b | headings, key text | 18.5:1 |
+| `muted` | #5c5546 | body text | 7.4:1 on white, 6.3:1 on tint |
+| `gold` | #7a5710 | gold text, links, icons, focus ring, notice bar | 6.6:1 on white |
+| `gold-mid` | #c9a047 | drawn lines, shapes, never text | |
+| `gold-light` | #f4e6b8 | highlights inside foil | |
+| `danger` | #b3261e | errors | 6.5:1 |
 
-One accent. Color never carries meaning alone: the selected filter also shows a check mark.
+`--foil`: `linear-gradient(105deg, #b98d35 0%, #e3c676 28%, #f4e6b8 46%, #d9b75f 64%, #b98d35 100%)`. Text on foil is always `ink` (at least 6:1). Foil appears on the primary button, the selected plate, progress lines and one closing band per page. Never on body text or headings.
 
-## Type (Syne display, Plus Jakarta Sans body)
-| Class | Size | Use |
+## Type: Syne for display, Plus Jakarta Sans for text
+
+| Class | Size | Weight |
 |---|---|---|
-| `type-hero` | clamp(2.25rem, 6vw, 3.75rem), line-height 1.08 | h1 |
-| `type-title` | clamp(1.75rem, 4vw, 2.5rem), 1.15 | h2 |
-| `type-card` | 1.25rem, 1.3 | h3 |
-| `type-figure` | clamp(1.75rem, 3vw, 2.25rem), 1.15, body font | stats and prices |
-| `type-lead` | clamp(1.0625rem, 1.6vw, 1.25rem), 1.6 | intros |
-| body | 1rem, 1.65 | text |
-| `type-label` | 0.875rem, 600 | labels, chips |
+| `type-hero` | clamp(2.5rem, 6.2vw, 5rem), line-height 1.02, -0.035em | 600 |
+| `type-title` | clamp(2rem, 4.4vw, 3.5rem), 1.06, -0.03em | 600 |
+| `type-card` | clamp(1.25rem, 1.8vw, 1.5rem), 1.25, -0.01em | 600 |
+| `type-figure` | clamp(2.25rem, 4vw, 3.25rem), body font, tabular numbers | 500 |
+| `type-lead` | clamp(1.0625rem, 1.5vw, 1.25rem), 1.6 | 400 |
+| `type-label` | 0.875rem | 600 |
 
-Headings use `text-wrap: balance`. Text blocks stop at 65ch. Nothing is smaller than 14px.
+Body 1rem at 1.65. Sentence case everywhere. Measure stops at 62ch. Nothing smaller than 14px, except the 13px notice bar on phones.
 
 ## Space and shape
-4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96. Section padding 48px mobile, 64px desktop. Card padding 24px. Container 72rem with 16px (mobile) or 24px gutters. Radius: 16px cards, 12px controls, full for chips.
 
-## Components
-Section, PageHero, ButtonLink, Card, Chip, StatCard, ProjectCard, ProjectVisual, SprintTimeline, CtaBand, Breadcrumbs.
-
-- **Buttons:** one primary per section; the label says what happens. 44px minimum height.
-- **Clickable cards:** the title link covers the card. Hover: border turns `brand-soft`, card lifts 2px, arrow moves 4px. Focus shows the same ring as everywhere else.
-- **Filters:** wrap, never scroll sideways; show counts; keep the choice in the URL; announce the result count.
-- **Empty state:** says why it is empty and offers one action.
+Container 76rem. Sections 72px on phones, 128px on desktop. Buttons are pills, 48px high. Cards are 24px, controls 12px. Shadows are warm and soft: `0 1px 2px rgb(60 42 8 / .05), 0 24px 48px -24px rgb(60 42 8 / .18)`. Not every group is a card: use thin rules, columns and open space, and vary the shape from one section to the next.
 
 ## Motion
-150ms for hover, 200ms for cards after a filter change. Only `transform` and `opacity`. Nothing is hidden until scroll. Under `prefers-reduced-motion`, all of it is off.
 
-## Breakpoints
-Designed at 360px first; checked at 360, 768, 1024 and 1440.
+- `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`; `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`.
+- Press 140ms, hover 200ms, panels 250ms, reveals 700ms with 70ms between siblings.
+- Only `transform`, `opacity` and SVG `stroke-dashoffset` move.
+- Scroll-driven motion is a function of scroll progress, written straight to the element, never through React state, and never with a CSS transition on the same property.
+- **Content is never hidden from people without JavaScript.** Reveals only hide elements that are still below the screen after the page is ready.
+- `prefers-reduced-motion`: pinned stages become ordinary sections in their finished state; reveals and smooth scrolling are off; colors still change.
+
+## Shared pieces
+
+| Piece | File | Notes |
+|---|---|---|
+| Scroll hook `useStage(ref, render)` | `src/lib/scroll.ts` | One rAF loop, runs only while a stage is on screen |
+| `Reveals` | `src/components/Reveals.tsx` | Watches `[data-reveal]`; `--i` sets the stagger |
+| `Icon` | `src/components/Icon.tsx` | One 24px stroke set, 1.5 weight |
+| `Accordion` | `src/components/Accordion.tsx` | Native `details`, animated height where supported |
+| `Tabs` | `src/components/Tabs.tsx` | Arrow keys, Home, End, `aria-selected`, sliding gold marker |
+| `Spotlight` | `src/components/Spotlight.tsx` | Soft gold light follows the pointer; nothing on touch |
+| `QuickAnswers` | `src/components/QuickAnswers.tsx` | Floating "Quick answers" panel with preset questions |
+| Button, Section, PageHero, CtaBand, Chip, Card | `src/components/ui.tsx` | |
+
+## Rules that never change
+
+The notice bar with "Assignment redesign by Allen, not the official Fluxurious Tech site" stays visible on every page. The form sends nothing and says so. Samples and placeholders are labelled. No images or logos from the live site.
