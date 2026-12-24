@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GoldThreads from "@/components/effects/GoldThreads";
 import { Icon, type IconName } from "@/components/Icon";
 import { contact, services } from "@/data/site";
 
@@ -24,10 +25,11 @@ const serviceIcons: Record<string, IconName> = {
 export default function Footer() {
   return (
     <footer className="bg-paper">
-      <div className="mx-auto max-w-[76rem] px-5 pt-14 sm:px-8 md:pt-20">
-        <div className="flex flex-col gap-6 border-b border-line-strong pb-10 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="type-title text-ink">Have something to build?</h2>
-          <div className="flex flex-wrap gap-3">
+      <div className="relative isolate overflow-clip border-b border-line-strong">
+        <GoldThreads mask="right" className="-z-10" />
+        <div className="mx-auto max-w-[76rem] px-5 py-20 sm:px-8 md:py-28">
+          <h2 className="type-title max-w-[14ch] text-ink">Have something to build?</h2>
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={contact.whatsapp.href}
               target="_blank"
@@ -39,14 +41,16 @@ export default function Footer() {
             </a>
             <a
               href={contact.email.href}
-              className="pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong bg-canvas px-6 font-semibold text-ink hover:bg-tint"
+              className="btn-outline pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong bg-canvas px-6 font-semibold text-ink hover:bg-tint"
             >
               <Icon name="mail" className="h-5 w-5 text-gold" />
               Email us
             </a>
           </div>
         </div>
+      </div>
 
+      <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
         <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div className="min-w-0">
             <Link href="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold tracking-[0.12em] text-ink">

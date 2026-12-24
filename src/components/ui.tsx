@@ -47,7 +47,7 @@ export function ButtonLink({
   const styles =
     variant === "primary"
       ? "foil border border-transparent"
-      : "border border-line-strong bg-canvas text-ink hover:bg-tint";
+      : "btn-outline border border-line-strong bg-canvas text-ink hover:bg-tint";
 
   return (
     <Link
@@ -128,7 +128,7 @@ export function PageHero({
   compactBottom?: boolean;
 }) {
   return (
-    <section className={`bg-canvas pt-14 ${compactBottom ? "pb-10" : "pb-14 md:pb-20"}`}>
+    <section className={`pt-14 ${compactBottom ? "pb-10" : "pb-14 md:pb-20"}`}>
       <div className="mx-auto grid max-w-[76rem] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className={illustration ? "lg:col-span-7" : "lg:col-span-10"}>
           <h1 className="type-hero max-w-[14ch] text-ink">{title}</h1>
