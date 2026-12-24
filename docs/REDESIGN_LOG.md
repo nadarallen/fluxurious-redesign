@@ -1,6 +1,6 @@
 # Redesign log
 
-Before is the live site as measured on 24 December 2026. After is this repo's production build on the same laptop. The same rows are in [redesign-log.csv](redesign-log.csv).
+Before is the live site as measured on 24 December 2026. After is this repo's production build; the scores below come from the deployed site. The same rows are in [redesign-log.csv](redesign-log.csv).
 
 ## What the redesign is worth
 
@@ -13,31 +13,26 @@ Before is the live site as measured on 24 December 2026. After is this repo's pr
 | Projects | 6 one-line cards | 8 case studies with search, filters and detail pages | Shows results, not only names |
 | Pricing | "Transparent", no prices | 3 sample prices and an estimator | Visitors can qualify themselves |
 | axe violations | On 6 of 6 pages | None on the 7 pages checked | Usable by more people |
-| Page weight, Home | 11,432 KB | 449 KiB on a phone | Quicker on mobile data |
+| Page weight, Home | 11,432 KB | 448 KB on a phone | Quicker on mobile data |
 
-The business impact column is a reasoned expectation, not a measured result. Page weights are comparable. Load times are not: the live site was measured over the internet and this build on the same machine.
+The business impact column is a reasoned expectation, not a measured result.
 
 Placeholders the studio would need to replace: team, testimonials, case-study results and prices.
 
 ## Lighthouse 13.9.1
 
-Phone profile, on a laptop with built-in graphics. Live scores are from the same tool on the same day.
+Original → redesign, both measured over the internet on 24 December 2026, phone profile, one run per page. The redesign is <https://allen-fluxurious-redesign.vercel.app>, built from `6bdc95d`.
 
-| Page | Performance, live | Performance, redesign | Accessibility, live | Accessibility, redesign |
+| Page | Performance | Main content appears | Page weight | Accessibility |
 |---|---|---|---|---|
-| Home | 53 | 95 | 94 | 100 |
-| About | 70 | 99 | 98 | 100 |
-| Services | 53 | 96 | 98 | 100 |
-| Projects | 66 | 93 | 98 | 100 |
-| Pricing | 64 | 95 | 98 | 100 |
-| Contact | 64 | 97 | 98 | 100 |
+| Home | 60 → **83** | 8.2 s → **1.3 s** | 11,432 KB → **448 KB** | 94 → **100** |
+| About | 65 → **99** | 7.0 s → **1.1 s** | 1,850 KB → **470 KB** | 98 → **100** |
+| Services | 60 → **96** | 5.5 s → **2.0 s** | 1,528 KB → **422 KB** | 98 → **100** |
+| Projects | 67 → **84** | 6.8 s → **1.1 s** | 20,465 KB → **379 KB** | 98 → **100** |
+| Pricing | 63 → **95** | 6.9 s → **1.8 s** | 1,528 KB → **488 KB** | 98 → **100** |
+| Contact | 72 → **99** | 5.5 s → **0.9 s** | 1,528 KB → **323 KB** | 98 → **100** |
 
-| Page weight on a phone | Live | Redesign |
-|---|---|---|
-| Home | 11,432 KB | 449 KiB |
-| Projects | 20,465 KB | 378 KiB |
-
-Performance moves by several points between runs. The redesign scores 60 to 63 for SEO because it deliberately tells search engines to stay away. On the desktop profile Home scores 99 and Contact 100. Redesign scores are for `04513f8`.
+Performance moves by several points between runs. Home and Projects vary most, because their 3D and scenes keep the processor busy for a moment: local runs scored 95 and 93. The redesign scores 60 to 63 for SEO because it deliberately tells search engines to stay away.
 
 ## Tools
 

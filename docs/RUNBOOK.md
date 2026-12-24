@@ -2,8 +2,8 @@
 
 ## Release
 1. `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm test`. Stop if any fails.
-2. Deploy a preview from the tested commit to the Vercel project `allen-fluxurious-redesign`. Do not attach a custom domain.
-3. Smoke test the preview, then promote it.
+2. Export the commit with `git archive` into a clean folder, so no git history or author email is uploaded, and leave out `docs/`, `tests/` and `AGENTS.md`. Deploy a preview from the tested commit to the Vercel project `allen-fluxurious-redesign`. Do not attach a custom domain.
+3. Smoke test the preview, then run `vercel deploy --prod`.
 
 ## Smoke test
 - Home, About, Services, Projects, one case study, Pricing and Contact return 200; `/nope` returns 404.

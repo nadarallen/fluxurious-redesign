@@ -2,6 +2,37 @@
 
 A rebuild of fluxurioustech.com with improved About and Projects pages. It is an assignment by Allen and is not affiliated with the studio. The phone, email and WhatsApp are the studio's own public details. Team, testimonials, case-study results and prices are placeholders, labelled as such on the page.
 
+**Live: <https://allen-fluxurious-redesign.vercel.app>**
+
+## Live details
+
+| | |
+|---|---|
+| Address | https://allen-fluxurious-redesign.vercel.app |
+| Released | 24 December 2026, from commit `6bdc95d` |
+| Hosting | Vercel, project `allen-fluxurious-redesign`, no custom domain |
+| Built with | Next.js 16, React 19, TypeScript, Tailwind CSS 4 and hand-written WebGL. No other runtime packages |
+| Search engines | Told to stay away, because this is not the studio's official site |
+| Contact form | A demo: it sends and saves nothing |
+| Cookies and tracking | None |
+
+Checked on the live address: all seven page types load, unknown addresses return 404, HTTP redirects to HTTPS, the security headers are present, and there are no browser errors or requests to other sites.
+
+### Live site compared with this redesign
+
+Original → redesign. Both measured over the internet on 24 December 2026 with Lighthouse 13.9.1, phone profile, one run per page. Performance moves by several points between runs.
+
+| Page | Performance | Main content appears | Page weight | Accessibility |
+|---|---|---|---|---|
+| Home | 60 → **83** | 8.2 s → **1.3 s** | 11,432 KB → **448 KB** | 94 → **100** |
+| About | 65 → **99** | 7.0 s → **1.1 s** | 1,850 KB → **470 KB** | 98 → **100** |
+| Services | 60 → **96** | 5.5 s → **2.0 s** | 1,528 KB → **422 KB** | 98 → **100** |
+| Projects | 67 → **84** | 6.8 s → **1.1 s** | 20,465 KB → **379 KB** | 98 → **100** |
+| Pricing | 63 → **95** | 6.9 s → **1.8 s** | 1,528 KB → **488 KB** | 98 → **100** |
+| Contact | 72 → **99** | 5.5 s → **0.9 s** | 1,528 KB → **323 KB** | 98 → **100** |
+
+Every change with its test, result and business value is in [docs/REDESIGN_LOG.md](docs/REDESIGN_LOG.md). What was checked before release, and what is still open, is in [docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST.md). Release and rollback steps are in [docs/RUNBOOK.md](docs/RUNBOOK.md).
+
 ## Run it
 
 Requires Node.js 20.9 or newer.

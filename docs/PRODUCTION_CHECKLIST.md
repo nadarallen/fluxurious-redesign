@@ -1,16 +1,16 @@
 # Production checklist
 
-Completed from the owner's *Website Production Readiness Checklist* on 24 December 2026, against commit `04513f8` running as a local production build.
+Completed from the owner's *Website Production Readiness Checklist* on 24 December 2026, against commit `04513f8` as a local production build, then on the live site.
 
 | Release sign-off | |
 |---|---|
 | Project | Fluxurious redesign (assignment) |
-| Environment | Local production build. Not deployed yet |
+| Environment | Production: https://allen-fluxurious-redesign.vercel.app, from commit `6bdc95d` (same site code) |
 | Checked by | Claude Code; owner sign-off pending |
-| Decision | **No-go for production today.** Ready for a Vercel preview once the owner has reviewed it |
+| Decision | **Go**, on the owner's instruction, with the risks below open |
 | Known risks | F7, F8 and F9 below |
 
-**82 verified, 67 not applicable, 16 open**, out of 165 items. No Critical or High findings. This is not a full security audit: it covers automated scans and browser tests, not an outside penetration test.
+**87 verified, 68 not applicable, 10 open**, out of 165 items. No Critical or High findings. This is not a full security audit: it covers automated scans and browser tests, not an outside penetration test.
 
 `[x]` verified by running it · `[-]` does not apply, with the reason · `[ ]` still open
 
@@ -25,12 +25,12 @@ Completed from the owner's *Website Production Readiness Checklist* on 24 Decemb
 | F5 | Low | Fixed | No share picture or Apple icon, and the server named its framework | Added both; header removed |
 | F6 | Low | Open | The policy allows inline scripts, which prerendered Next.js pages need | Acceptable while no visitor text is shown on the page; revisit if a backend is added |
 | F7 | Medium | Open | Firefox, Safari, Edge and real phones are untested | Owner to try them, or allow a test browser install |
-| F8 | Medium | Open | No independent review yet | Planned before deployment |
-| F9 | Medium | Open | No error tracking or uptime alerts | Choose a service after deployment |
+| F8 | Medium | Open | No independent review yet | Released first at the owner's request; review to follow |
+| F9 | Medium | Open | No error tracking or uptime alerts | Owner to choose a service |
 | F10 | Low | Open | No privacy policy or terms | Needed only if the site goes live for real |
 | F11 | Low | Open | The team, quotes and prices are samples | Labelled as samples; replace before any real use |
 
-## Lighthouse
+## Lighthouse, local build
 
 | Page | Performance (phone) | Accessibility | Best practices |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Completed from the owner's *Website Production Readiness Checklist* on 24 Decemb
 | Pricing | 95 | 100 | 100 |
 | Contact | 97 | 100 | 100 |
 
-Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden from search on purpose.
+Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden from search on purpose. Live scores are in the README.
 
 ## 1. UI/UX & Design
 
@@ -92,8 +92,8 @@ Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden fro
 
 ## 4. Security
 
-- [ ] **HTTPS enforced everywhere**: Needs the Vercel deployment; Vercel serves HTTPS.
-- [ ] **HTTP redirects to HTTPS**: Needs the Vercel deployment.
+- [x] **HTTPS enforced everywhere**: Live address is HTTPS with HSTS.
+- [x] **HTTP redirects to HTTPS**: http:// returns 308 to https://.
 - [-] **Secure, HttpOnly, and appropriate SameSite cookie settings**: The site sets no cookies and stores nothing (checked in the browser).
 - [-] **Server-side authorization on every protected operation**: No accounts, sign-in or roles.
 - [-] **Role-based access control enforced server-side**: No accounts, sign-in or roles.
@@ -102,7 +102,7 @@ Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden fro
 - [x] **Protection against XSS**: Script text typed in the form did not run; no typed text is put into the page as HTML; security policy added.
 - [-] **CSRF protection where applicable**: No action changes anything on a server.
 - [-] **Rate limiting on login, registration, OTP, and sensitive APIs**: No backend, API or database in this site.
-- [x] **Secure CORS allowlist**: No cross-origin access is opened; the site makes no outside requests.
+- [x] **Secure CORS allowlist**: No API or private data to protect. Vercel lets other sites read these public pages; the site makes no outside requests.
 - [x] **Content Security Policy configured and tested**: Added and tested on 7 pages with 0 violations. Prerendered pages still need inline scripts (finding F6).
 - [x] **Security headers configured (HSTS, frame restrictions, nosniff, etc.)**: HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, opener policy; guarded by a test.
 - [-] **Secrets stored in environment variables or a secrets manager**: The site needs no secrets.
@@ -153,7 +153,7 @@ Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden fro
 - [x] **Unused CSS and dependencies removed**: Tailwind only ships used classes; 3 runtime packages.
 - [x] **Caching configured for static assets**: Build files: one year, immutable. Stills: one day, then refreshed.
 - [x] **Compression enabled (Brotli or gzip)**: gzip seen locally; Vercel adds Brotli.
-- [ ] **CDN configured where appropriate**: Needs the Vercel deployment; Vercel serves files from its CDN.
+- [x] **CDN configured where appropriate**: Vercel CDN; served from Mumbai in the live test.
 - [-] **Database queries optimized**: No backend, API or database in this site.
 - [x] **No unnecessary API calls or repeated rendering**: No API calls; 3D and cursor effects rest when nothing moves.
 - [x] **Core Web Vitals checked (LCP, INP, CLS)**: Lab: LCP 0.9 to 2.6 s, layout shift 0, blocked time 110 to 330 ms on a phone profile. INP needs real visitors.
@@ -168,7 +168,7 @@ Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden fro
 - [-] **Canonical URLs configured**: Left out on purpose: this copy must not compete with the real site.
 - [-] **XML sitemap generated**: Left out on purpose: the site is hidden from search.
 - [-] **robots.txt configured correctly**: Left out on purpose: search engines must be able to read the noindex tag.
-- [x] **Open Graph and social sharing metadata**: Added, with a share picture that says it is an assignment. The picture address needs a check after deployment.
+- [x] **Open Graph and social sharing metadata**: Added, with a share picture that says it is an assignment. The live address was checked.
 - [x] **Favicon and app icons configured**: SVG icon and a new 180 px Apple icon; original mark.
 - [x] **Images have meaningful alt text**: axe 0 issues; crawler found no image without alt.
 - [-] **Structured data added where relevant**: Would describe the real company, so left out.
@@ -196,7 +196,7 @@ Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden fro
 - [-] **Production environment variables configured**: None needed.
 - [x] **Correct production build tested**: All results here come from `npm run build` and `npm start`.
 - [-] **Domain DNS records configured correctly**: No custom domain by the owner's rule.
-- [ ] **SSL certificate installed and auto-renewal verified**: Needs the Vercel deployment.
+- [x] **SSL certificate installed and auto-renewal verified**: Valid on the live address; Vercel renews it.
 - [-] **Reverse proxy configured correctly**: Vercel handles it.
 - [-] **Firewall exposes only necessary ports**: Vercel handles it.
 - [-] **SSH access secured; root login restricted where practical**: No server to sign in to.
@@ -207,9 +207,9 @@ Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden fro
 - [x] **Deployment and rollback procedures documented**: `docs/RUNBOOK.md`.
 - [-] **Database migration procedure tested**: No backend, API or database in this site.
 - [-] **Server time and timezone configured**: No page depends on the time.
-- [ ] **Disk, RAM, CPU, and connection limits monitored**: Needs the Vercel deployment.
+- [-] **Disk, RAM, CPU, and connection limits monitored**: Vercel handles it; the pages are static.
 - [x] **Development tools and debug endpoints disabled**: Production build only; the temporary crash page returns 404.
-- [ ] **Staging environment tested before production**: Use a Vercel preview first.
+- [ ] **Staging environment tested before production**: Released straight to production at the owner's request, after the local production build passed.
 
 ## 11. Testing & Quality Assurance
 
@@ -230,9 +230,9 @@ Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden fro
 
 ## 12. Monitoring & Maintenance
 
-- [ ] **Application logs configured**: Vercel keeps runtime logs after deployment.
+- [x] **Application logs configured**: Vercel keeps build and runtime logs.
 - [ ] **Centralized error tracking configured**: Not set up; needs the owner to choose a service.
-- [ ] **Uptime monitoring configured**: Not set up; needs the public address.
+- [ ] **Uptime monitoring configured**: Not set up; needs the owner to choose a service.
 - [-] **Server resource monitoring configured**: Vercel handles it.
 - [-] **Database health monitoring configured**: No backend, API or database in this site.
 - [ ] **Alerts for critical failures configured**: Comes with uptime monitoring.
@@ -268,21 +268,21 @@ Desktop: Home 99, Contact 100. SEO reads 60 to 63 because the site is hidden fro
 | 1. Development complete | Done | Waiting for the owner's review |
 | 2. Code quality | Partly done | Lint, types, audit and tests pass; independent review open |
 | 3. Security audit | Partly done | Scans and browser tests done; no outside penetration test |
-| 4. Staging deployment | Open | Needs the Vercel deployment |
+| 4. Staging deployment | Skipped | Owner asked to go live directly |
 | 5. Performance testing | Done | Lighthouse and a local load test |
-| 6. Production infrastructure | Open | Needs the Vercel deployment |
-| 7. Production release | Open | Needs the Vercel deployment |
-| 8. Post-deployment | Open | Needs the Vercel deployment |
+| 6. Production infrastructure | Partly done | HTTPS and CDN on; monitoring open |
+| 7. Production release | Done | Live, smoke test passed |
+| 8. Post-deployment | Open | Monitoring not set up |
 
 ## Final release gate
 
 - [x] **All Critical and High severity findings are fixed or formally accepted by the release owner**: No Critical or High findings were found.
-- [ ] **Critical user journeys pass in the production-like staging environment**: Pass on the local production build; staging comes with Vercel.
+- [ ] **Critical user journeys pass in the production-like staging environment**: Passed on the local production build and on the live site; there was no staging step.
 - [-] **Backups exist and a restoration path has been tested**: No data; the code is in git.
-- [ ] **Monitoring, error reporting, and alerting are active**: After deployment.
+- [ ] **Monitoring, error reporting, and alerting are active**: Error tracking and uptime alerts are not set up.
 - [x] **Rollback or recovery steps are documented and available**: `docs/RUNBOOK.md`.
 - [-] **Production secrets and access permissions have been reviewed**: No secrets; Vercel access is the owner's account only.
-- [ ] **Smoke tests pass after deployment**: After deployment.
+- [x] **Smoke tests pass after deployment**: All pages, 404, headers, banner, form and share picture passed on the live address.
 
 ## Tools
 
