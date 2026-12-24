@@ -1,21 +1,48 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Syne } from "next/font/google";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Fluxurious redesign (assignment)",
-  description: "Placeholder description. Assignment redesign, not affiliated.",
+  title: {
+    default: "Fluxurious redesign (assignment)",
+    template: "%s | Fluxurious redesign (assignment)",
+  },
+  description:
+    "Product engineering studio delivering web applications, design systems, and cloud backends in focused 4-week sprints.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="flex min-h-screen flex-col">
+    <html lang="en" className={`${syne.variable} ${plusJakarta.variable}`}>
+      <body className="flex min-h-screen flex-col bg-ink text-text antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand-deep focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
+        <main id="main" className="w-full flex-1">
           {children}
         </main>
         <Footer />
