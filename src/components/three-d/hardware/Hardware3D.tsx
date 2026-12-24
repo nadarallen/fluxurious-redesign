@@ -2,12 +2,12 @@
 
 import { Scene3D, type Scene3DProps } from "../Scene3D";
 import { boardStill, deviceStills, droneStill } from "../stills";
-import { createHardwareRenderer, type HardwareView } from "./renderer";
+import { hardwareScene, type HardwareView } from "./renderer";
 
 const views = {
-  both: { create: (canvas: HTMLCanvasElement) => createHardwareRenderer(canvas, "both"), stills: deviceStills },
-  board: { create: (canvas: HTMLCanvasElement) => createHardwareRenderer(canvas, "board"), stills: [boardStill] },
-  drone: { create: (canvas: HTMLCanvasElement) => createHardwareRenderer(canvas, "drone"), stills: [droneStill] },
+  both: { scene: hardwareScene("both"), stills: deviceStills },
+  board: { scene: hardwareScene("board"), stills: [boardStill] },
+  drone: { scene: hardwareScene("drone"), stills: [droneStill] },
 };
 
 /**

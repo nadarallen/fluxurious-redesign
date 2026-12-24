@@ -1,5 +1,6 @@
-import { linkProgram } from "../link";
+import { frameCheck, linkProgram, once, openContext } from "../link";
 import { clamp, easeOutCubic, lookAt, multiplyMat4, perspective, rotationX, rotationY, rotationZ, translation, type Mat4, type Vec3 } from "../math";
+import type { Scene } from "../useScene3D";
 import { FLOATS, type Mesh } from "./mesh";
 import { BOARD, MOTORS, ROTOR_HEIGHT, blurMesh, boardMesh, chipsMesh, droneMesh, portsMesh, rotorMesh } from "./model";
 import { groundFragment, groundVertex, hardwareFragment, hardwareVertex } from "./shaders";
@@ -32,13 +33,33 @@ const FRAMING: Record<HardwareView, { target: number; lens: number }> = {
   drone: { target: -0.1, lens: 26 },
 };
 
-export function createHardwareRenderer(canvas: HTMLCanvasElement, view: HardwareView): HardwareRenderer | null {
-  const context = canvas.getContext("webgl2", {
-    alpha: true,
-    antialias: true,
-    premultipliedAlpha: true,
-    powerPreference: "low-power", failIfMajorPerformanceCaveat: true,
+const ready = (build: () => Mesh) =>
+  once(() => {
+    const mesh = build();
+    return { values: mesh.toArray(), count: mesh.count };
   });
+const models = {
+  board: ready(boardMesh),
+  chips: ready(chipsMesh),
+  ports: ready(portsMesh),
+  drone: ready(droneMesh),
+  rotor: ready(rotorMesh),
+  blur: ready(blurMesh),
+};
+const boardPicture = once(paintBoard);
+
+export function hardwareScene(view: HardwareView): Scene {
+  const board = [models.board, models.chips, models.ports, boardPicture];
+  const drone = [models.drone, models.rotor, models.blur];
+  return {
+    programs: [[hardwareVertex, hardwareFragment], [groundVertex, groundFragment]],
+    models: [...(view === "drone" ? [] : board), ...(view === "board" ? [] : drone)],
+    create: (canvas) => createHardwareRenderer(canvas, view),
+  };
+}
+
+export function createHardwareRenderer(canvas: HTMLCanvasElement, view: HardwareView): HardwareRenderer | null {
+  const context = openContext(canvas);
   if (!context) return null;
   const gl = context;
 
@@ -48,18 +69,18 @@ export function createHardwareRenderer(canvas: HTMLCanvasElement, view: Hardware
   const showBoard = view !== "drone";
   const showDrone = view !== "board";
   const parts = {
-    board: showBoard ? upload(boardMesh()) : null,
-    chips: showBoard ? upload(chipsMesh()) : null,
-    ports: showBoard ? upload(portsMesh()) : null,
-    drone: showDrone ? upload(droneMesh()) : null,
-    rotor: showDrone ? upload(rotorMesh()) : null,
-    blur: showDrone ? upload(blurMesh()) : null,
+    board: showBoard ? upload(models.board()) : null,
+    chips: showBoard ? upload(models.chips()) : null,
+    ports: showBoard ? upload(models.ports()) : null,
+    drone: showDrone ? upload(models.drone()) : null,
+    rotor: showDrone ? upload(models.rotor()) : null,
+    blur: showDrone ? upload(models.blur()) : null,
   };
 
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
   if (showBoard) {
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paintBoard());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, boardPicture());
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -88,13 +109,14 @@ export function createHardwareRenderer(canvas: HTMLCanvasElement, view: Hardware
   gl.clearColor(0, 0, 0, 0);
   let viewProjection: Mat4 = new Float32Array(16);
   let disposed = false;
+  const works = frameCheck(gl);
 
-  function upload(mesh: Mesh): Part {
+  function upload({ values, count }: { values: Float32Array<ArrayBuffer>; count: number }): Part {
     const array = gl.createVertexArray();
     const buffer = gl.createBuffer();
     gl.bindVertexArray(array);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, mesh.toArray(), gl.STATIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, values, gl.STATIC_DRAW);
     let offset = 0;
     [3, 3, 2, 2].forEach((size, index) => {
       gl.enableVertexAttribArray(index);
@@ -102,7 +124,7 @@ export function createHardwareRenderer(canvas: HTMLCanvasElement, view: Hardware
       offset += size;
     });
     gl.bindVertexArray(null);
-    return { array, buffer, count: mesh.count };
+    return { array, buffer, count };
   }
 
   function draw(part: Part | null, model: Mat4, build: number, drop: number) {
@@ -213,7 +235,7 @@ export function createHardwareRenderer(canvas: HTMLCanvasElement, view: Hardware
         gl.depthMask(true);
       }
       gl.bindVertexArray(null);
-      return gl.getError() === gl.NO_ERROR;
+      return works();
     },
     dispose() {
       if (disposed) return;

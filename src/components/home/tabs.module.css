@@ -213,3 +213,10 @@
     transition: none;
   }
 }
+
+/* Without scripts every panel is shown, so the tab column goes away. */
+@media (scripting: none) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

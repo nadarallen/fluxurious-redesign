@@ -2,7 +2,7 @@
 
 import { useRef, useState, type RefObject } from "react";
 import { Stills } from "./Stills";
-import { useScene3D, type SceneRenderer } from "./useScene3D";
+import { useScene3D, type Scene } from "./useScene3D";
 
 export type Scene3DProps = {
   /** 0 to 1. Leave it out to show the finished object. */
@@ -16,7 +16,7 @@ export type Scene3DProps = {
  * never runs, the stills follow the scroll instead, so the story still works.
  */
 export function Scene3D({
-  create,
+  scene,
   ambient,
   stills,
   fit = "object-contain",
@@ -25,7 +25,7 @@ export function Scene3D({
   className = "",
   label,
 }: Scene3DProps & {
-  create: (canvas: HTMLCanvasElement) => SceneRenderer | null;
+  scene: Scene;
   ambient?: boolean;
   stills: string[];
   fit?: "object-contain" | "object-cover";
@@ -34,7 +34,7 @@ export function Scene3D({
   const wrapper = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [drawing, setDrawing] = useState<"waiting" | "live" | "unavailable">("waiting");
-  useScene3D({ wrapper, canvas }, create, { progressRef, ambient, onChange: setDrawing });
+  useScene3D({ wrapper, canvas }, scene, { progressRef, ambient, onChange: setDrawing });
 
   return (
     <div ref={wrapper} role="img" aria-label={label} className={className}>

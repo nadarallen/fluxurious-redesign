@@ -1,5 +1,6 @@
 import { clamp, easeOutCubic, lookAt, multiplyMat4, perspective, rotationZ, translation, type Vec3 } from "../math";
-import { linkProgram } from "../link";
+import type { Scene } from "../useScene3D";
+import { frameCheck, linkProgram, once, openContext } from "../link";
 import { ropeFragment, ropeVertex, shadowFragment, shadowVertex } from "./shaders";
 
 const RINGS = 420;
@@ -42,18 +43,21 @@ const CAMERA: CameraKey[] = [
   { at: 1, x: 0, distance: 8.6, height: 0.9, roll: -0.2 },
 ];
 
+const ropeTube = once(tubeMesh);
+
+export const ropeScene: Scene = {
+  programs: [[ropeVertex, ropeFragment], [shadowVertex, shadowFragment]],
+  models: [ropeTube],
+  create: createRopeRenderer,
+};
+
 export function createRopeRenderer(canvas: HTMLCanvasElement): RopeRenderer | null {
-  const gl = canvas.getContext("webgl2", {
-    alpha: true,
-    antialias: true,
-    premultipliedAlpha: true,
-    powerPreference: "low-power", failIfMajorPerformanceCaveat: true,
-  });
+  const gl = openContext(canvas);
   if (!gl) return null;
 
   const rope = linkProgram(gl, ropeVertex, ropeFragment);
   const shadow = linkProgram(gl, shadowVertex, shadowFragment);
-  const tube = tubeMesh();
+  const tube = ropeTube();
   const array = gl.createVertexArray();
   const emptyArray = gl.createVertexArray();
   const vertices = gl.createBuffer();
@@ -98,6 +102,7 @@ export function createRopeRenderer(canvas: HTMLCanvasElement): RopeRenderer | nu
 
   let aspect = 1;
   let disposed = false;
+  const works = frameCheck(gl);
 
   return {
     resize(width, height, pixelRatio) {
@@ -170,7 +175,7 @@ export function createRopeRenderer(canvas: HTMLCanvasElement): RopeRenderer | nu
         gl.drawElements(gl.TRIANGLES, tube.indices.length, gl.UNSIGNED_SHORT, 0);
       });
       gl.bindVertexArray(null);
-      return gl.getError() === gl.NO_ERROR;
+      return works();
     },
     dispose() {
       if (disposed) return;

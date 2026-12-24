@@ -1,8 +1,8 @@
 import { FLOATS, type Mesh } from "../hardware/mesh";
 import { groundFragment, groundVertex } from "../hardware/shaders";
-import { linkProgram } from "../link";
+import { frameCheck, linkProgram, once, openContext } from "../link";
 import { clamp, lookAt, multiplyMat4, perspective, rotationX, rotationZ, translation, type Mat4, type Vec3 } from "../math";
-import type { SceneRenderer } from "../useScene3D";
+import type { Scene, SceneRenderer } from "../useScene3D";
 import { PARTICLE_FLOATS, interfaceParticles } from "./interface";
 import { LAPTOP_DEPTH, SCREENS, deviceNames, keyboardMesh, lidMesh, monitorMesh, phoneMesh, tabletMesh, type DeviceName } from "./model";
 import { bodyFragment, bodyVertex, dustFragment, dustVertex } from "./shaders";
@@ -24,8 +24,24 @@ const DISTANCE = 9;
 
 type Part = { array: WebGLVertexArrayObject; buffer: WebGLBuffer; count: number };
 
+const ready = (build: () => Mesh) => once(() => build().toArray());
+const models = {
+  monitor: ready(monitorMesh),
+  laptop: ready(lidMesh),
+  tablet: ready(tabletMesh),
+  phone: ready(phoneMesh),
+  keyboard: ready(keyboardMesh),
+};
+const allDust = once(() => interfaceParticles([...deviceNames, "loose"], GROUPS));
+
+export const devicesScene: Scene = {
+  programs: [[bodyVertex, bodyFragment], [dustVertex, dustFragment], [groundVertex, groundFragment]],
+  models: [...Object.values(models), allDust],
+  create: (canvas) => createDevicesRenderer(canvas, "all"),
+};
+
 export function createDevicesRenderer(canvas: HTMLCanvasElement, view: DeviceView): SceneRenderer | null {
-  const context = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
+  const context = openContext(canvas);
   if (!context) return null;
   const gl = context;
   const body = linkProgram(gl, bodyVertex, bodyFragment);
@@ -34,11 +50,10 @@ export function createDevicesRenderer(canvas: HTMLCanvasElement, view: DeviceVie
   const empty = gl.createVertexArray();
 
   const shown: DeviceName[] = view === "all" ? [...deviceNames] : [view];
-  const builders = { monitor: monitorMesh, laptop: lidMesh, tablet: tabletMesh, phone: phoneMesh };
-  const bodies = new Map<string, Part>(shown.map((name) => [name, uploadMesh(builders[name]())]));
-  if (shown.includes("laptop")) bodies.set("keyboard", uploadMesh(keyboardMesh()));
+  const bodies = new Map<string, Part>(shown.map((name) => [name, uploadMesh(models[name]())]));
+  if (shown.includes("laptop")) bodies.set("keyboard", uploadMesh(models.keyboard()));
   const particles = upload(
-    interfaceParticles(view === "all" ? [...shown, "loose"] : shown, GROUPS),
+    view === "all" ? allDust() : interfaceParticles(shown, GROUPS),
     PARTICLE_FLOATS,
     [4, 4],
   );
@@ -61,6 +76,7 @@ export function createDevicesRenderer(canvas: HTMLCanvasElement, view: DeviceVie
   let aspect = 1;
   let grain = 1;
   let disposed = false;
+  const works = frameCheck(gl);
 
   function upload(values: Float32Array<ArrayBuffer>, floats: number, sizes: number[]): Part {
     const array = gl.createVertexArray();
@@ -78,8 +94,8 @@ export function createDevicesRenderer(canvas: HTMLCanvasElement, view: DeviceVie
     return { array, buffer, count: values.length / floats };
   }
 
-  function uploadMesh(mesh: Mesh) {
-    return upload(mesh.toArray(), FLOATS, [3, 3, 2, 2]);
+  function uploadMesh(values: Float32Array<ArrayBuffer>) {
+    return upload(values, FLOATS, [3, 3, 2, 2]);
   }
 
   return {
@@ -182,7 +198,7 @@ export function createDevicesRenderer(canvas: HTMLCanvasElement, view: DeviceVie
       gl.drawArrays(gl.POINTS, 0, particles.count);
       gl.depthMask(true);
       gl.bindVertexArray(null);
-      return gl.getError() === gl.NO_ERROR;
+      return works();
     },
 
     dispose() {

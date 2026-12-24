@@ -38,11 +38,8 @@ export function RopeStory() {
   }
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-labelledby="rope-title" data-rope>
-      <noscript>
-        <style>{`[data-rope]{height:auto!important}[data-rope-stage]{position:relative!important;height:auto!important}[data-rope-beat]{position:static!important;opacity:1!important;transform:none!important}[data-rope-marks]{display:none!important}`}</style>
-      </noscript>
-      <div className={styles.stage} data-rope-stage>
+    <section ref={sectionRef} className={styles.section} aria-labelledby="rope-title">
+      <div className={styles.stage}>
         <SilkRope3D
           progressRef={progressRef}
           className={styles.rope}
@@ -54,7 +51,6 @@ export function RopeStory() {
             {beats.map((item, index) => (
               <li
                 key={item.name}
-                data-rope-beat
                 data-state={index === beat ? "now" : index < beat ? "past" : "next"}
                 className={styles.beat}
               >
@@ -70,7 +66,7 @@ export function RopeStory() {
             ))}
           </ol>
 
-          <ul className={styles.marks} data-rope-marks aria-label="Strands of the rope">
+          <ul className={styles.marks} aria-label="Strands of the rope">
             {beats.slice(0, 6).map((item, index) => (
               <li key={item.name}>
                 <button

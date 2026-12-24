@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import { compileAhead, openContext, type ProgramSource } from "./link";
 import { clamp } from "./math";
 
 export type SceneState = {
@@ -17,6 +18,13 @@ export type SceneRenderer = {
   dispose(): void;
 };
 
+export type Scene = {
+  programs: readonly ProgramSource[];
+  /** Slow parts, built one per task before the scene starts so the page stays responsive. */
+  models: ReadonlyArray<() => unknown>;
+  create(canvas: HTMLCanvasElement): SceneRenderer | null;
+};
+
 type SceneRefs = {
   wrapper: RefObject<HTMLElement | null>;
   canvas: RefObject<HTMLCanvasElement | null>;
@@ -25,13 +33,42 @@ type SceneRefs = {
 /** Ambient motion runs this long after the last scroll or pointer move, then settles. */
 const LIVELY_SECONDS = 4;
 
+/** On phones a matching picture stands in this long, so the page answers touches first. */
+const PHONE_WAIT = 2500;
+
+/** Runs `go` at once on large screens; on phones at the first touch or scroll, or after a short wait. */
+function whenCalm(go: () => void): () => void {
+  if (window.innerWidth >= 768) {
+    const timer = window.setTimeout(go, 80);
+    return () => window.clearTimeout(timer);
+  }
+  const events = ["scroll", "pointerdown", "keydown"] as const;
+  function stop() {
+    window.clearTimeout(timer);
+    window.removeEventListener("load", arm);
+    for (const name of events) window.removeEventListener(name, run);
+  }
+  function run() {
+    stop();
+    go();
+  }
+  let timer = 0;
+  function arm() {
+    timer = window.setTimeout(run, window.scrollY > 0 ? 80 : PHONE_WAIT);
+  }
+  for (const name of events) window.addEventListener(name, run, { passive: true, once: true });
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm, { once: true });
+  return stop;
+}
+
 /**
  * Runs one WebGL scene: starts it near the screen, draws only while something moves, follows
  * the pointer and scroll with a short lag, and says whether WebGL is drawing.
  */
 export function useScene3D(
   { wrapper: wrapperRef, canvas: canvasRef }: SceneRefs,
-  create: (canvas: HTMLCanvasElement) => SceneRenderer | null,
+  scene: Scene,
   {
     progressRef,
     ambient = false,
@@ -54,6 +91,7 @@ export function useScene3D(
     let stopped = false; // disposed, failed or context lost
     let frame = 0;
     let startTimer = 0;
+    let stopWaiting: (() => void) | null = null;
     let last = 0;
     let shown = Number.NaN;
     let time = 0;
@@ -131,11 +169,40 @@ export function useScene3D(
       wake();
     }
 
+    function prepare() {
+      stopWaiting = null;
+      if (renderer || stopped) return;
+      const gl = openContext(canvas);
+      if (!gl) {
+        stopped = true;
+        show(false);
+        return;
+      }
+      let compiled: () => boolean;
+      try {
+        compiled = compileAhead(gl, scene.programs);
+      } catch {
+        stopped = true;
+        show(false);
+        return;
+      }
+      const models = [...scene.models];
+      const deadline = performance.now() + 8000;
+      function step() {
+        startTimer = 0;
+        if (stopped) return;
+        const next = models.shift();
+        if (next) next();
+        else if (compiled() || performance.now() > deadline) return start();
+        startTimer = window.setTimeout(step, next ? 0 : 40);
+      }
+      startTimer = window.setTimeout(step, 0);
+    }
+
     function start() {
-      startTimer = 0;
       if (renderer || stopped) return;
       try {
-        renderer = create(canvas);
+        renderer = scene.create(canvas);
       } catch {
         renderer = null;
       }
@@ -171,13 +238,13 @@ export function useScene3D(
 
     function onRestored() {
       stopped = false;
-      start();
+      prepare();
     }
 
     const visibility = new IntersectionObserver(
       ([entry]) => {
         near = entry.isIntersecting;
-        if (near && !renderer && !startTimer && !stopped) startTimer = window.setTimeout(start, 80);
+        if (near && !renderer && !startTimer && !stopWaiting && !stopped) stopWaiting = whenCalm(prepare);
         if (near) enliven();
       },
       { rootMargin: "300px 0px" },
@@ -194,6 +261,7 @@ export function useScene3D(
 
     return () => {
       stopped = true;
+      stopWaiting?.();
       window.clearTimeout(startTimer);
       cancelAnimationFrame(frame);
       visibility.disconnect();
@@ -206,5 +274,5 @@ export function useScene3D(
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
     };
-  }, [wrapperRef, canvasRef, create, progressRef, ambient, onChange]);
+  }, [wrapperRef, canvasRef, scene, progressRef, ambient, onChange]);
 }
