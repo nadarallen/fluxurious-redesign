@@ -11,7 +11,6 @@ import {
   Section,
 } from "@/components/ui";
 import { ProjectVisual } from "@/components/ProjectVisual";
-import { SprintTimeline } from "@/components/SprintTimeline";
 
 export const dynamicParams = false;
 
@@ -54,15 +53,9 @@ export default async function ProjectDetailPage({
   const nextProject =
     currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
 
-  const sprintSteps = project.timeline.map((item) => ({
-    week: `Week ${item.week}`,
-    title: `Sprint week ${item.week}`,
-    text: item.work,
-  }));
-
   return (
     <>
-      <section className="glow py-16 md:py-24">
+      <section className="glow py-10 md:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Breadcrumbs
             items={[
@@ -71,24 +64,28 @@ export default async function ProjectDetailPage({
             ]}
           />
 
-          <h1 className="type-hero text-white">{project.name}</h1>
-          <p className="type-lead mt-4 max-w-[65ch] text-muted">
-            {project.summary}
-          </p>
+          <div className="mt-4 grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <h1 className="type-hero text-white">{project.name}</h1>
+              <p className="type-lead mt-4 max-w-[65ch] text-muted">
+                {project.summary}
+              </p>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.categories.map((category) => (
-              <Chip key={category}>{category}</Chip>
-            ))}
-          </div>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.categories.map((category) => (
+                  <Chip key={category}>{category}</Chip>
+                ))}
+              </div>
+            </div>
 
-          <div className="mt-10">
-            <ProjectVisual project={project} />
+            <div className="lg:col-span-6">
+              <ProjectVisual project={project} />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16">
+      <section className="py-10 md:py-14">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
           <aside className="lg:col-span-4 lg:order-last lg:sticky lg:top-24">
             <Card>
@@ -146,7 +143,19 @@ export default async function ProjectDetailPage({
               <h2 className="type-title mb-6 text-white">
                 How the 4 weeks went
               </h2>
-              <SprintTimeline steps={sprintSteps} />
+              <ol className="divide-y divide-line border-y border-line">
+                {project.timeline.map((item) => (
+                  <li
+                    key={item.week}
+                    className="flex flex-col gap-2 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+                  >
+                    <span className="type-label w-20 shrink-0 text-brand-soft">
+                      Week {item.week}
+                    </span>
+                    <span className="text-muted">{item.work}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
 
             <div>

@@ -32,12 +32,12 @@ export default function Footer() {
             <p className="font-display text-lg font-bold tracking-wider text-white">
               FLUXURIOUS
             </p>
-            <Pill className="text-white">
+            <Pill className="whitespace-nowrap text-white">
               <span
                 className="h-2 w-2 rounded-full bg-emerald-400"
                 aria-hidden="true"
               />
-              Accepting projects, 4-week sprints
+              Open for 4-week sprints
             </Pill>
             <p className="text-xs text-muted">
               Assignment redesign, not affiliated.

@@ -62,10 +62,10 @@ export function ProjectFilter() {
           type="button"
           aria-pressed={rawCategory === null}
           onClick={() => selectCategory(null)}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm transition-colors ${
+          className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
             rawCategory === null
-              ? "bg-brand-deep font-bold text-white"
-              : "border border-line bg-panel font-semibold text-muted hover:border-brand-soft hover:text-white"
+              ? "bg-brand-deep text-white"
+              : "border border-line bg-panel text-muted hover:border-brand-soft hover:text-white"
           }`}
         >
           {rawCategory === null && <CheckIcon />}
@@ -85,10 +85,10 @@ export function ProjectFilter() {
               type="button"
               aria-pressed={isSelected}
               onClick={() => selectCategory(slug)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm transition-colors ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                 isSelected
-                  ? "bg-brand-deep font-bold text-white"
-                  : "border border-line bg-panel font-semibold text-muted hover:border-brand-soft hover:text-white"
+                  ? "bg-brand-deep text-white"
+                  : "border border-line bg-panel text-muted hover:border-brand-soft hover:text-white"
               }`}
             >
               {isSelected && <CheckIcon />}
@@ -106,11 +106,20 @@ export function ProjectFilter() {
 
       {filteredProjects.length > 0 ? (
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filteredProjects.map((project) => (
-            <div key={project.slug} className="project-card-enter flex">
-              <ProjectCard project={project} />
-            </div>
-          ))}
+          {filteredProjects.map((project, index) => {
+            const isFeatured =
+              activeCategory === null && !isUnknownCategory && index === 0;
+            return (
+              <div
+                key={project.slug}
+                className={`project-card-enter flex ${
+                  isFeatured ? "md:col-span-2" : ""
+                }`}
+              >
+                <ProjectCard project={project} featured={isFeatured} />
+              </div>
+            );
+          })}
         </div>
       ) : (
         <div className="mt-6 flex flex-col items-center rounded-2xl border border-line bg-panel p-8 text-center">

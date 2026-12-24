@@ -174,7 +174,7 @@ export default function HomePage() {
                   href={item.href}
                   className="type-label inline-flex items-center gap-2 text-brand-soft transition-colors hover:text-white"
                 >
-                  {item.cta} <span aria-hidden="true">-&gt;</span>
+                  {item.cta} <span aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </Card>
@@ -188,8 +188,13 @@ export default function HomePage() {
         intro="Representative builds across web, mobile, and backend systems."
       >
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {featuredProjects.map((project, index) => (
+            <div
+              key={project.slug}
+              className={`flex ${index === 0 ? "md:col-span-2" : ""}`}
+            >
+              <ProjectCard project={project} featured={index === 0} />
+            </div>
           ))}
         </div>
         <div className="mt-8">

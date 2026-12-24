@@ -68,7 +68,7 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors ${styles} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors active:translate-y-px ${styles} ${className}`}
     >
       {children}
     </Link>
@@ -95,11 +95,11 @@ export function Section({
   return (
     <section
       id={id}
-      className={`py-16 md:py-24 ${glow ? "glow" : ""} ${className}`}
+      className={`py-12 md:py-16 ${glow ? "glow" : ""} ${className}`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {(eyebrow || title || intro) && (
-          <div className="mb-10 max-w-[65ch]">
+          <div className="mb-8 max-w-[65ch]">
             {eyebrow && <Pill className="mb-4">{eyebrow}</Pill>}
             {title && <h2 className="type-title text-white">{title}</h2>}
             {intro && <p className="type-lead mt-3 text-muted">{intro}</p>}
@@ -127,7 +127,7 @@ export function PageHero({
   illustration?: ReactNode;
 }) {
   return (
-    <section className="glow py-16 md:py-24">
+    <section className="glow pt-14 pb-10 md:pt-20 md:pb-14">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           {eyebrow && <Pill className="mb-5">{eyebrow}</Pill>}
@@ -163,7 +163,7 @@ export function StatCard({
 }) {
   return (
     <Card>
-      <p className="type-title text-white">{value}</p>
+      <p className="type-figure text-white">{value}</p>
       <p className="type-label mt-2 text-brand-soft">{label}</p>
       <p className="mt-2 max-w-[65ch] text-sm text-muted">{detail}</p>
     </Card>
@@ -188,7 +188,7 @@ export function CtaBand({
           <h2 className="type-title text-white">{title}</h2>
           <p className="type-lead mt-3 text-muted">{text}</p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 sm:shrink-0 sm:flex-nowrap">
           <ButtonLink href={primaryAction.href} variant="primary">
             {primaryAction.label}
           </ButtonLink>

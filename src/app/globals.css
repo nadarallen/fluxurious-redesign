@@ -81,6 +81,15 @@
     letter-spacing: -0.02em;
   }
 
+  .type-figure {
+    font-family: var(--font-body);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+  }
+
   .type-card {
     font-family: var(--font-display);
     font-size: 1.25rem;
@@ -121,6 +130,5 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transform: none !important;
   }
 }

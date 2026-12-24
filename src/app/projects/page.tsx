@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { projects, RESULT_NOTE } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { CtaBand, PageHero, Section } from "@/components/ui";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectFilter } from "@/components/ProjectFilter";
@@ -14,8 +14,13 @@ export const metadata: Metadata = {
 function ProjectsFallbackGrid() {
   return (
     <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-      {projects.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+      {projects.map((project, index) => (
+        <div
+          key={project.slug}
+          className={`flex ${index === 0 ? "md:col-span-2" : ""}`}
+        >
+          <ProjectCard project={project} featured={index === 0} />
+        </div>
       ))}
     </div>
   );
@@ -31,8 +36,10 @@ export default function ProjectsPage() {
         secondaryAction={{ href: "/about#how-we-work", label: "How we work" }}
       />
 
-      <Section title="Case studies">
-        <p className="mb-6 text-sm text-muted">{RESULT_NOTE}</p>
+      <Section
+        title="Case studies"
+        intro="These case studies are illustrative, written for this assignment. Results are samples, not client data."
+      >
         <Suspense fallback={<ProjectsFallbackGrid />}>
           <ProjectFilter />
         </Suspense>

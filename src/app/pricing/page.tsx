@@ -106,14 +106,21 @@ export default function PricingPage() {
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="type-card text-white">{plan.name}</h3>
-                  {plan.featured && <Pill>Most chosen</Pill>}
+                <div className="mb-3 min-h-7">
+                  {plan.featured && (
+                    <Pill className="whitespace-nowrap">Recommended</Pill>
+                  )}
                 </div>
+                <h3 className="type-card text-white">{plan.name}</h3>
                 <p className="mt-2 text-sm text-muted">{plan.audience}</p>
 
                 <div className="mt-6 border-y border-line py-4">
-                  <p className="type-title text-white">{plan.price}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                    From
+                  </p>
+                  <p className="type-figure mt-1 whitespace-nowrap text-white">
+                    {plan.price.replace("From ", "")}
+                  </p>
                   <p className="type-label mt-1 text-brand-soft">
                     {plan.timeline}
                   </p>
