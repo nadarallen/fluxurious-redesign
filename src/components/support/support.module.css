@@ -1,0 +1,424 @@
+.frame {
+  position: relative;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scene g,
+.scene path,
+.scene circle {
+  transform-box: view-box;
+}
+
+.greeting {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  fill: #17130b;
+}
+
+.dots,
+.ring {
+  opacity: 0;
+}
+
+.tick {
+  stroke-dasharray: 1 2;
+}
+
+.toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+}
+
+.toggle span {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  transition: border-color 160ms ease;
+}
+
+.toggle svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+@media (hover: hover) {
+  .toggle:hover span {
+    border-color: var(--color-gold);
+  }
+}
+
+/* One 9 s story. Every part starts and ends on the finished picture. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .toggle {
+    display: grid;
+  }
+
+  .scene :where(.person, .head, .eyes circle, .wave, .dots, .greeting, .greeting tspan, .bubble, .ring, .call, .letter, .trail, .booked, .tick) {
+    animation: 9s var(--ease-in-out) infinite paused;
+  }
+
+  .frame[data-playing] .scene
+    :is(.person, .head, .eyes circle, .wave, .dots, .greeting, .greeting tspan, .bubble, .ring, .call, .letter, .trail, .booked, .tick) {
+    animation-play-state: running;
+  }
+
+  .scene .person {
+    animation-name: breathe;
+    animation-duration: 4.5s;
+  }
+
+  .scene .head {
+    animation-name: nod;
+    transform-origin: 320px 340px;
+  }
+
+  .scene .eyes circle {
+    animation-name: blink;
+    animation-duration: 4.5s;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .scene .wave {
+    animation-name: wave;
+    transform-origin: 478px 456px;
+  }
+
+  .scene .bubble {
+    animation-name: bubble;
+    transform-origin: 200px 240px;
+  }
+
+  .scene .dots {
+    animation-name: dots;
+  }
+
+  .scene .greeting {
+    animation-name: greeting;
+    animation-timing-function: step-end;
+  }
+
+  .scene .greeting tspan {
+    animation-name: letter-in;
+    animation-timing-function: step-end;
+  }
+
+  .scene .ring {
+    animation-name: ring;
+    animation-timing-function: linear;
+    transform-origin: 548px 142px;
+  }
+
+  .scene .ringLate {
+    animation-delay: 350ms;
+  }
+
+  .scene .call {
+    animation-name: call;
+    transform-origin: 548px 142px;
+  }
+
+  .scene .letter {
+    animation-name: fly;
+    transform-origin: 120px 412px;
+  }
+
+  .scene .trail {
+    animation-name: trail;
+  }
+
+  .scene .booked {
+    animation-name: booked;
+    transform-origin: 568px 522px;
+  }
+
+  .scene .tick {
+    animation-name: tick;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes nod {
+  0%,
+  8%,
+  50%,
+  100% {
+    transform: none;
+  }
+
+  22% {
+    transform: rotate(-3deg);
+  }
+
+  36% {
+    transform: rotate(2.5deg);
+  }
+
+  72% {
+    transform: rotate(-2deg) translateY(2px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  46%,
+  54%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes wave {
+  0%,
+  12%,
+  44%,
+  100% {
+    transform: none;
+  }
+
+  17%,
+  27%,
+  37% {
+    transform: rotate(10deg);
+  }
+
+  22%,
+  32% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes bubble {
+  0%,
+  6% {
+    transform: none;
+    opacity: 1;
+  }
+
+  9% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  13%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes dots {
+  0%,
+  9% {
+    opacity: 0;
+  }
+
+  12%,
+  15% {
+    opacity: 1;
+  }
+
+  18% {
+    opacity: 0.35;
+  }
+
+  21% {
+    opacity: 1;
+  }
+
+  23%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes greeting {
+  0%,
+  24%,
+  100% {
+    opacity: 1;
+  }
+
+  9% {
+    opacity: 0;
+  }
+}
+
+@keyframes letter-in {
+  0% {
+    fill-opacity: 1;
+  }
+
+  /* Hidden while the bubble is away; the per-letter delay types it back. */
+  9% {
+    fill-opacity: 0;
+  }
+
+  24%,
+  100% {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes ring {
+  0%,
+  40% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  41% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+
+  51% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes call {
+  0%,
+  39%,
+  60%,
+  100% {
+    transform: none;
+  }
+
+  41%,
+  45%,
+  51%,
+  55% {
+    transform: rotate(-9deg) scale(1.05);
+  }
+
+  43%,
+  47%,
+  53%,
+  57% {
+    transform: rotate(9deg) scale(1.05);
+  }
+
+  49% {
+    transform: none;
+  }
+}
+
+@keyframes fly {
+  0%,
+  54% {
+    transform: none;
+    opacity: 1;
+  }
+
+  58% {
+    transform: translate(60px, -30px) scale(0.6);
+    opacity: 0;
+  }
+
+  59% {
+    transform: translate(-80px, 90px) rotate(-24deg) scale(0.7);
+    opacity: 0;
+  }
+
+  70%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes trail {
+  0%,
+  54%,
+  72%,
+  100% {
+    opacity: 1;
+  }
+
+  58%,
+  64% {
+    opacity: 0;
+  }
+}
+
+@keyframes booked {
+  0%,
+  72%,
+  84%,
+  100% {
+    transform: none;
+  }
+
+  78% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes tick {
+  0%,
+  66% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  68% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+
+  69% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  71% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+
+  80%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

@@ -3,8 +3,8 @@ import { ContactForm } from "@/components/ContactForm";
 import { ContactRows } from "@/components/contact/ContactRows";
 import { HeroShell } from "@/components/effects/HeroShell";
 import { RiseText } from "@/components/effects/RiseText";
-import { IdeaScene } from "@/components/idea/IdeaScene";
 import { MethodLine } from "@/components/services/MethodLine";
+import { SupportScene } from "@/components/support/SupportScene";
 import { Section } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -44,9 +44,9 @@ export default function ContactPage() {
               </p>
             </div>
             <div className="lg:col-span-5">
-              <IdeaScene
+              <SupportScene
                 className="h-[17rem] w-full sm:h-[22rem] lg:h-[27rem]"
-                label="A person at a laptop reading your brief as an idea lights up"
+                label="Someone from the studio with a headset waves from a phone, with a greeting, a call, a letter and a booked date around them"
               />
             </div>
           </div>

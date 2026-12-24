@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/Icon";
+import { SupportScene } from "@/components/support/SupportScene";
 import { contact } from "@/data/site";
 import styles from "./contact.module.css";
 
@@ -35,6 +36,10 @@ export function ContactSection() {
           <p className="mt-5 max-w-[42ch] text-sm text-muted">
             These are Fluxurious Tech&apos;s own details. Messages go to them, not to this demo.
           </p>
+          <SupportScene
+            className="mt-10 h-[17rem] w-full sm:h-[22rem] lg:h-[23rem]"
+            label="Someone from the studio with a headset waves from a phone, ready to take your call"
+          />
         </div>
         <div className="min-w-0" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
           <ContactForm />
