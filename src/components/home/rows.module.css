@@ -1,0 +1,177 @@
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-line-strong);
+  padding-block: 2rem;
+}
+
+/* A gold rule runs along the top of the row in use. */
+.row::after {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 3px;
+  background: var(--foil);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--ease-out);
+}
+
+.row:hover::after,
+.row:focus-within::after {
+  transform: scaleX(1);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.about {
+  min-width: 0;
+}
+
+/* The whole row is the link's target. */
+.link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 0.5rem;
+  text-underline-offset: 4px;
+}
+
+.link::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+
+.row:hover .link {
+  text-decoration: underline;
+}
+
+.drawing {
+  width: 100%;
+  max-width: 17.5rem;
+}
+
+.drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing circle {
+  fill: var(--color-gold-mid);
+  stroke: none;
+}
+
+.drawing .sheet {
+  fill: var(--color-canvas);
+}
+
+.drawing .pale {
+  fill: var(--color-gold-light);
+  stroke: none;
+}
+
+.drawing .gold {
+  fill: var(--color-gold-mid);
+  stroke: none;
+}
+
+.drawing :global([data-draw]) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.drawing :global([data-fill]) {
+  opacity: 0.85;
+}
+
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 2rem;
+    padding-block: 2.5rem;
+  }
+
+  .name {
+    font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  }
+
+  .drawing {
+    justify-self: end;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .drawing {
+    opacity: 0.6;
+    transition: opacity 300ms var(--ease-out), transform 500ms var(--ease-out);
+  }
+
+  .drawing :global([data-draw]) {
+    stroke-dashoffset: 0.55;
+    transition: stroke-dashoffset 700ms var(--ease-out);
+  }
+
+  .drawing :global([data-fill]) {
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out);
+  }
+
+  .row:hover .drawing,
+  .row:focus-within .drawing {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+
+  .row:hover .drawing :global([data-draw]),
+  .row:focus-within .drawing :global([data-draw]) {
+    stroke-dashoffset: 0;
+  }
+
+  .row:hover .drawing :global([data-fill]),
+  .row:focus-within .drawing :global([data-fill]) {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .row::after,
+  .drawing,
+  .drawing :global([data-draw]),
+  .drawing :global([data-fill]) {
+    transition: none;
+  }
+
+  .row:hover .drawing,
+  .row:focus-within .drawing {
+    transform: none;
+  }
+}
+
+@media print {
+  .drawing {
+    opacity: 1;
+  }
+
+  .drawing :global([data-draw]) {
+    stroke-dashoffset: 0;
+  }
+}

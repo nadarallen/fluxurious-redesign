@@ -1,0 +1,136 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "stage" "controls";
+  gap: 2rem;
+}
+
+.head {
+  grid-area: head;
+}
+
+.stage {
+  grid-area: stage;
+  min-width: 0;
+}
+
+.mark {
+  width: 3.5rem;
+  margin-bottom: 1.5rem;
+  fill: var(--color-gold-mid);
+}
+
+.quotes {
+  display: grid;
+  gap: 3rem;
+}
+
+.text {
+  max-width: 28ch;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--color-line-strong);
+  padding-top: 1rem;
+}
+
+.controls {
+  display: none;
+  grid-area: controls;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.arrow {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.arrow:hover {
+  background: var(--color-tint);
+}
+
+.counter {
+  margin-left: 0.5rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@media (scripting: enabled) {
+  .controls {
+    display: flex;
+  }
+
+  .quotes {
+    gap: 0;
+  }
+
+  .quote {
+    display: flex;
+    grid-area: 1 / 1;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out), visibility 0s 250ms;
+    visibility: hidden;
+  }
+
+  .quote[data-active="true"] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+    visibility: visible;
+  }
+
+  .by {
+    margin-top: auto;
+  }
+
+  .quote blockquote {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-areas: "head stage" "controls stage";
+    grid-template-rows: auto 1fr;
+    column-gap: 3rem;
+  }
+
+  .controls {
+    align-self: end;
+  }
+
+  .mark {
+    width: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote,
+  .quote[data-active="true"] {
+    transform: none;
+    transition: none;
+  }
+}
