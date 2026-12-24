@@ -1,0 +1,228 @@
+/* Scene: two stacked layers. A parent sets --lift (0 to 1) and --par (a length). */
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 440;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.layer[data-depth="front"] {
+  overflow: visible;
+  transform: translate3d(
+    0,
+    calc(var(--lift, 0) * -6px + var(--par, 0px)),
+    calc(var(--lift, 0) * var(--depth, 36px))
+  );
+}
+
+.framed {
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+}
+
+.bare {
+  border-radius: inherit;
+}
+
+.backdrop {
+  background:
+    radial-gradient(circle farthest-side at var(--light-x, 50%) var(--light-y, 50%), rgb(233 207 134 / 0.42), transparent 72%),
+    linear-gradient(150deg, #fdfbf6, #f3ecd8);
+}
+
+/* Tilt */
+.tilt {
+  position: relative;
+  width: 100%;
+  perspective: 1100px;
+}
+
+.tiltBody {
+  position: relative;
+  height: 100%;
+  border-radius: 1.5rem;
+  transform-style: preserve-3d;
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    26rem circle at var(--gx, 50%) var(--gy, 50%),
+    rgb(201 160 71 / 0.2),
+    transparent 70%
+  );
+  opacity: var(--lift, 0);
+  pointer-events: none;
+  transform: translateZ(1px);
+}
+
+/* Cards */
+.card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background-color: var(--color-canvas);
+  box-shadow: var(--shadow-warm);
+  transform-style: preserve-3d;
+  transition: border-color 200ms ease;
+}
+
+.cardScene {
+  overflow: visible;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 1.4375rem 1.4375rem 0 0;
+  transform-style: preserve-3d;
+}
+
+.cardLink::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  content: "";
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.cardLink:focus-visible::after {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.card:focus-within {
+  border-color: var(--color-gold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--color-gold);
+  }
+
+  .row:hover {
+    background-color: var(--color-paper);
+  }
+}
+
+@media (min-width: 64rem) {
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: stretch;
+  }
+
+  .featured .cardScene {
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--color-line);
+    border-bottom: 0;
+    border-radius: 1.4375rem 0 0 1.4375rem;
+  }
+
+  .featured .cardScene > * {
+    border-radius: 0;
+  }
+}
+
+/* The case study scene stands up as it is scrolled to. */
+.stand {
+  perspective: 1400px;
+}
+
+.standBody {
+  transform: rotateX(var(--stand, 0deg));
+  transform-origin: 50% 100%;
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 48rem) {
+  .standBody {
+    transform: rotateX(var(--stand, 16deg));
+  }
+}
+
+/* Filter results */
+.enter {
+  animation: enter 200ms var(--ease-out) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.pills {
+  scrollbar-width: none;
+}
+
+.pills::-webkit-scrollbar {
+  display: none;
+}
+
+/* Timeline: finished by default, so it reads complete without JavaScript. */
+.lineFill {
+  transform: scaleY(var(--drawn, 1));
+  transform-origin: top;
+}
+
+.marker {
+  position: relative;
+  border: 1px solid var(--color-gold);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.marker::before {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--foil);
+  content: "";
+  transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+
+[data-pending] .marker {
+  border-color: var(--color-line-strong);
+}
+
+[data-pending] .marker::before {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .enter {
+    animation: none;
+  }
+
+  .layer[data-depth="front"],
+  .standBody,
+  .tiltBody {
+    transform: none !important;
+  }
+
+  .glare {
+    display: none;
+  }
+
+  .marker::before {
+    transition: none;
+  }
+}
