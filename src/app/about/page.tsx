@@ -202,7 +202,7 @@ export default function AboutPage() {
       />
 
       <Section title="At a glance">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {aboutStats.map((stat) => (
             <StatCard
               key={stat.label}
@@ -250,13 +250,13 @@ export default function AboutPage() {
       <Section title="What we value">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value) => (
-            <Card key={value.title}>
+            <div key={value.title} className="border-t border-line pt-5">
               <ValueIcon icon={value.icon} />
               <h3 className="type-card mt-4 text-white">{value.title}</h3>
               <p className="mt-2 max-w-[65ch] text-sm text-muted">
                 {value.description}
               </p>
-            </Card>
+            </div>
           ))}
         </div>
       </Section>
@@ -271,8 +271,8 @@ export default function AboutPage() {
               >
                 {member.initials}
               </div>
-              <h3 className="type-card mt-4 text-white">{member.name}</h3>
-              <p className="type-label mt-1 text-brand-soft">{member.role}</p>
+              <h3 className="type-card mt-4 text-white">{member.role}</h3>
+              <p className="mt-1 text-xs text-muted">Name placeholder</p>
               <p className="mt-2 max-w-[65ch] text-sm text-muted">
                 {member.summary}
               </p>

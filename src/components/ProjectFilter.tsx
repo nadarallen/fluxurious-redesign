@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { categoriesInUse, projects } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -30,6 +31,7 @@ function CheckIcon() {
 export function ProjectFilter() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [hasInteracted, setHasInteracted] = useState(false);
   const rawCategory = searchParams.get("category");
 
   const activeCategory = rawCategory
@@ -47,6 +49,7 @@ export function ProjectFilter() {
       : projects;
 
   function selectCategory(slug: string | null) {
+    setHasInteracted(true);
     const href = slug ? `/projects?category=${slug}` : "/projects";
     router.replace(href, { scroll: false });
   }
@@ -107,14 +110,16 @@ export function ProjectFilter() {
       {filteredProjects.length > 0 ? (
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredProjects.map((project, index) => {
-            const isFeatured =
-              activeCategory === null && !isUnknownCategory && index === 0;
+            const noFilterActive = activeCategory === null && !isUnknownCategory;
+            const isFeatured = noFilterActive && index === 0;
+            const isLastUnfiltered =
+              noFilterActive && index === filteredProjects.length - 1;
             return (
               <div
                 key={project.slug}
-                className={`project-card-enter flex ${
+                className={`${hasInteracted ? "project-card-enter " : ""}flex ${
                   isFeatured ? "md:col-span-2" : ""
-                }`}
+                } ${isLastUnfiltered ? "md:col-span-2 xl:col-span-1" : ""}`}
               >
                 <ProjectCard project={project} featured={isFeatured} />
               </div>

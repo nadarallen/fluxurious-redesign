@@ -27,12 +27,12 @@ export default function Footer() {
   return (
     <footer className="border-t border-line bg-ink">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="min-w-0 space-y-4">
             <p className="font-display text-lg font-bold tracking-wider text-white">
               FLUXURIOUS
             </p>
-            <Pill className="whitespace-nowrap text-white">
+            <Pill className="text-white">
               <span
                 className="h-2 w-2 rounded-full bg-emerald-400"
                 aria-hidden="true"
@@ -44,7 +44,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h2 className="font-display text-sm font-semibold text-white">
               Solutions
             </h2>
@@ -59,7 +59,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h2 className="font-display text-sm font-semibold text-white">
               Company
             </h2>
@@ -74,7 +74,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h2 className="font-display text-sm font-semibold text-white">
               Studio standards
             </h2>

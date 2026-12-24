@@ -65,7 +65,7 @@ export default async function ProjectDetailPage({
           />
 
           <div className="mt-4 grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <div className="min-w-0 break-words lg:col-span-6">
               <h1 className="type-hero text-white">{project.name}</h1>
               <p className="type-lead mt-4 max-w-[65ch] text-muted">
                 {project.summary}
@@ -78,7 +78,7 @@ export default async function ProjectDetailPage({
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="min-w-0 break-words lg:col-span-6">
               <ProjectVisual project={project} />
             </div>
           </div>
@@ -87,36 +87,6 @@ export default async function ProjectDetailPage({
 
       <section className="py-10 md:py-14">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
-          <aside className="lg:col-span-4 lg:order-last lg:sticky lg:top-24">
-            <Card>
-              <h2 className="type-card text-white">Project facts</h2>
-              <dl className="mt-4 space-y-4 border-t border-line pt-4 text-sm">
-                <div>
-                  <dt className="font-semibold text-white">Sector</dt>
-                  <dd className="mt-1 text-muted">{project.sector}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-white">Timeline</dt>
-                  <dd className="mt-1 text-muted">{SPRINT_WEEKS} weeks</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-white">Stack</dt>
-                  <dd className="mt-2 flex flex-wrap gap-2">
-                    {project.stack.map((item) => (
-                      <Chip key={item}>{item}</Chip>
-                    ))}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-white">Type</dt>
-                  <dd className="mt-1 text-muted">
-                    {project.categories.join(", ")}
-                  </dd>
-                </div>
-              </dl>
-            </Card>
-          </aside>
-
           <div className="space-y-12 lg:col-span-8">
             <div>
               <h2 className="type-title text-white">The problem</h2>
@@ -166,6 +136,30 @@ export default async function ProjectDetailPage({
               <p className="mt-4 text-sm text-muted">{RESULT_NOTE}</p>
             </div>
           </div>
+
+          <aside className="lg:col-span-4 lg:sticky lg:top-24">
+            <Card>
+              <h2 className="type-card text-white">Project facts</h2>
+              <dl className="mt-4 space-y-4 border-t border-line pt-4 text-sm">
+                <div>
+                  <dt className="font-semibold text-white">Sector</dt>
+                  <dd className="mt-1 text-muted">{project.sector}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-white">Timeline</dt>
+                  <dd className="mt-1 text-muted">{SPRINT_WEEKS} weeks</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-white">Stack</dt>
+                  <dd className="mt-2 flex flex-wrap gap-2">
+                    {project.stack.map((item) => (
+                      <Chip key={item}>{item}</Chip>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+            </Card>
+          </aside>
         </div>
       </section>
 

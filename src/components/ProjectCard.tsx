@@ -67,15 +67,14 @@ export function ProjectCard({
             <dt className="inline font-semibold text-white">Result: </dt>
             <dd className="inline text-muted">{project.result}</dd>
           </div>
-          <div>
-            <dt className="inline font-semibold text-white">Timeline: </dt>
-            <dd className="inline text-muted">{SPRINT_WEEKS} weeks</dd>
-          </div>
-          <div>
-            <dt className="inline font-semibold text-white">Stack: </dt>
-            <dd className="inline text-muted">{project.stack.join(", ")}</dd>
-          </div>
         </dl>
+
+        <p className="mt-4 max-w-[65ch] text-sm text-muted">
+          <span className="sr-only">Timeline: </span>
+          {SPRINT_WEEKS} weeks &middot;{" "}
+          <span className="sr-only">Stack: </span>
+          {project.stack.join(", ")}
+        </p>
 
         <p
           aria-hidden="true"

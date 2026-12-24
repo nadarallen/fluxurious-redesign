@@ -17,7 +17,9 @@ function ProjectsFallbackGrid() {
       {projects.map((project, index) => (
         <div
           key={project.slug}
-          className={`flex ${index === 0 ? "md:col-span-2" : ""}`}
+          className={`flex ${index === 0 ? "md:col-span-2" : ""} ${
+            index === projects.length - 1 ? "md:col-span-2 xl:col-span-1" : ""
+          }`}
         >
           <ProjectCard project={project} featured={index === 0} />
         </div>
@@ -34,15 +36,18 @@ export default function ProjectsPage() {
         intro="Each case study shows the problem we started with, what we shipped, and how the four weeks unfolded."
         primaryAction={{ href: "/contact", label: "Start a project" }}
         secondaryAction={{ href: "/about#how-we-work", label: "How we work" }}
+        compactBottom
       />
 
-      <Section
-        title="Case studies"
-        intro="These case studies are illustrative, written for this assignment. Results are samples, not client data."
-      >
+      <Section noTopPadding>
+        <h2 className="sr-only">Case studies</h2>
         <Suspense fallback={<ProjectsFallbackGrid />}>
           <ProjectFilter />
         </Suspense>
+        <p className="mt-6 text-sm text-muted">
+          These case studies are illustrative, written for this assignment.
+          Results are samples, not client data.
+        </p>
       </Section>
 
       <Section>

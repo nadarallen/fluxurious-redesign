@@ -81,6 +81,7 @@ export function Section({
   title,
   intro,
   glow = false,
+  noTopPadding = false,
   className = "",
   children,
 }: {
@@ -89,13 +90,14 @@ export function Section({
   title?: string;
   intro?: string;
   glow?: boolean;
+  noTopPadding?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
-      className={`py-12 md:py-16 ${glow ? "glow" : ""} ${className}`}
+      className={`${noTopPadding ? "pt-0 pb-12 md:pb-16" : "py-12 md:py-16"} ${glow ? "glow" : ""} ${className}`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {(eyebrow || title || intro) && (
@@ -118,6 +120,7 @@ export function PageHero({
   primaryAction,
   secondaryAction,
   illustration,
+  compactBottom = false,
 }: {
   eyebrow?: string;
   title: string;
@@ -125,9 +128,12 @@ export function PageHero({
   primaryAction: { href: string; label: string };
   secondaryAction: { href: string; label: string };
   illustration?: ReactNode;
+  compactBottom?: boolean;
 }) {
   return (
-    <section className="glow pt-14 pb-10 md:pt-20 md:pb-14">
+    <section
+      className={`glow pt-14 ${compactBottom ? "pb-6" : "pb-10 md:pb-14"}`}
+    >
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           {eyebrow && <Pill className="mb-5">{eyebrow}</Pill>}
