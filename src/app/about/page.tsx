@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
+import { Icon } from "@/components/Icon";
 import { SprintTimeline } from "@/components/SprintTimeline";
-import {
-  Card,
-  CtaBand,
-  PageHero,
-  Section,
-  StatCard,
-} from "@/components/ui";
+import styles from "@/components/about/about.module.css";
+import { Portrait } from "@/components/about/Portrait";
+import { StoryText } from "@/components/about/StoryText";
+import { StudioScene } from "@/components/about/StudioScene";
+import { ButtonLink, CtaBand, Section, StatCard } from "@/components/ui";
 import {
   aboutStats,
   notDoing,
   storyParagraphs,
   teamMembers,
   values,
-  type ValueIconKey,
+  weekReviews,
 } from "@/data/about";
 import { roadmap } from "@/data/site";
 
@@ -23,273 +22,191 @@ export const metadata: Metadata = {
     "Meet the product studio behind our four-week sprints: our story, values, team, and how we ship software you own.",
 };
 
-function TeamBoardIllustration() {
-  return (
-    <svg
-      viewBox="0 0 360 280"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="mx-auto w-full max-w-sm"
-      aria-hidden="true"
-    >
-      <rect
-        x="24"
-        y="24"
-        width="312"
-        height="196"
-        rx="16"
-        fill="#171726"
-        stroke="#2d2d42"
-        strokeWidth="2"
-      />
-      <rect x="44" y="46" width="84" height="12" rx="6" fill="#d8b4fe" />
-      <rect x="44" y="72" width="120" height="8" rx="4" fill="#2d2d42" />
-      <rect
-        x="44"
-        y="98"
-        width="80"
-        height="96"
-        rx="10"
-        fill="#0a0a1b"
-        stroke="#2d2d42"
-        strokeWidth="1.5"
-      />
-      <rect
-        x="140"
-        y="98"
-        width="80"
-        height="96"
-        rx="10"
-        fill="#0a0a1b"
-        stroke="#7e22ce"
-        strokeWidth="1.5"
-      />
-      <rect
-        x="236"
-        y="98"
-        width="80"
-        height="96"
-        rx="10"
-        fill="#0a0a1b"
-        stroke="#2d2d42"
-        strokeWidth="1.5"
-      />
-      <rect x="56" y="114" width="56" height="8" rx="4" fill="#7c7a99" />
-      <rect x="56" y="132" width="44" height="8" rx="4" fill="#2d2d42" />
-      <rect x="152" y="114" width="56" height="8" rx="4" fill="#d8b4fe" />
-      <rect x="152" y="132" width="48" height="8" rx="4" fill="#a855f7" />
-      <rect x="248" y="114" width="56" height="8" rx="4" fill="#7c7a99" />
-      <rect x="248" y="132" width="40" height="8" rx="4" fill="#2d2d42" />
+const sprintSteps = roadmap.map((step, index) => ({
+  week: `Week ${step.week}`,
+  theme: step.theme,
+  title: step.title,
+  text: step.summary,
+  outputs: step.outputs,
+  review: weekReviews[index],
+}));
 
-      <circle
-        cx="116"
-        cy="238"
-        r="20"
-        fill="#7e22ce"
-        stroke="#0a0a1b"
-        strokeWidth="3"
-      />
-      <circle
-        cx="180"
-        cy="238"
-        r="20"
-        fill="#a855f7"
-        stroke="#0a0a1b"
-        strokeWidth="3"
-      />
-      <circle
-        cx="244"
-        cy="238"
-        r="20"
-        fill="#6b21a8"
-        stroke="#0a0a1b"
-        strokeWidth="3"
-      />
-    </svg>
-  );
-}
-
-function ValueIcon({ icon }: { icon: ValueIconKey }) {
-  switch (icon) {
-    case "clarity":
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          className="h-6 w-6 text-gold"
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"
-          />
-        </svg>
-      );
-    case "craft":
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          className="h-6 w-6 text-gold"
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm4 4h8m-8 4h5"
-          />
-        </svg>
-      );
-    case "speed":
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          className="h-6 w-6 text-gold"
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"
-          />
-        </svg>
-      );
-    case "ownership":
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          className="h-6 w-6 text-gold"
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M15 7a2 2 0 0 1 2 2m4 0a6 6 0 0 1-7.743 5.743L11 17H9v2H7v2H4a1 1 0 0 1-1-1v-2.586a1 1 0 0 1 .293-.707l5.964-5.964A6 6 0 1 1 21 9Z"
-          />
-        </svg>
-      );
-  }
-}
+const [lead, ...story] = storyParagraphs;
 
 export default function AboutPage() {
-  const sprintSteps = roadmap.map((step) => ({
-    week: `Week ${step.week}`,
-    title: step.title,
-    text: step.summary,
-    outputs: step.outputs,
-  }));
-
   return (
     <>
-      <PageHero
-        title="A focused product studio for small teams."
-        intro="We design and build web and mobile products in fixed four-week sprints. You get weekly demos, direct access to the people building it, and full ownership of the code."
-        primaryAction={{ href: "/contact", label: "Start a project" }}
-        secondaryAction={{ href: "/projects", label: "See our work" }}
-        illustration={<TeamBoardIllustration />}
-      />
-
-      <Section title="At a glance">
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
-          {aboutStats.map((stat) => (
-            <StatCard
-              key={stat.label}
-              value={stat.value}
-              label={stat.label}
-              detail={stat.detail}
-            />
-          ))}
+      <section className="pt-12 pb-16 md:pt-16 md:pb-24">
+        <div className="mx-auto grid max-w-[76rem] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-6">
+            <h1 className="type-hero max-w-[12ch] text-ink">
+              A focused product studio for small teams.
+            </h1>
+            <p className="type-lead mt-7 max-w-[48ch] text-muted">
+              We design and build web and mobile products in fixed four-week sprints. You get weekly
+              demos, direct access to the people building it, and full ownership of the code.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink href="/contact">Start a project</ButtonLink>
+              <ButtonLink href="/projects" variant="secondary">
+                See our work
+              </ButtonLink>
+            </div>
+          </div>
+          <div className="lg:col-span-6 lg:-mr-6">
+            <StudioScene className="mx-auto h-auto w-full max-w-2xl" />
+          </div>
         </div>
-      </Section>
+      </section>
 
-      <Section title="Our story">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <div className="max-w-[65ch] space-y-5 text-muted lg:col-span-7">
-            {storyParagraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+      <section aria-labelledby="glance">
+        <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
+          <h2 id="glance" className="sr-only">
+            At a glance
+          </h2>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] border-y border-line-strong/45 lg:grid-cols-4">
+            {aboutStats.map((stat, index) => (
+              <div
+                key={stat.label}
+                data-reveal
+                style={{ "--i": index } as React.CSSProperties}
+                className={`py-7 lg:py-11 [&>div]:border-t-0 [&>div]:pt-0 ${
+                  index % 2 === 1 ? "border-l border-line pl-5" : "pr-4 lg:pr-6"
+                } ${index > 1 ? "max-lg:border-t max-lg:border-line" : ""} ${
+                  index > 0 ? "lg:border-l lg:border-line lg:pl-8" : ""
+                }`}
+              >
+                <StatCard value={stat.value} label={stat.label} detail={stat.detail} />
+              </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <Card className="lg:col-span-5">
-            <h3 className="type-card text-ink">What we don&apos;t do</h3>
-            <ul className="mt-4 space-y-4">
-              {notDoing.map((item) => (
+      <Section title="Our story">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <StoryText
+              text={lead}
+              className="font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.25] font-medium tracking-[-0.02em]"
+            />
+          </div>
+          <div className="lg:col-span-5 lg:pt-2">
+            <div data-reveal className="space-y-5 text-muted">
+              {story.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <h3 data-reveal className="type-card mt-12 text-ink">
+              What we don&apos;t do
+            </h3>
+            <ul className="mt-5 border-b border-line">
+              {notDoing.map((item, index) => (
                 <li
                   key={item.title}
-                  className="border-t border-line pt-4 first:border-t-0 first:pt-0"
+                  data-reveal
+                  style={{ "--i": index } as React.CSSProperties}
+                  className="flex gap-4 border-t border-line py-5"
                 >
-                  <p className="font-semibold text-ink">{item.title}</p>
-                  <p className="mt-1 text-sm text-muted">{item.detail}</p>
+                  <Icon name="close" className="mt-1 h-5 w-5 shrink-0 text-gold" />
+                  <div className="min-w-0">
+                    <p className="font-semibold text-ink">{item.title}</p>
+                    <p className="mt-1 text-sm text-muted">{item.detail}</p>
+                  </div>
                 </li>
               ))}
             </ul>
-          </Card>
+          </div>
         </div>
       </Section>
 
-      <Section id="how-we-work" title="How we work">
-        <SprintTimeline steps={sprintSteps} />
-        <p className="mt-6 max-w-[65ch] text-muted">
-          Small pieces such as a landing page can take 3 to 7 days. A full
-          product takes one 4-week sprint.
-        </p>
-      </Section>
-
-      <Section title="What we value">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((value) => (
-            <div key={value.title} className="border-t border-line pt-5">
-              <ValueIcon icon={value.icon} />
-              <h3 className="type-card mt-4 text-ink">{value.title}</h3>
-              <p className="mt-2 max-w-[65ch] text-sm text-muted">
-                {value.description}
-              </p>
-            </div>
-          ))}
+      <Section id="how-we-work" tone="paper">
+        <div className="max-w-[62ch]">
+          <h2 className="type-title text-ink">How we work</h2>
+          <p className="type-lead mt-3 text-muted">
+            Small pieces such as a landing page can take 3 to 7 days. A full product takes one{" "}
+            <span className="whitespace-nowrap">4-week</span> sprint.
+          </p>
         </div>
-      </Section>
-
-      <Section title="The team">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {teamMembers.map((member) => (
-            <Card key={member.role}>
-              <div
-                aria-hidden="true"
-                className={`flex h-12 w-12 items-center justify-center rounded-full border text-sm font-semibold ${member.toneClass}`}
-              >
-                {member.initials}
-              </div>
-              <h3 className="type-card mt-4 text-ink">{member.role}</h3>
-              <p className="mt-1 text-sm text-muted">Name placeholder</p>
-              <p className="mt-2 max-w-[65ch] text-sm text-muted">
-                {member.summary}
-              </p>
-            </Card>
-          ))}
+        <div className="pt-14 md:pt-20">
+          <SprintTimeline steps={sprintSteps} companion />
         </div>
-        <p className="mt-6 text-sm text-muted">
-          Team profiles are placeholders for this assignment.
-        </p>
       </Section>
 
       <Section>
-        <CtaBand
-          title="Have a product in mind?"
-          text="Send a short note and you will get a direct reply, a brief call, and a fixed four-week scope."
-          primaryAction={{ href: "/contact", label: "Start a project" }}
-          secondaryAction={{ href: "/pricing", label: "See pricing" }}
-        />
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-40 motion-reduce:static">
+              <h2 className="type-title text-ink">What we value</h2>
+              <p className="type-lead mt-5 max-w-[34ch] text-muted">
+                Four habits that shape every sprint, from the first call to the final handover.
+              </p>
+              <span aria-hidden="true" className="foil mt-8 block h-1 w-24 rounded-full" />
+            </div>
+          </div>
+          <ul className="lg:col-span-7">
+            {values.map((value) => (
+              <li
+                key={value.title}
+                data-reveal
+                className="flex flex-col gap-6 border-t border-line py-10 first:border-line-strong sm:flex-row sm:gap-8 lg:min-h-64 lg:py-14"
+              >
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-gold-mid bg-paper text-gold">
+                  <Icon name={value.icon} className="h-7 w-7" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight font-semibold tracking-tight text-ink">
+                    {value.title}
+                  </h3>
+                  <p className="type-lead mt-4 max-w-[44ch] text-muted">{value.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section title="The team" tone="paper">
+        <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:pb-14">
+          {teamMembers.map((member, index) => (
+            <li
+              key={member.role}
+              data-reveal
+              style={{ "--i": index } as React.CSSProperties}
+              className={index % 2 === 1 ? "lg:relative lg:top-14" : ""}
+            >
+              <article
+                tabIndex={0}
+                aria-labelledby={`team-${member.portrait}`}
+                className={`${styles.member} -m-2 h-[calc(100%+1rem)] rounded-[2rem] p-2`}
+              >
+                <div className={`${styles.tile} overflow-hidden rounded-3xl border border-line bg-canvas p-3 shadow-warm`}>
+                  <Portrait kind={member.portrait} className="mx-auto h-auto w-full max-w-72" />
+                </div>
+                <h3 id={`team-${member.portrait}`} className="type-card mt-6 text-ink">
+                  {member.role}
+                </h3>
+                <p className="mt-2 text-sm font-semibold text-gold">Name placeholder</p>
+                <p className="mt-3 text-[0.9375rem] text-muted">{member.summary}</p>
+                <p className={`${styles.sprintLine} mt-4 border-t border-line-strong/50 pt-4 text-[0.9375rem] text-ink`}>
+                  {member.sprint}
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 text-sm text-muted">Team profiles are placeholders for this assignment.</p>
+      </Section>
+
+      <Section>
+        <div data-reveal>
+          <CtaBand
+            title="Have a product in mind?"
+            text="Send a short note and you will get a direct reply, a brief call, and a fixed four-week scope."
+            primaryAction={{ href: "/contact", label: "Start a project" }}
+            secondaryAction={{ href: "/pricing", label: "See pricing" }}
+          />
+        </div>
       </Section>
     </>
   );

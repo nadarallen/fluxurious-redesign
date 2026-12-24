@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Card, Chip, CtaBand, PageHero, Section } from "@/components/ui";
+import { Accordion } from "@/components/Accordion";
+import { Icon } from "@/components/Icon";
+import { MethodLine } from "@/components/services/MethodLine";
+import { RoofArt } from "@/components/services/RoofArt";
+import { ServiceScene } from "@/components/services/ServiceScene";
+import { ServiceStack } from "@/components/services/ServiceStack";
+import { ButtonLink, Chip, CtaBand, Section } from "@/components/ui";
 import { faqs, services } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -39,99 +45,122 @@ const methodSteps = [
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        title="Design, engineering, and launch under one roof"
-        intro="Eight focused capabilities you can combine into a single 4-week sprint or book as a standalone engagement."
-        primaryAction={{ href: "/contact", label: "Start a project" }}
-        secondaryAction={{ href: "/pricing", label: "See pricing" }}
-      />
+      <section className="pt-12 pb-8 md:pt-16 md:pb-12">
+        <div className="mx-auto grid max-w-[76rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h1 className="type-hero max-w-[15ch] text-ink">Design, engineering, and launch under one roof</h1>
+            <p className="type-lead mt-7 max-w-[52ch] text-muted">
+              Eight focused capabilities you can combine into a single{" "}
+              <span className="whitespace-nowrap">4-week</span> sprint or book as a standalone
+              engagement.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink href="/contact">Start a project</ButtonLink>
+              <ButtonLink href="/pricing" variant="secondary">
+                See pricing
+              </ButtonLink>
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <RoofArt className="mx-auto h-auto w-full max-w-md lg:max-w-none" />
+          </div>
+        </div>
+      </section>
 
       <Section
         title="Eight core services"
         intro="Each service ends with a concrete deliverable you can ship and maintain."
       >
-        <div className="grid gap-6 md:grid-cols-2">
-          {services.map((service) => (
-            <Card
-              key={service.slug}
-              className="flex flex-col justify-between scroll-mt-24"
-            >
-              <div id={service.slug}>
-                <h3 className="type-card text-ink">{service.name}</h3>
-                <p className="mt-2 max-w-[65ch] text-sm text-muted">
-                  {service.summary}
-                </p>
-
-                <ul className="mt-4 space-y-1.5 text-sm text-muted">
-                  {service.highlights.map((highlight) => (
-                    <li key={highlight} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="text-gold">
-                        &bull;
-                      </span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {service.stack.map((tech) => (
-                    <Chip key={tech}>{tech}</Chip>
-                  ))}
+        <ServiceStack items={services.map(({ slug, name }) => ({ slug, name }))}>
+          {services.map((service, index) => (
+            <div key={service.slug} className="contents">
+              <span
+                id={service.slug}
+                data-anchor
+                className="block h-0 scroll-mt-[calc(var(--header-h,7rem)-4.25rem)] lg:scroll-mt-[calc(var(--header-h,7rem)-8rem+var(--i)*12px)]"
+                style={{ "--i": index } as React.CSSProperties}
+              />
+              <article
+                data-service
+                aria-labelledby={`${service.slug}-name`}
+                className="mb-8 flex flex-col rounded-3xl border border-line bg-canvas p-6 shadow-[0_-10px_24px_-20px_rgb(60_42_8/0.3)] sm:p-9"
+              >
+                <div className="grid flex-1 gap-8 xl:grid-cols-[minmax(0,1fr)_21rem]">
+                  <div className="min-w-0">
+                    <h3
+                      id={`${service.slug}-name`}
+                      className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight font-semibold tracking-tight text-ink"
+                    >
+                      {service.name}
+                    </h3>
+                    <p className="type-lead mt-4 max-w-[42ch] text-muted">{service.summary}</p>
+                    <ul className="mt-6 space-y-3 text-ink">
+                      {service.highlights.map((highlight) => (
+                        <li key={highlight} className="flex items-start gap-3">
+                          <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-gold" />
+                          <span className="min-w-0">{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-4">
+                    <div className="flex flex-1 items-center justify-center rounded-2xl bg-gradient-to-br from-paper to-tint p-3">
+                      <ServiceScene slug={service.slug} className="h-auto w-full max-w-sm" />
+                    </div>
+                    <ul aria-label="Stack" className="flex flex-wrap gap-2">
+                      {service.stack.map((tech) => (
+                        <li key={tech}>
+                          <Chip>{tech}</Chip>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
-
-              <p className="mt-5 border-t border-line pt-4 text-sm font-semibold text-gold">
-                You get: {service.output}
-              </p>
-            </Card>
+                <div className="mt-7 border-t border-line-strong/45 pt-5">
+                  <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <strong className="font-semibold text-gold">You get</strong>
+                    <span className="min-w-0 font-display text-lg font-semibold text-ink">{service.output}</span>
+                  </p>
+                </div>
+              </article>
+            </div>
           ))}
-        </div>
+        </ServiceStack>
       </Section>
 
       <Section
         title="Five steps from brief to launch"
         intro="A predictable sequence that keeps decisions clear and feedback grounded in working software."
+        tone="paper"
       >
-        <ol className="grid gap-4 md:grid-cols-5">
-          {methodSteps.map((step, index) => (
-            <li
-              key={step.title}
-              className="rounded-2xl border border-line bg-paper p-6"
-            >
-              <p className="type-label text-gold">Step {index + 1}</p>
-              <h3 className="type-card mt-2 text-ink">{step.title}</h3>
-              <p className="mt-2 text-sm text-muted">{step.detail}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section
-        title="Common questions"
-        intro="Straight answers on timelines, ownership, and how we work together."
-      >
-        <div className="space-y-3 max-w-[65ch]">
-          {faqs.map((faq) => (
-            <details
-              key={faq.question}
-              className="rounded-2xl border border-line bg-paper p-5"
-            >
-              <summary className="cursor-pointer font-semibold text-ink">
-                {faq.question}
-              </summary>
-              <p className="mt-3 text-sm text-muted">{faq.answer}</p>
-            </details>
-          ))}
+        <div className="pt-4 md:pt-8">
+          <MethodLine steps={methodSteps} />
         </div>
       </Section>
 
       <Section>
-        <CtaBand
-          title="Need help choosing the right mix?"
-          text="Tell us what you want to launch and we will recommend the smallest scope that gets you there."
-          primaryAction={{ href: "/contact", label: "Start a project" }}
-          secondaryAction={{ href: "/projects", label: "See our work" }}
-        />
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div data-reveal className="lg:col-span-5">
+            <h2 className="type-title text-ink">Common questions</h2>
+            <p className="type-lead mt-5 max-w-[34ch] text-muted">
+              Straight answers on timelines, ownership, and how we work together.
+            </p>
+          </div>
+          <div data-reveal className="lg:col-span-7">
+            <Accordion items={faqs.map((faq) => ({ title: faq.question, content: <p>{faq.answer}</p> }))} />
+          </div>
+        </div>
+      </Section>
+
+      <Section noTopPadding>
+        <div data-reveal>
+          <CtaBand
+            title="Need help choosing the right mix?"
+            text="Tell us what you want to launch and we will recommend the smallest scope that gets you there."
+            primaryAction={{ href: "/contact", label: "Start a project" }}
+            secondaryAction={{ href: "/projects", label: "See our work" }}
+          />
+        </div>
       </Section>
     </>
   );
