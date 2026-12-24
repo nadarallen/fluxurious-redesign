@@ -10,7 +10,23 @@ export function Pill({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3.5 py-1 text-xs font-medium text-brand-soft ${className}`}
+      className={`type-label inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3.5 py-1 text-brand-soft ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function Chip({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`type-label inline-flex items-center rounded-full border border-line bg-ink px-3 py-1 text-muted ${className}`}
     >
       {children}
     </span>
@@ -79,18 +95,14 @@ export function Section({
   return (
     <section
       id={id}
-      className={`py-14 sm:py-20 ${glow ? "glow" : ""} ${className}`}
+      className={`py-16 md:py-24 ${glow ? "glow" : ""} ${className}`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {(eyebrow || title || intro) && (
-          <div className="mb-10 max-w-2xl">
+          <div className="mb-10 max-w-[65ch]">
             {eyebrow && <Pill className="mb-4">{eyebrow}</Pill>}
-            {title && (
-              <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                {title}
-              </h2>
-            )}
-            {intro && <p className="mt-3 text-base text-muted">{intro}</p>}
+            {title && <h2 className="type-title text-white">{title}</h2>}
+            {intro && <p className="type-lead mt-3 text-muted">{intro}</p>}
           </div>
         )}
         {children}
@@ -115,16 +127,12 @@ export function PageHero({
   illustration?: ReactNode;
 }) {
   return (
-    <section className="glow py-14 sm:py-20">
+    <section className="glow py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           {eyebrow && <Pill className="mb-5">{eyebrow}</Pill>}
-          <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {title}
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            {intro}
-          </p>
+          <h1 className="type-hero text-white">{title}</h1>
+          <p className="type-lead mt-4 max-w-[65ch] text-muted">{intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href={primaryAction.href} variant="primary">
               {primaryAction.label}
@@ -141,5 +149,90 @@ export function PageHero({
         )}
       </div>
     </section>
+  );
+}
+
+export function StatCard({
+  value,
+  label,
+  detail,
+}: {
+  value: string;
+  label: string;
+  detail: string;
+}) {
+  return (
+    <Card>
+      <p className="type-title text-white">{value}</p>
+      <p className="type-label mt-2 text-brand-soft">{label}</p>
+      <p className="mt-2 max-w-[65ch] text-sm text-muted">{detail}</p>
+    </Card>
+  );
+}
+
+export function CtaBand({
+  title,
+  text,
+  primaryAction,
+  secondaryAction,
+}: {
+  title: string;
+  text: string;
+  primaryAction: { href: string; label: string };
+  secondaryAction: { href: string; label: string };
+}) {
+  return (
+    <Card className="glow w-full">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="max-w-[65ch]">
+          <h2 className="type-title text-white">{title}</h2>
+          <p className="type-lead mt-3 text-muted">{text}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href={primaryAction.href} variant="primary">
+            {primaryAction.label}
+          </ButtonLink>
+          <ButtonLink href={secondaryAction.href} variant="secondary">
+            {secondaryAction.label}
+          </ButtonLink>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+export function Breadcrumbs({
+  items,
+}: {
+  items: { label: string; href?: string }[];
+}) {
+  return (
+    <nav aria-label="Breadcrumb" className="mb-6">
+      <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
+        {items.map((item, index) => {
+          const isLast = index === items.length - 1;
+          return (
+            <li key={item.label} className="flex items-center gap-2">
+              {index > 0 && <span aria-hidden="true">/</span>}
+              {isLast || !item.href ? (
+                <span
+                  aria-current={isLast ? "page" : undefined}
+                  className={isLast ? "font-semibold text-white" : undefined}
+                >
+                  {item.label}
+                </span>
+              ) : (
+                <Link
+                  href={item.href}
+                  className="transition-colors hover:text-brand-soft"
+                >
+                  {item.label}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
