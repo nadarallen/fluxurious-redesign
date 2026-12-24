@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Card, Chip, CtaBand, PageHero, Section } from "@/components/ui";
-import { services } from "@/data/site";
+import { faqs, services } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Services | Fluxurious",
@@ -36,39 +36,6 @@ const methodSteps = [
   },
 ];
 
-const faqs = [
-  {
-    question: "How long does a project take?",
-    answer:
-      "A full product takes one 4-week sprint. Small pieces such as a landing page or prototype take 3 to 7 days.",
-  },
-  {
-    question: "Do we own the source code and design files?",
-    answer:
-      "Yes. Everything we design and write belongs to you, delivered in a standard repository with setup notes.",
-  },
-  {
-    question: "How do we track progress during the sprint?",
-    answer:
-      "We share a live staging preview every week so you can test real screens and give direct feedback.",
-  },
-  {
-    question: "Can you work with an existing codebase?",
-    answer:
-      "Yes. We can audit, extend, or rebuild an existing web or mobile application after a short technical review.",
-  },
-  {
-    question: "What happens if our scope changes mid-sprint?",
-    answer:
-      "We trade items of equal size within the sprint or queue new ideas for a follow-up sprint so launch stays on time.",
-  },
-  {
-    question: "What do you need from us to get started?",
-    answer:
-      "A short brief covering your users, core workflows, and target launch window is enough for us to propose a plan.",
-  },
-];
-
 export default function ServicesPage() {
   return (
     <>
@@ -90,7 +57,7 @@ export default function ServicesPage() {
               className="flex flex-col justify-between scroll-mt-24"
             >
               <div id={service.slug}>
-                <h3 className="type-card text-white">{service.name}</h3>
+                <h3 className="type-card text-ink">{service.name}</h3>
                 <p className="mt-2 max-w-[65ch] text-sm text-muted">
                   {service.summary}
                 </p>
@@ -98,7 +65,7 @@ export default function ServicesPage() {
                 <ul className="mt-4 space-y-1.5 text-sm text-muted">
                   {service.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="text-brand-soft">
+                      <span aria-hidden="true" className="text-gold">
                         &bull;
                       </span>
                       <span>{highlight}</span>
@@ -113,7 +80,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <p className="mt-5 border-t border-line pt-4 text-sm font-semibold text-brand-soft">
+              <p className="mt-5 border-t border-line pt-4 text-sm font-semibold text-gold">
                 You get: {service.output}
               </p>
             </Card>
@@ -129,10 +96,10 @@ export default function ServicesPage() {
           {methodSteps.map((step, index) => (
             <li
               key={step.title}
-              className="rounded-2xl border border-line bg-panel p-6"
+              className="rounded-2xl border border-line bg-paper p-6"
             >
-              <p className="type-label text-brand-soft">Step {index + 1}</p>
-              <h3 className="type-card mt-2 text-white">{step.title}</h3>
+              <p className="type-label text-gold">Step {index + 1}</p>
+              <h3 className="type-card mt-2 text-ink">{step.title}</h3>
               <p className="mt-2 text-sm text-muted">{step.detail}</p>
             </li>
           ))}
@@ -147,9 +114,9 @@ export default function ServicesPage() {
           {faqs.map((faq) => (
             <details
               key={faq.question}
-              className="rounded-2xl border border-line bg-panel p-5"
+              className="rounded-2xl border border-line bg-paper p-5"
             >
-              <summary className="cursor-pointer font-semibold text-white">
+              <summary className="cursor-pointer font-semibold text-ink">
                 {faq.question}
               </summary>
               <p className="mt-3 text-sm text-muted">{faq.answer}</p>

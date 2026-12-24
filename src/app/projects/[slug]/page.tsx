@@ -55,7 +55,7 @@ export default async function ProjectDetailPage({
 
   return (
     <>
-      <section className="glow py-10 md:py-14">
+      <section className="py-10 md:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Breadcrumbs
             items={[
@@ -66,7 +66,7 @@ export default async function ProjectDetailPage({
 
           <div className="mt-4 grid items-center gap-8 lg:grid-cols-12">
             <div className="min-w-0 break-words lg:col-span-6">
-              <h1 className="type-hero text-white">{project.name}</h1>
+              <h1 className="type-hero text-ink">{project.name}</h1>
               <p className="type-lead mt-4 max-w-[65ch] text-muted">
                 {project.summary}
               </p>
@@ -89,18 +89,18 @@ export default async function ProjectDetailPage({
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
           <div className="space-y-12 lg:col-span-8">
             <div>
-              <h2 className="type-title text-white">The problem</h2>
+              <h2 className="type-title text-ink">The problem</h2>
               <p className="type-lead mt-4 max-w-[65ch] text-muted">
                 {project.problem}
               </p>
             </div>
 
             <div>
-              <h2 className="type-title text-white">What we built</h2>
+              <h2 className="type-title text-ink">What we built</h2>
               <ul className="mt-4 space-y-3 text-muted">
                 {project.built.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span aria-hidden="true" className="text-brand-soft">
+                    <span aria-hidden="true" className="text-gold">
                       &bull;
                     </span>
                     <span>{item}</span>
@@ -110,7 +110,7 @@ export default async function ProjectDetailPage({
             </div>
 
             <div>
-              <h2 className="type-title mb-6 text-white">
+              <h2 className="type-title mb-6 text-ink">
                 How the 4 weeks went
               </h2>
               <ol className="divide-y divide-line border-y border-line">
@@ -119,7 +119,7 @@ export default async function ProjectDetailPage({
                     key={item.week}
                     className="flex flex-col gap-2 py-4 sm:flex-row sm:items-baseline sm:gap-6"
                   >
-                    <span className="type-label w-20 shrink-0 text-brand-soft">
+                    <span className="type-label w-20 shrink-0 text-gold">
                       Week {item.week}
                     </span>
                     <span className="text-muted">{item.work}</span>
@@ -129,7 +129,7 @@ export default async function ProjectDetailPage({
             </div>
 
             <div>
-              <h2 className="type-title text-white">The result</h2>
+              <h2 className="type-title text-ink">The result</h2>
               <p className="type-lead mt-4 max-w-[65ch] text-muted">
                 {project.result}
               </p>
@@ -139,18 +139,18 @@ export default async function ProjectDetailPage({
 
           <aside className="lg:col-span-4 lg:sticky lg:top-24">
             <Card>
-              <h2 className="type-card text-white">Project facts</h2>
+              <h2 className="type-card text-ink">Project facts</h2>
               <dl className="mt-4 space-y-4 border-t border-line pt-4 text-sm">
                 <div>
-                  <dt className="font-semibold text-white">Sector</dt>
+                  <dt className="font-semibold text-ink">Sector</dt>
                   <dd className="mt-1 text-muted">{project.sector}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-white">Timeline</dt>
+                  <dt className="font-semibold text-ink">Timeline</dt>
                   <dd className="mt-1 text-muted">{SPRINT_WEEKS} weeks</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-white">Stack</dt>
+                  <dt className="font-semibold text-ink">Stack</dt>
                   <dd className="mt-2 flex flex-wrap gap-2">
                     {project.stack.map((item) => (
                       <Chip key={item}>{item}</Chip>
@@ -172,7 +172,7 @@ export default async function ProjectDetailPage({
             {previousProject ? (
               <Link
                 href={`/projects/${previousProject.slug}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold text-white hover:border-brand-soft hover:underline underline-offset-4"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-paper px-4 py-2 text-sm font-semibold text-ink hover:border-gold hover:underline underline-offset-4"
               >
                 Previous: {previousProject.name}
               </Link>
@@ -183,7 +183,7 @@ export default async function ProjectDetailPage({
             {nextProject ? (
               <Link
                 href={`/projects/${nextProject.slug}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold text-white hover:border-brand-soft hover:underline underline-offset-4"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-paper px-4 py-2 text-sm font-semibold text-ink hover:border-gold hover:underline underline-offset-4"
               >
                 Next: {nextProject.name}
               </Link>

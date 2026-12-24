@@ -1,15 +1,6 @@
 import Link from "next/link";
-import { Pill } from "@/components/ui";
-import { contact } from "@/data/site";
-
-const solutionLinks = [
-  { href: "/services#ui-ux-design", label: "UI/UX Design" },
-  { href: "/services#frontend-development", label: "Frontend Development" },
-  { href: "/services#backend-and-database", label: "Backend and Database" },
-  { href: "/services#mobile-apps", label: "Mobile Apps" },
-  { href: "/services#full-stack-and-cloud", label: "Full Stack and Cloud" },
-  { href: "/services#e-commerce-and-payments", label: "E-Commerce and Payments" },
-];
+import { Icon, type IconName } from "@/components/Icon";
+import { contact, services } from "@/data/site";
 
 const companyLinks = [
   { href: "/", label: "Home" },
@@ -19,39 +10,67 @@ const companyLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+const serviceIcons: Record<string, IconName> = {
+  "ui-ux-design": "design",
+  "frontend-development": "frontend",
+  "backend-and-database": "backend",
+  "mobile-apps": "mobile",
+  "full-stack-and-cloud": "cloud",
+  "e-commerce-and-payments": "commerce",
+  "ai-agents-and-chatbots": "assistant",
+  "seo-and-growth": "growth",
+};
+
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-ink">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="min-w-0 space-y-4">
-            <p className="font-display text-lg font-bold tracking-wider text-white">
+    <footer className="bg-paper">
+      <div className="mx-auto max-w-[76rem] px-5 pt-14 sm:px-8 md:pt-20">
+        <div className="flex flex-col gap-6 border-b border-line-strong pb-10 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="type-title text-ink">Have something to build?</h2>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={contact.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pressable foil inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold"
+            >
+              <Icon name="chat" className="h-5 w-5" />
+              WhatsApp Direct
+            </a>
+            <a
+              href={contact.email.href}
+              className="pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong bg-canvas px-6 font-semibold text-ink hover:bg-tint"
+            >
+              <Icon name="mail" className="h-5 w-5 text-gold" />
+              Email us
+            </a>
+          </div>
+        </div>
+
+        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <div className="min-w-0">
+            <Link href="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold tracking-[0.12em] text-ink">
               FLUXURIOUS
+            </Link>
+            <p className="mt-4 max-w-[34ch] text-sm text-muted">
+              A product engineering studio that designs, builds, and ships software in focused sprints.
             </p>
-            <Pill className="text-white">
-              <span
-                className="h-2 w-2 rounded-full bg-emerald-400"
-                aria-hidden="true"
-              />
-              Open for 4-week sprints
-            </Pill>
-            <p className="text-xs text-muted">
+            <p className="mt-5 text-sm text-muted">
               Assignment redesign, not affiliated.
             </p>
           </div>
 
           <div className="min-w-0">
-            <h2 className="font-display text-sm font-semibold text-white">
-              Solutions
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
-              {solutionLinks.map((item) => (
-                <li key={item.href}>
+            <h2 className="type-label text-ink">Solutions</h2>
+            <ul className="mt-3 space-y-1">
+              {services.map((service) => (
+                <li key={service.slug}>
                   <Link
-                    href={item.href}
-                    className="hover:text-white hover:underline underline-offset-4"
+                    href={`/services#${service.slug}`}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-gold hover:underline underline-offset-4"
                   >
-                    {item.label}
+                    <Icon name={serviceIcons[service.slug]} className="h-4 w-4 shrink-0 text-gold" />
+                    {service.name}
                   </Link>
                 </li>
               ))}
@@ -59,15 +78,13 @@ export default function Footer() {
           </div>
 
           <div className="min-w-0">
-            <h2 className="font-display text-sm font-semibold text-white">
-              Company
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
+            <h2 className="type-label text-ink">Company</h2>
+            <ul className="mt-3 space-y-1">
               {companyLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-white hover:underline underline-offset-4"
+                    className="inline-flex min-h-11 items-center text-sm text-muted hover:text-gold hover:underline underline-offset-4"
                   >
                     {item.label}
                   </Link>
@@ -77,39 +94,39 @@ export default function Footer() {
           </div>
 
           <div className="min-w-0">
-            <h2 className="font-display text-sm font-semibold text-white">
-              Contact
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
-              <li>
-                <a
-                  href={contact.phone.href}
-                  className="inline-block max-w-full py-1 wrap-anywhere hover:text-white hover:underline underline-offset-4"
-                >
-                  {contact.phone.label}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={contact.email.href}
-                  className="inline-block max-w-full py-1 wrap-anywhere hover:text-white hover:underline underline-offset-4"
-                >
-                  {contact.email.label}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={contact.whatsapp.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block max-w-full py-1 wrap-anywhere hover:text-white hover:underline underline-offset-4"
-                >
-                  {contact.whatsapp.label}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            </ul>
+            <h2 className="type-label text-ink">Studio standards</h2>
+            <div className="mt-4 border-t border-line pt-4">
+              <p className="font-semibold text-ink">You own the code</p>
+              <p className="mt-1 text-sm text-muted">
+                Full repository and design files
+              </p>
+            </div>
+            <div className="mt-4 border-t border-line pt-4">
+              <p className="font-semibold text-ink">4-week production handover</p>
+              <p className="mt-1 text-sm text-muted">
+                From kickoff to a live release
+              </p>
+            </div>
+            <a
+              href={contact.phone.href}
+              className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-ink hover:text-gold hover:underline underline-offset-4"
+            >
+              <Icon name="phone" className="h-5 w-5 text-gold" />
+              {contact.phone.label}
+            </a>
           </div>
+        </div>
+
+        <div
+          data-footer-bottom
+          className="flex min-h-16 items-center justify-between border-t border-line-strong py-3"
+        >
+          <Link
+            href="#top"
+            className="inline-flex min-h-11 items-center font-semibold text-gold hover:underline underline-offset-4"
+          >
+            Back to top
+          </Link>
         </div>
       </div>
     </footer>

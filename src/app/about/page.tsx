@@ -118,7 +118,7 @@ function ValueIcon({ icon }: { icon: ValueIconKey }) {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.75"
-          className="h-6 w-6 text-brand-soft"
+          className="h-6 w-6 text-gold"
           aria-hidden="true"
         >
           <path
@@ -135,7 +135,7 @@ function ValueIcon({ icon }: { icon: ValueIconKey }) {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.75"
-          className="h-6 w-6 text-brand-soft"
+          className="h-6 w-6 text-gold"
           aria-hidden="true"
         >
           <path
@@ -152,7 +152,7 @@ function ValueIcon({ icon }: { icon: ValueIconKey }) {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.75"
-          className="h-6 w-6 text-brand-soft"
+          className="h-6 w-6 text-gold"
           aria-hidden="true"
         >
           <path
@@ -169,7 +169,7 @@ function ValueIcon({ icon }: { icon: ValueIconKey }) {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.75"
-          className="h-6 w-6 text-brand-soft"
+          className="h-6 w-6 text-gold"
           aria-hidden="true"
         >
           <path
@@ -222,14 +222,14 @@ export default function AboutPage() {
           </div>
 
           <Card className="lg:col-span-5">
-            <h3 className="type-card text-white">What we don&apos;t do</h3>
+            <h3 className="type-card text-ink">What we don&apos;t do</h3>
             <ul className="mt-4 space-y-4">
               {notDoing.map((item) => (
                 <li
                   key={item.title}
                   className="border-t border-line pt-4 first:border-t-0 first:pt-0"
                 >
-                  <p className="font-semibold text-white">{item.title}</p>
+                  <p className="font-semibold text-ink">{item.title}</p>
                   <p className="mt-1 text-sm text-muted">{item.detail}</p>
                 </li>
               ))}
@@ -251,7 +251,7 @@ export default function AboutPage() {
           {values.map((value) => (
             <div key={value.title} className="border-t border-line pt-5">
               <ValueIcon icon={value.icon} />
-              <h3 className="type-card mt-4 text-white">{value.title}</h3>
+              <h3 className="type-card mt-4 text-ink">{value.title}</h3>
               <p className="mt-2 max-w-[65ch] text-sm text-muted">
                 {value.description}
               </p>
@@ -270,8 +270,8 @@ export default function AboutPage() {
               >
                 {member.initials}
               </div>
-              <h3 className="type-card mt-4 text-white">{member.role}</h3>
-              <p className="mt-1 text-xs text-muted">Name placeholder</p>
+              <h3 className="type-card mt-4 text-ink">{member.role}</h3>
+              <p className="mt-1 text-sm text-muted">Name placeholder</p>
               <p className="mt-2 max-w-[65ch] text-sm text-muted">
                 {member.summary}
               </p>

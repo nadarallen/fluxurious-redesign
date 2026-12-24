@@ -11,20 +11,20 @@ export function SprintTimeline({ steps }: { steps: SprintStep[] }) {
       {steps.map((step) => (
         <li
           key={step.week}
-          className="relative rounded-2xl border border-line bg-panel p-6"
+          className="relative rounded-2xl border border-line bg-paper p-6"
         >
           <span
             aria-hidden="true"
-            className="absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-brand-soft bg-ink lg:hidden"
+            className="absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-gold bg-canvas lg:hidden"
           />
-          <p className="type-label text-brand-soft">{step.week}</p>
-          <h3 className="type-card mt-2 text-white">{step.title}</h3>
+          <p className="type-label text-gold">{step.week}</p>
+          <h3 className="type-card mt-2 text-ink">{step.title}</h3>
           <p className="mt-2 max-w-[65ch] text-sm text-muted">{step.text}</p>
           {step.outputs && step.outputs.length > 0 && (
             <ul className="mt-4 space-y-1.5 border-t border-line pt-4 text-sm text-muted">
               {step.outputs.map((output) => (
                 <li key={output} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="text-brand-soft">
+                  <span aria-hidden="true" className="text-gold">
                     &bull;
                   </span>
                   <span>{output}</span>

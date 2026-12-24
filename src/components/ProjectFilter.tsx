@@ -64,8 +64,8 @@ function ProjectFilterView({
           onClick={() => onSelect(null)}
           className={`pressable inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${
             rawCategory === null
-              ? "bg-brand-deep text-white"
-              : "border border-line bg-panel text-muted hover:border-brand-soft hover:text-white"
+              ? "foil text-ink"
+              : "border border-line bg-paper text-muted hover:border-gold hover:text-ink"
           }`}
         >
           {rawCategory === null && <CheckIcon />}
@@ -87,8 +87,8 @@ function ProjectFilterView({
               onClick={() => onSelect(slug)}
               className={`pressable inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${
                 isSelected
-                  ? "bg-brand-deep text-white"
-                  : "border border-line bg-panel text-muted hover:border-brand-soft hover:text-white"
+                  ? "foil text-ink"
+                  : "border border-line bg-paper text-muted hover:border-gold hover:text-ink"
               }`}
             >
               {isSelected && <CheckIcon />}
@@ -124,12 +124,12 @@ function ProjectFilterView({
           })}
         </div>
       ) : (
-        <div className="mt-6 flex flex-col items-center rounded-2xl border border-line bg-panel p-8 text-center">
+        <div className="mt-6 flex flex-col items-center rounded-2xl border border-line bg-paper p-8 text-center">
           <svg
             aria-hidden="true"
             viewBox="0 0 48 48"
             fill="none"
-            className="h-12 w-12 text-brand-soft"
+            className="h-12 w-12 text-gold"
           >
             <rect
               x="6"
@@ -147,7 +147,7 @@ function ProjectFilterView({
               strokeLinecap="round"
             />
           </svg>
-          <h3 className="type-card mt-4 text-white">
+          <h3 className="type-card mt-4 text-ink">
             No projects in this category yet
           </h3>
           <p className="mt-2 max-w-[45ch] text-sm text-muted">
@@ -156,7 +156,7 @@ function ProjectFilterView({
           <button
             type="button"
             onClick={() => onSelect(null)}
-            className="pressable mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+            className="pressable mt-6 inline-flex min-h-11 items-center justify-center rounded-xl foil px-5 py-2.5 text-sm font-semibold text-ink "
           >
             Show all projects
           </button>

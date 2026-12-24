@@ -58,30 +58,30 @@ export function ContactForm() {
   }
 
   const inputClass =
-    "mt-2 block min-h-11 w-full rounded-xl border bg-panel px-4 py-2.5 text-base text-white placeholder:text-muted";
+    "mt-2 block min-h-12 w-full rounded-xl border bg-paper px-4 py-2.5 text-base text-ink placeholder:text-muted";
   const fieldClass = (invalid = false) =>
     `${inputClass} ${
       invalid
         ? "border-danger focus:border-danger"
-        : "border-line-strong focus:border-brand-soft"
+        : "border-line-strong focus:border-gold"
     }`;
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-line bg-panel p-6 sm:p-8"
+      className="rounded-2xl border border-line bg-paper p-6 sm:p-8"
     >
-      <p className="mb-5 rounded-xl border border-line bg-ink px-4 py-3 text-sm text-muted">
+      <p className="mb-5 rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-muted">
         Demo form: nothing you type here is sent or saved.
       </p>
       <div className="space-y-5">
         <div>
           <label
             htmlFor="full-name"
-            className="type-label block text-white"
+            className="type-label block text-ink"
           >
-            Full name <span className="text-brand-soft">(required)</span>
+            Full name <span className="text-gold">(required)</span>
           </label>
           <input
             ref={fullNameRef}
@@ -103,8 +103,8 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="email" className="type-label block text-white">
-            Email <span className="text-brand-soft">(required)</span>
+          <label htmlFor="email" className="type-label block text-ink">
+            Email <span className="text-gold">(required)</span>
           </label>
           <input
             ref={emailRef}
@@ -129,7 +129,7 @@ export function ContactForm() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="phone" className="type-label block text-white">
+            <label htmlFor="phone" className="type-label block text-ink">
               Phone
             </label>
             <input
@@ -146,7 +146,7 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="company" className="type-label block text-white">
+            <label htmlFor="company" className="type-label block text-ink">
               Company
             </label>
             <input
@@ -165,7 +165,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="project-type"
-            className="type-label block text-white"
+            className="type-label block text-ink"
           >
             Project type
           </label>
@@ -188,8 +188,8 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="details" className="type-label block text-white">
-            Project details <span className="text-brand-soft">(required)</span>
+          <label htmlFor="details" className="type-label block text-ink">
+            Project details <span className="text-gold">(required)</span>
           </label>
           <textarea
             ref={detailsRef}
@@ -210,7 +210,7 @@ export function ContactForm() {
 
         <button
           type="submit"
-          className="pressable inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+          className="pressable foil inline-flex min-h-12 w-full items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-ink"
         >
           Submit demo form
         </button>
@@ -218,7 +218,7 @@ export function ContactForm() {
         {submitted && (
           <p
             role="status"
-            className="rounded-xl border border-brand-soft bg-ink px-4 py-3 text-sm text-white"
+            className="rounded-xl border border-gold bg-canvas px-4 py-3 text-sm text-ink"
           >
             This is a demo form. Nothing was sent.
           </p>

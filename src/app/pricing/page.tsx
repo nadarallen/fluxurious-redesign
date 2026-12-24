@@ -4,7 +4,6 @@ import {
   Card,
   CtaBand,
   PageHero,
-  Pill,
   Section,
 } from "@/components/ui";
 
@@ -90,7 +89,7 @@ export default function PricingPage() {
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="rounded-xl border border-line bg-panel px-4 py-3 text-sm text-muted">
+        <p className="rounded-xl border border-line bg-paper px-4 py-3 text-sm text-muted">
           Sample prices for this assignment, not the studio&apos;s real rates.
         </p>
       </div>
@@ -101,26 +100,21 @@ export default function PricingPage() {
             <Card
               key={plan.name}
               className={`flex flex-col justify-between ${
-                plan.featured ? "border-brand-soft" : ""
+                plan.featured ? "border-gold" : ""
               }`}
             >
               <div>
-                <div className="mb-3 min-h-7">
-                  {plan.featured && (
-                    <Pill className="whitespace-nowrap">Recommended</Pill>
-                  )}
-                </div>
-                <h3 className="type-card text-white">{plan.name}</h3>
+                <h3 className="type-card text-ink">{plan.name}</h3>
                 <p className="mt-2 text-sm text-muted">{plan.audience}</p>
 
                 <div className="mt-6 border-y border-line py-4">
-                  <p className="text-xs font-semibold text-muted">
+                  <p className="text-sm font-semibold text-muted">
                     From
                   </p>
-                  <p className="type-figure mt-1 text-white">
+                  <p className="type-figure mt-1 text-ink">
                     {plan.price.replace("From ", "")}
                   </p>
-                  <p className="type-label mt-1 text-brand-soft">
+                  <p className="type-label mt-1 text-gold">
                     {plan.timeline}
                   </p>
                 </div>
@@ -128,7 +122,7 @@ export default function PricingPage() {
                 <ul className="mt-6 space-y-2 text-sm text-muted">
                   {plan.inclusions.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="text-brand-soft">
+                      <span aria-hidden="true" className="text-gold">
                         &bull;
                       </span>
                       <span>{item}</span>
@@ -158,7 +152,7 @@ export default function PricingPage() {
         <div className="grid gap-6 md:grid-cols-3">
           {priceFactors.map((factor) => (
             <Card key={factor.title}>
-              <h3 className="type-card text-white">{factor.title}</h3>
+              <h3 className="type-card text-ink">{factor.title}</h3>
               <p className="mt-2 max-w-[65ch] text-sm text-muted">
                 {factor.detail}
               </p>
@@ -170,7 +164,7 @@ export default function PricingPage() {
       <Section>
         <Card className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-[65ch]">
-            <h2 className="type-title text-white">
+            <h2 className="type-title text-ink">
               Design, web, and mobile together
             </h2>
             <p className="type-lead mt-3 text-muted">

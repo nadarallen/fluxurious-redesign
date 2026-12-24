@@ -12,6 +12,39 @@ export const contact = {
   },
 } as const;
 
+export const faqs = [
+  {
+    question: "How long does a project take?",
+    answer:
+      "A full product takes one 4-week sprint. Small pieces such as a landing page or prototype take 3 to 7 days.",
+  },
+  {
+    question: "Do we own the source code and design files?",
+    answer:
+      "Yes. Everything we design and write belongs to you, delivered in a standard repository with setup notes.",
+  },
+  {
+    question: "How do we track progress during the sprint?",
+    answer:
+      "We share a live staging preview every week so you can test real screens and give direct feedback.",
+  },
+  {
+    question: "Can you work with an existing codebase?",
+    answer:
+      "Yes. We can audit, extend, or rebuild an existing web or mobile application after a short technical review.",
+  },
+  {
+    question: "What happens if our scope changes mid-sprint?",
+    answer:
+      "We trade items of equal size within the sprint or queue new ideas for a follow-up sprint so launch stays on time.",
+  },
+  {
+    question: "What do you need from us to get started?",
+    answer:
+      "A short brief covering your users, core workflows, and target launch window is enough for us to propose a plan.",
+  },
+] as const;
+
 export interface RoadmapStep {
   week: number;
   theme: string;

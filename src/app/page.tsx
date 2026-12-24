@@ -90,24 +90,24 @@ function SprintPlanIllustration() {
   return (
     <div
       aria-hidden="true"
-      className="rounded-2xl border border-line bg-panel p-5"
+      className="rounded-2xl border border-line bg-paper p-5"
     >
-      <p className="font-display text-lg font-semibold text-white">
+      <p className="font-display text-lg font-semibold text-ink">
         4-week sprint plan
       </p>
       <ol className="mt-4 space-y-4">
         {roadmap.map((step) => (
           <li key={step.week}>
-            <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-2 text-xs">
-              <span className="font-semibold text-brand-soft">
+            <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-2 text-sm">
+              <span className="font-semibold text-gold">
                 Week {step.week}
               </span>
-              <span className="text-white">{step.title}</span>
+              <span className="text-ink">{step.title}</span>
             </div>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-ink">
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-canvas">
               <div
                 className={`h-full w-1/4 rounded-full ${
-                  step.week === 4 ? "bg-brand-soft" : "bg-brand-deep"
+                  step.week === 4 ? "bg-gold-mid" : "foil"
                 }`}
                 style={{ marginLeft: `${(step.week - 1) * 25}%` }}
               />
@@ -151,7 +151,7 @@ export default function HomePage() {
           {whatWeBuild.map((item) => (
             <Card key={item.title} className="flex flex-col justify-between">
               <div>
-                <h3 className="type-card text-white">{item.title}</h3>
+                <h3 className="type-card text-ink">{item.title}</h3>
                 <p className="mt-2 max-w-[65ch] text-sm text-muted">
                   {item.description}
                 </p>
@@ -159,7 +159,7 @@ export default function HomePage() {
               <div className="mt-6">
                 <Link
                   href={item.href}
-                  className="type-label inline-flex items-center gap-2 text-brand-soft hover:text-white hover:underline underline-offset-4"
+                  className="type-label inline-flex items-center gap-2 text-gold hover:text-ink hover:underline underline-offset-4"
                 >
                   {item.cta}
                 </Link>
@@ -197,7 +197,7 @@ export default function HomePage() {
         <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {capabilities.map((cap) => (
             <div key={cap.title} className="border-t border-line pt-4">
-              <dt className="font-semibold text-white">{cap.title}</dt>
+              <dt className="font-semibold text-ink">{cap.title}</dt>
               <dd className="mt-2 max-w-[65ch] text-sm text-muted">
                 {cap.detail}
               </dd>
@@ -224,8 +224,8 @@ export default function HomePage() {
                 &ldquo;{item.quote}&rdquo;
               </p>
               <div className="mt-6 border-t border-line pt-4">
-                <p className="text-sm font-semibold text-white">{item.name}</p>
-                <p className="text-xs text-muted">{item.role}</p>
+                <p className="text-sm font-semibold text-ink">{item.name}</p>
+                <p className="text-sm text-muted">{item.role}</p>
               </div>
             </Card>
           ))}

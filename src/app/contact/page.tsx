@@ -35,17 +35,17 @@ const contactLinks = [
 
 export default function ContactPage() {
   return (
-    <section className="glow py-16 md:py-24">
+    <section className="py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h1 className="type-hero text-white">Start your project</h1>
+          <h1 className="type-hero text-ink">Start your project</h1>
           <p className="type-lead mt-4 max-w-[65ch] text-muted">
             Tell us what you are building and when you want to launch. We keep
             kickoff simple and reply with concrete next steps.
           </p>
 
           <div className="mt-8">
-            <h2 className="type-card text-white">
+            <h2 className="type-card text-ink">
               Contact the studio directly
             </h2>
             <ul className="mt-3 space-y-2">
@@ -59,7 +59,7 @@ export default function ContactPage() {
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="inline-flex min-h-11 max-w-full items-center gap-3 text-white hover:underline underline-offset-4"
+                    className="inline-flex min-h-11 max-w-full items-center gap-3 text-ink hover:underline underline-offset-4"
                   >
                     <svg
                       aria-hidden="true"
@@ -110,15 +110,15 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-10">
-            <h2 className="type-card text-white">What happens next</h2>
+            <h2 className="type-card text-ink">What happens next</h2>
             <ol className="mt-4 space-y-4">
               {nextSteps.map((item) => (
                 <li key={item.step}>
                   <Card className="p-5">
-                    <p className="type-label text-brand-soft">
+                    <p className="type-label text-gold">
                       Step {item.step}
                     </p>
-                    <h3 className="mt-1 font-semibold text-white">
+                    <h3 className="mt-1 font-semibold text-ink">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-sm text-muted">{item.detail}</p>
