@@ -4,6 +4,8 @@ import { SprintTimeline } from "@/components/SprintTimeline";
 import styles from "@/components/about/about.module.css";
 import { Portrait } from "@/components/about/Portrait";
 import { StoryText } from "@/components/about/StoryText";
+import { RiseText } from "@/components/effects/RiseText";
+import { HeroShell } from "@/components/effects/HeroShell";
 import { StudioScene } from "@/components/about/StudioScene";
 import { ButtonLink, CtaBand, Section, StatCard } from "@/components/ui";
 import {
@@ -36,11 +38,12 @@ const [lead, ...story] = storyParagraphs;
 export default function AboutPage() {
   return (
     <>
+      <HeroShell>
       <section className="pt-12 pb-16 md:pt-16 md:pb-24">
         <div className="mx-auto grid max-w-[76rem] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-6">
             <h1 className="type-hero max-w-[12ch] text-ink">
-              A focused product studio for small teams.
+              <RiseText text="A focused product studio for small teams." />
             </h1>
             <p className="type-lead mt-7 max-w-[48ch] text-muted">
               We design and build web and mobile products in fixed four-week sprints. You get weekly
@@ -58,6 +61,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      </HeroShell>
 
       <section aria-labelledby="glance">
         <div className="mx-auto max-w-[76rem] px-5 sm:px-8">

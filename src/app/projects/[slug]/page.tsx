@@ -1,3 +1,4 @@
+import { RiseText } from "@/components/effects/RiseText";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -89,7 +90,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <div className={shell}>
           <Breadcrumbs items={[{ label: "Projects", href: "/projects" }, { label: project.name }]} />
           <div className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <h1 className="type-hero min-w-0 break-words text-ink lg:col-span-7">{project.name}</h1>
+            <h1 className="type-hero min-w-0 break-words text-ink lg:col-span-7"><RiseText text={project.name} /></h1>
             <p className="type-lead max-w-[48ch] text-muted lg:col-span-5 lg:pb-2">{project.summary}</p>
           </div>
 

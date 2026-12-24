@@ -17,7 +17,7 @@ export type ReelItem = {
 };
 
 /** Set to false to drop the pinned reel and use the swipe carousel on large screens too. */
-const PIN_REEL = true;
+const PIN_REEL = false;
 const MAX_TURN = 14;
 /** The share of the pinned scroll that holds still at each end. */
 const HOLD = 0.04;

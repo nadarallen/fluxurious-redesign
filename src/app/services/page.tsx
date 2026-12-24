@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { RiseText } from "@/components/effects/RiseText";
+import { Hardware3D } from "@/components/three-d/hardware/Hardware3D";
+import { HeroShell } from "@/components/effects/HeroShell";
 import { Accordion } from "@/components/Accordion";
 import { Icon } from "@/components/Icon";
 import { MethodLine } from "@/components/services/MethodLine";
-import { RoofArt } from "@/components/services/RoofArt";
 import { ServiceScene } from "@/components/services/ServiceScene";
 import { ServiceStack } from "@/components/services/ServiceStack";
 import { ButtonLink, Chip, CtaBand, Section } from "@/components/ui";
@@ -45,10 +47,11 @@ const methodSteps = [
 export default function ServicesPage() {
   return (
     <>
+      <HeroShell>
       <section className="pt-12 pb-8 md:pt-16 md:pb-12">
         <div className="mx-auto grid max-w-[76rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h1 className="type-hero max-w-[15ch] text-ink">Design, engineering, and launch under one roof</h1>
+            <h1 className="type-hero max-w-[15ch] text-ink"><RiseText text="Design, engineering, and launch under one roof" /></h1>
             <p className="type-lead mt-7 max-w-[52ch] text-muted">
               Eight focused capabilities you can combine into a single{" "}
               <span className="whitespace-nowrap">4-week</span> sprint or book as a standalone
@@ -62,10 +65,16 @@ export default function ServicesPage() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <RoofArt className="mx-auto h-auto w-full max-w-md lg:max-w-none" />
+            <Hardware3D
+              view="board"
+              eager
+              className="relative h-[20rem] w-full sm:h-[26rem] lg:-mr-16 lg:h-[32rem] lg:w-[calc(100%+4rem)]"
+              label="A black single-board computer with gold-plated chips, pins and ports"
+            />
           </div>
         </div>
       </section>
+      </HeroShell>
 
       <Section
         title="Eight core services"

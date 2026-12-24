@@ -98,6 +98,9 @@ uniform vec3 uShade;
 uniform float uGlow;       // the strand being talked about
 uniform float uTight;
 uniform float uCompany;    // how many other strands are wound beside this one, 0 to 1
+uniform float uTime;
+uniform float uSignal;     // light travelling inside the strands, like data in a cable
+uniform float uSeed;
 uniform float uSweep;      // -1 when off, else place of the light along the rope
 
 out vec4 outColor;
@@ -150,6 +153,10 @@ void main() {
 
   float band = uSweep < -0.5 ? 0.0 : exp(-pow((vTube.x - mix(-8.5, 8.5, uSweep)) * 0.75, 2.0));
   color += vec3(1.0, 0.86, 0.58) * band * (0.25 + broad * 0.9) * occlusion;
+
+  float place = fract(vTube.x * 0.11 - uTime * 0.34 + uSeed * 0.37);
+  float signal = exp(-pow((place - 0.5) * 17.0, 2.0)) * uSignal * vWound;
+  color += vec3(1.0, 0.8, 0.42) * signal * (0.55 + 0.9 * detail * max(filament, 0.0)) * occlusion;
 
   color = color * (1.0 + color / 6.0) / (1.0 + color * 0.42);
   color = mix(color * 12.92, 1.055 * pow(max(color, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), color));

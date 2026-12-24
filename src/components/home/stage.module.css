@@ -23,12 +23,6 @@
   min-width: 0;
 }
 
-.layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
 .glow {
   position: absolute;
   inset: -6% 0;
@@ -329,7 +323,7 @@
     .section:not([data-pin="off"]) .plates {
       height: min(48rem, calc(100vh - var(--header-h) - 1rem));
       height: min(48rem, calc(100svh - var(--header-h) - 1rem));
-      /* Bleeds past the column so the stack is as large as the screen allows. */
+      /* Bleeds past the column so the board is as large as the screen allows. */
       margin-inline: -2.5rem -6rem;
       align-self: center;
     }

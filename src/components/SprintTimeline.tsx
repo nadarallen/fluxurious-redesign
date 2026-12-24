@@ -2,9 +2,8 @@
 
 import { useRef } from "react";
 import { Icon } from "@/components/Icon";
-import { PlateStack } from "@/components/about/PlateStack";
 import { useScrollRender } from "@/components/about/useScrollRender";
-import { GoldPlates3D } from "@/components/three-d/GoldPlates3D";
+import { Hardware3D } from "@/components/three-d/hardware/Hardware3D";
 import { clamp } from "@/lib/scroll";
 
 export interface SprintStep {
@@ -125,16 +124,15 @@ export function SprintTimeline({
       {companion && (
         <div className="hidden lg:block">
           <div className="sticky top-40 motion-reduce:static">
-            <GoldPlates3D
+            <Hardware3D
               progressRef={progressRef}
-              className="h-[22rem] w-full xl:h-[26rem]"
-              label="Four stacked plates, one for each sprint week, turning gold as the weeks are finished."
-              fallback={<PlateStack idPrefix="timeline-plates" className="h-full w-full" />}
+              className="relative h-[24rem] w-full xl:h-[28rem]"
+              label="A circuit board that gains chips, ports and finally a drone as the weeks are finished."
             />
             <p ref={readoutRef} aria-hidden="true" className="mt-2 text-center font-display text-xl font-semibold text-ink tabular-nums">
               Week {steps.length} of {steps.length}
             </p>
-            <p className="mt-1 text-center text-sm text-muted">One plate for each finished week.</p>
+            <p className="mt-1 text-center text-sm text-muted">The device takes shape as each week is finished.</p>
           </div>
         </div>
       )}

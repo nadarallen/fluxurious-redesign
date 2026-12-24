@@ -1,5 +1,5 @@
 import Link from "next/link";
-import GoldThreads from "@/components/effects/GoldThreads";
+import { CircuitField } from "@/components/effects/CircuitField";
 import { Icon, type IconName } from "@/components/Icon";
 import { contact, services } from "@/data/site";
 
@@ -26,7 +26,7 @@ export default function Footer() {
   return (
     <footer className="bg-paper">
       <div className="relative isolate overflow-clip border-b border-line-strong">
-        <GoldThreads mask="right" className="-z-10" />
+        <CircuitField mask="right" className="-z-10" />
         <div className="mx-auto max-w-[76rem] px-5 py-20 sm:px-8 md:py-28">
           <h2 className="type-title max-w-[14ch] text-ink">Have something to build?</h2>
           <div className="mt-8 flex flex-wrap gap-3">

@@ -1,4 +1,5 @@
 import { clamp, easeOutCubic, lookAt, multiplyMat4, perspective, rotationZ, translation, type Vec3 } from "../math";
+import { linkProgram } from "../link";
 import { ropeFragment, ropeVertex, shadowFragment, shadowVertex } from "./shaders";
 
 const RINGS = 420;
@@ -21,6 +22,8 @@ export type RopeState = {
   progress: number;
   pointerX: number;
   pointerY: number;
+  time: number;
+  energy: number;
 };
 
 export type RopeRenderer = {
@@ -36,7 +39,7 @@ const CAMERA: CameraKey[] = [
   { at: 0.27, x: -1.1, distance: 4.6, height: 0.75, roll: 0.02 },
   { at: 0.55, x: 0.5, distance: 4.3, height: 0.25, roll: -0.07 },
   { at: 0.8, x: 1.4, distance: 4.9, height: 0.6, roll: 0.03 },
-  { at: 1, x: 0, distance: 8.4, height: 0.9, roll: 0.3 },
+  { at: 1, x: 0, distance: 8.6, height: 0.9, roll: -0.2 },
 ];
 
 export function createRopeRenderer(canvas: HTMLCanvasElement): RopeRenderer | null {
@@ -44,12 +47,12 @@ export function createRopeRenderer(canvas: HTMLCanvasElement): RopeRenderer | nu
     alpha: true,
     antialias: true,
     premultipliedAlpha: true,
-    powerPreference: "low-power",
+    powerPreference: "low-power", failIfMajorPerformanceCaveat: true,
   });
   if (!gl) return null;
 
-  const rope = link(gl, ropeVertex, ropeFragment);
-  const shadow = link(gl, shadowVertex, shadowFragment);
+  const rope = linkProgram(gl, ropeVertex, ropeFragment);
+  const shadow = linkProgram(gl, shadowVertex, shadowFragment);
   const tube = tubeMesh();
   const array = gl.createVertexArray();
   const emptyArray = gl.createVertexArray();
@@ -77,6 +80,9 @@ export function createRopeRenderer(canvas: HTMLCanvasElement): RopeRenderer | nu
     glow: at("uGlow"),
     company: at("uCompany"),
     sweep: at("uSweep"),
+    time: at("uTime"),
+    signal: at("uSignal"),
+    seed: at("uSeed"),
   };
   const shadowUniforms = {
     viewProjection: gl.getUniformLocation(shadow, "uViewProjection"),
@@ -104,7 +110,7 @@ export function createRopeRenderer(canvas: HTMLCanvasElement): RopeRenderer | nu
       gl.viewport(0, 0, pixelWidth, pixelHeight);
       aspect = pixelWidth / pixelHeight;
     },
-    render({ progress, pointerX, pointerY }) {
+    render({ progress, pointerX, pointerY, time, energy }) {
       if (disposed) return false;
       const tight = smooth(clamp((progress - 0.8) / 0.15, 0, 1));
       const camera = cameraAt(progress);
@@ -118,7 +124,7 @@ export function createRopeRenderer(canvas: HTMLCanvasElement): RopeRenderer | nu
       const view = multiplyMat4(rotationZ(camera.roll * (1 + portrait * 0.6)), lookAt(eye, [camera.x, 0, 0], [0, 1, 0]));
       const lens = perspective((34 * Math.PI) / 180, aspect, 0.1, 60);
       // Lift the rope above the middle so the words below have clear space.
-      const lift = translation(0, 0.27 + portrait * 0.08, 0);
+      const lift = translation(0, 0.27 + portrait * 0.08 + tight * 0.1, 0);
       const viewProjection = multiplyMat4(lift, multiplyMat4(lens, view));
 
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -150,10 +156,13 @@ export function createRopeRenderer(canvas: HTMLCanvasElement): RopeRenderer | nu
       const sweep = clamp((progress - 0.88) / 0.12, 0, 1);
       gl.uniform1f(uniforms.sweep, sweep > 0 && sweep < 1 ? sweep : -1);
 
+      gl.uniform1f(uniforms.time, time);
+      gl.uniform1f(uniforms.signal, energy);
       const active = beatAt(progress);
       STRANDS.forEach((strand, index) => {
         if (heads[index] <= 0) return;
         gl.uniform1i(uniforms.strand, index);
+        gl.uniform1f(uniforms.seed, index);
         gl.uniform1f(uniforms.head, heads[index]);
         gl.uniform3f(uniforms.color, ...strand.color);
         gl.uniform3f(uniforms.shade, ...strand.shade);
@@ -227,28 +236,4 @@ function tubeMesh(): { vertices: Float32Array<ArrayBuffer>; indices: Uint16Array
     }
   }
   return { vertices, indices };
-}
-
-function link(gl: WebGL2RenderingContext, vertexSource: string, fragmentSource: string): WebGLProgram {
-  const program = gl.createProgram();
-  const shaders = [
-    [gl.VERTEX_SHADER, vertexSource],
-    [gl.FRAGMENT_SHADER, fragmentSource],
-  ] as const;
-  for (const [type, source] of shaders) {
-    const shader = gl.createShader(type);
-    if (!shader) throw new Error("Unable to allocate a WebGL shader");
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      throw new Error(gl.getShaderInfoLog(shader) || "WebGL shader compilation failed");
-    }
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    throw new Error(gl.getProgramInfoLog(program) || "WebGL program link failed");
-  }
-  return program;
 }

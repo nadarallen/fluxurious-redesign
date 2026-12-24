@@ -120,13 +120,6 @@ function Chair({ x, y, back }: { x: number; y: number; back: "-x" | "+x" | "-y" 
   );
 }
 
-const PLATES = [
-  { z: 80, side: "#6f4f0e", from: "#a27a28", to: "#c9a047" },
-  { z: 104, side: "#8a6618", from: "#b98d35", to: "#dcbc66" },
-  { z: 128, side: "#a27a28", from: "#cda84f", to: "#efdc9e" },
-  { z: 152, side: "#b98d35", from: "#e3c676", to: "#fbf1cd" },
-];
-
 export function StudioScene({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="-328 -256 656 500" fill="none" className={className} aria-hidden="true">
@@ -147,13 +140,6 @@ export function StudioScene({ className = "" }: { className?: string }) {
           <stop offset="0" stopColor="#ffffff" />
           <stop offset="1" stopColor="#f3ecd9" />
         </linearGradient>
-        {PLATES.map((plate, i) => (
-          <linearGradient key={plate.z} id={`studio-plate-${i}`} x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor={plate.from} />
-            <stop offset="0.55" stopColor={plate.to} />
-            <stop offset="1" stopColor={plate.from} />
-          </linearGradient>
-        ))}
       </defs>
 
       {/* rug */}
@@ -207,28 +193,19 @@ export function StudioScene({ className = "" }: { className?: string }) {
         <circle transform={onTop(90)} cx="26" cy="104" r="10.5" fill="#7a5710" />
       </g>
 
-      {/* shared board with the four plates */}
+      {/* shared cutting mat with the device the team is building */}
       <Slab x={-78} y={-78} w={156} d={156} z={70} h={4} r={16} side="#b98d35" fill="#fdfbf5" edge="#c9a047">
         <path d="M-52 -78V78M-26 -78V78M0 -78V78M26 -78V78M52 -78V78M-78 -52H78M-78 -26H78M-78 0H78M-78 26H78M-78 52H78" stroke="#e8e0cd" strokeWidth="0.8" />
         <rect x="-50" y="-50" width="108" height="108" rx="24" fill="url(#studio-shadow)" />
       </Slab>
-      {[
-        [46, -46],
-        [46, 46],
-        [-46, 46],
-      ].map(([x, y]) => (
-        <path key={`${x}-${y}`} d={`M${point(x, y, 74)} L${point(x, y, 160)}`} stroke="#8f7440" strokeWidth="0.9" strokeDasharray="2 4" />
-      ))}
-      {PLATES.map((plate, i) => (
-        <g key={plate.z} className={styles.plate} style={{ animationDelay: `${120 + i * 130}ms` }}>
-          <Slab x={-46} y={-46} w={92} d={92} z={plate.z} h={8} r={14} side={plate.side} fill={`url(#studio-plate-${i})`} edge="#fff6da">
-            <rect x="-38" y="-38" width="76" height="76" rx="9" stroke="#fffaf0" strokeOpacity="0.75" />
-            {Array.from({ length: i + 1 }, (_, mark) => (
-              <circle key={mark} cx={-28 + mark * 10} cy="28" r="2.6" fill="#17130b" />
-            ))}
-          </Slab>
-        </g>
-      ))}
+      <image
+        href="/stills/device-4.webp"
+        x="-161"
+        y="-262"
+        width="300"
+        height="250"
+        className={styles.device}
+      />
 
       {/* laptop, facing the front */}
       <Slab x={-166} y={44} w={92} d={64} z={70} h={4} r={7} side="#8f7440" fill="#efe7d2">

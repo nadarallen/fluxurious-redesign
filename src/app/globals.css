@@ -152,15 +152,15 @@
     transition: opacity 200ms ease;
   }
 
-  /* Gold threads: the box fades them out downward, the canvas away from the text. */
-  .gold-threads {
+  /* Circuit field: the box fades them out downward, the canvas away from the text. */
+  .circuit-field {
     position: absolute;
     inset: 0;
     pointer-events: none;
     mask-image: linear-gradient(to bottom, #000 62%, transparent 97%);
   }
 
-  .gold-threads > canvas {
+  .circuit-field > canvas {
     display: block;
     width: 100%;
     height: 100%;
@@ -168,11 +168,11 @@
     transition: opacity 1200ms var(--ease-out);
   }
 
-  .gold-threads > canvas[data-ready] {
+  .circuit-field > canvas[data-ready] {
     opacity: 1;
   }
 
-  .gold-threads[data-mask="right"] > canvas {
+  .circuit-field[data-mask="right"] > canvas {
     mask-image: linear-gradient(
       to right,
       transparent 30%,
@@ -182,7 +182,7 @@
     );
   }
 
-  .gold-threads[data-mask="full"] > canvas {
+  .circuit-field[data-mask="full"] > canvas {
     mask-image: linear-gradient(
       to right,
       #000,
@@ -192,11 +192,11 @@
     );
   }
 
-  /* On phones the text runs the full width, so the threads stay faint everywhere. */
+  /* On phones the text runs the full width, so the traces stay faint everywhere. */
   @media (width < 40rem) {
-    .gold-threads[data-mask="right"] > canvas,
-    .gold-threads[data-mask="full"] > canvas {
-      mask-image: linear-gradient(to right, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.55));
+    .circuit-field[data-mask="right"] > canvas,
+    .circuit-field[data-mask="full"] > canvas {
+      mask-image: linear-gradient(to right, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.45));
     }
   }
 
