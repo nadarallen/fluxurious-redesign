@@ -17,16 +17,17 @@ export function QuickAnswers() {
   }, [selected]);
 
   useEffect(() => {
-    const lastRow = document.querySelector<HTMLElement>("footer [data-footer-bottom]");
-    if (!lastRow || !("IntersectionObserver" in window)) return;
+    // The footer has its own contact buttons, so step aside as soon as it arrives.
+    const footer = document.querySelector<HTMLElement>("body > footer");
+    if (!footer || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         setFooterVisible(entry.isIntersecting);
         if (entry.isIntersecting) setOpen(false);
       },
-      { threshold: 0.01 },
+      { rootMargin: "0px 0px -72px 0px" },
     );
-    observer.observe(lastRow);
+    observer.observe(footer);
     return () => observer.disconnect();
   }, []);
 
@@ -44,8 +45,8 @@ export function QuickAnswers() {
 
   return (
     <div
-      className={`fixed right-4 bottom-4 z-30 sm:right-6 sm:bottom-6 ${
-        footerVisible ? "invisible" : ""
+      className={`fixed right-4 bottom-4 z-30 transition-[opacity,visibility] duration-200 ease-out motion-reduce:transition-none sm:right-6 sm:bottom-6 ${
+        footerVisible ? "invisible opacity-0" : "opacity-100"
       }`}
     >
       {open && (

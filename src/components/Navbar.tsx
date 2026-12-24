@@ -229,7 +229,7 @@ export default function Navbar() {
               <Link
                 href="/services"
                 onClick={() => setServicesOpen(false)}
-                className="mt-4 inline-flex min-h-11 items-center border-t border-line pt-3 font-semibold text-gold hover:underline underline-offset-4"
+                className="mt-4 flex min-h-12 items-center border-t border-line px-3 pt-4 font-semibold text-gold hover:underline underline-offset-4"
               >
                 All services
               </Link>
