@@ -1,0 +1,180 @@
+.scene {
+  overflow: visible;
+}
+
+.scene g,
+.scene path,
+.scene circle {
+  transform-box: view-box;
+}
+
+/* Head and eyes turn toward the pointer; --look-x and --look-y run from -1 to 1. */
+.head {
+  transform: translate(calc(var(--look-x, 0) * 5px), calc(var(--look-y, 0) * 3px)) rotate(calc(var(--look-x, 0) * 3deg));
+  transform-origin: 390px 320px;
+}
+
+.face {
+  transform: translate(calc(var(--look-x, 0) * 6px), calc(var(--look-y, 0) * 4px));
+}
+
+.eyes {
+  transform: translate(calc(var(--look-x, 0) * 6px), calc(var(--look-y, 0) * 5px));
+}
+
+.brief {
+  transform: translate(calc(var(--look-x, 0) * -9px), calc(var(--look-y, 0) * -6px));
+}
+
+.mail {
+  transform: translate(calc(var(--look-x, 0) * -14px), calc(var(--look-y, 0) * -9px));
+}
+
+.ray,
+.line {
+  stroke-dasharray: 1 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glow,
+  .bulb,
+  .ray,
+  .line,
+  .steam,
+  .handFront,
+  .handBack,
+  .eyes circle {
+    animation-iteration-count: infinite;
+    animation-timing-function: var(--ease-in-out);
+    animation-play-state: paused;
+  }
+
+  .scene[data-lively] :is(.glow, .bulb, .ray, .line, .steam, .handFront, .handBack, .eyes circle) {
+    animation-play-state: running;
+  }
+
+  .bulb {
+    animation-name: float;
+    animation-duration: 3.6s;
+  }
+
+  .glow {
+    animation-name: glow;
+    animation-duration: 2.4s;
+    transform-origin: 392px 62px;
+  }
+
+  .ray {
+    animation-name: ray;
+    animation-duration: 2.4s;
+  }
+
+  .line {
+    animation-name: type;
+    animation-duration: 4.8s;
+  }
+
+  .steam {
+    animation-name: steam;
+    animation-duration: 2.8s;
+  }
+
+  .handFront {
+    animation-name: tap;
+    animation-duration: 460ms;
+    transform-origin: 500px 440px;
+  }
+
+  .handBack {
+    animation-name: tap;
+    animation-duration: 380ms;
+    transform-origin: 296px 424px;
+  }
+
+  .eyes circle {
+    animation-name: blink;
+    animation-duration: 3.4s;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes glow {
+  50% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes ray {
+  0%,
+  20%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+
+  55% {
+    stroke-dashoffset: 0.55;
+  }
+}
+
+/* Starts full, so a paused or still scene always shows the whole message. */
+@keyframes type {
+  0%,
+  45% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+
+  56% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  57% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+
+  85%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes steam {
+  50% {
+    opacity: 0.35;
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes tap {
+  50% {
+    transform: rotate(0.9deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  96% {
+    transform: scaleY(0.1);
+  }
+}

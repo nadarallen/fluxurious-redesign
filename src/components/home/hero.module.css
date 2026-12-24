@@ -76,19 +76,18 @@
   }
 
   .copy {
-    /* The plates sit beside the text and must not catch clicks meant for it. */
+    /* The picture sits beside the text and must not catch clicks meant for it. */
     width: fit-content;
   }
 
   .piece {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    /* Starts just past the headline and bleeds off the right edge of the screen. */
-    left: calc(50% + 4rem);
-    right: calc(50% - 50vw - 3rem);
+    top: 1rem;
+    bottom: 1rem;
+    /* Starts just past the headline and hangs a little outside the text column. */
+    left: 61%;
+    right: clamp(-5rem, calc(50% - 50vw + 1rem), 0rem);
     height: auto;
-    max-width: 52rem;
   }
 
   .stage {

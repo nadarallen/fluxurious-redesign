@@ -1,6 +1,6 @@
 import { RiseText } from "@/components/effects/RiseText";
 import { HeroShell } from "@/components/effects/HeroShell";
-import { Hardware3D } from "@/components/three-d/hardware/Hardware3D";
+import { IdeaScene } from "@/components/idea/IdeaScene";
 import { ButtonLink } from "@/components/ui";
 import styles from "./hero.module.css";
 
@@ -36,10 +36,9 @@ export function Hero() {
         <div className={styles.piece}>
           <div className={styles.glow} aria-hidden="true" />
           <div className="relative h-full w-full">
-            <Hardware3D
-              eager
-              className="relative h-full w-full"
-              label="A gold-plated drone hovering over a black circuit board with gold traces, chips and ports"
+            <IdeaScene
+              className="h-full w-full"
+              label="A person working on a laptop as an idea lights up above them, with a brief and a message beside them"
             />
           </div>
         </div>

@@ -3,8 +3,8 @@ import { ContactForm } from "@/components/ContactForm";
 import { ContactRows } from "@/components/contact/ContactRows";
 import { HeroShell } from "@/components/effects/HeroShell";
 import { RiseText } from "@/components/effects/RiseText";
+import { IdeaScene } from "@/components/idea/IdeaScene";
 import { MethodLine } from "@/components/services/MethodLine";
-import { Hardware3D } from "@/components/three-d/hardware/Hardware3D";
 import { Section } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -44,11 +44,9 @@ export default function ContactPage() {
               </p>
             </div>
             <div className="lg:col-span-5">
-              <Hardware3D
-                view="drone"
-                eager
-                className="relative h-[17rem] w-full sm:h-[22rem] lg:h-[27rem]"
-                label="A gold-plated drone hovering, ready to carry your brief"
+              <IdeaScene
+                className="h-[17rem] w-full sm:h-[22rem] lg:h-[27rem]"
+                label="A person at a laptop reading your brief as an idea lights up"
               />
             </div>
           </div>
