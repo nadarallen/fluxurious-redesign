@@ -172,10 +172,9 @@ export default async function ProjectDetailPage({
             {previousProject ? (
               <Link
                 href={`/projects/${previousProject.slug}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-soft"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold text-white hover:border-brand-soft hover:underline underline-offset-4"
               >
-                <span aria-hidden="true">&larr;</span>
-                <span>{previousProject.name}</span>
+                Previous: {previousProject.name}
               </Link>
             ) : (
               <span />
@@ -184,10 +183,9 @@ export default async function ProjectDetailPage({
             {nextProject ? (
               <Link
                 href={`/projects/${nextProject.slug}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-soft"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel px-4 py-2 text-sm font-semibold text-white hover:border-brand-soft hover:underline underline-offset-4"
               >
-                <span>{nextProject.name}</span>
-                <span aria-hidden="true">&rarr;</span>
+                Next: {nextProject.name}
               </Link>
             ) : (
               <span />

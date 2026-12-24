@@ -58,7 +58,13 @@ export function ContactForm() {
   }
 
   const inputClass =
-    "mt-2 block min-h-11 w-full rounded-xl border border-line-strong bg-panel px-4 py-2.5 text-sm text-white placeholder:text-muted focus:border-brand-soft";
+    "mt-2 block min-h-11 w-full rounded-xl border bg-panel px-4 py-2.5 text-base text-white placeholder:text-muted";
+  const fieldClass = (invalid = false) =>
+    `${inputClass} ${
+      invalid
+        ? "border-danger focus:border-danger"
+        : "border-line-strong focus:border-brand-soft"
+    }`;
 
   return (
     <form
@@ -66,6 +72,9 @@ export function ContactForm() {
       noValidate
       className="rounded-2xl border border-line bg-panel p-6 sm:p-8"
     >
+      <p className="mb-5 rounded-xl border border-line bg-ink px-4 py-3 text-sm text-muted">
+        Demo form: nothing you type here is sent or saved.
+      </p>
       <div className="space-y-5">
         <div>
           <label
@@ -81,20 +90,16 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="name"
+            enterKeyHint="next"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             aria-invalid={Boolean(errors.fullName)}
-            aria-describedby={errors.fullName ? "full-name-error" : undefined}
-            className={inputClass}
+            aria-describedby="full-name-error"
+            className={fieldClass(Boolean(errors.fullName))}
           />
-          {errors.fullName && (
-            <p
-              id="full-name-error"
-              className="mt-1.5 text-sm text-brand-soft"
-            >
-              {errors.fullName}
-            </p>
-          )}
+          <p id="full-name-error" className="mt-1.5 min-h-6 text-sm text-danger">
+            {errors.fullName}
+          </p>
         </div>
 
         <div>
@@ -108,17 +113,18 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
+            inputMode="email"
+            autoCapitalize="none"
+            enterKeyHint="next"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-error" : undefined}
-            className={inputClass}
+            aria-describedby="email-error"
+            className={fieldClass(Boolean(errors.email))}
           />
-          {errors.email && (
-            <p id="email-error" className="mt-1.5 text-sm text-brand-soft">
-              {errors.email}
-            </p>
-          )}
+          <p id="email-error" className="mt-1.5 min-h-6 text-sm text-danger">
+            {errors.email}
+          </p>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
@@ -131,9 +137,11 @@ export function ContactForm() {
               name="phone"
               type="tel"
               autoComplete="tel"
+              inputMode="tel"
+              enterKeyHint="next"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className={inputClass}
+              className={fieldClass()}
             />
           </div>
 
@@ -146,9 +154,10 @@ export function ContactForm() {
               name="company"
               type="text"
               autoComplete="organization"
+              enterKeyHint="next"
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              className={inputClass}
+              className={fieldClass()}
             />
           </div>
         </div>
@@ -165,7 +174,7 @@ export function ContactForm() {
             name="projectType"
             value={projectType}
             onChange={(e) => setProjectType(e.target.value)}
-            className={inputClass}
+            className={fieldClass()}
           >
             <option value="Design and prototype">Design and prototype</option>
             <option value="Full-stack web platform">
@@ -191,21 +200,19 @@ export function ContactForm() {
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             aria-invalid={Boolean(errors.details)}
-            aria-describedby={errors.details ? "details-error" : undefined}
-            className={`${inputClass} min-h-28 resize-y`}
+            aria-describedby="details-error"
+            className={`${fieldClass(Boolean(errors.details))} min-h-28 resize-y`}
           />
-          {errors.details && (
-            <p id="details-error" className="mt-1.5 text-sm text-brand-soft">
-              {errors.details}
-            </p>
-          )}
+          <p id="details-error" className="mt-1.5 min-h-6 text-sm text-danger">
+            {errors.details}
+          </p>
         </div>
 
         <button
           type="submit"
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand-deep px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+          className="pressable inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
         >
-          Send project brief
+          Submit demo form
         </button>
 
         {submitted && (

@@ -18,7 +18,7 @@ export function ProjectCard({
 
   return (
     <article
-      className={`group relative flex h-full w-full min-w-0 flex-col rounded-2xl border border-line bg-panel p-6 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-brand-soft focus-within:border-brand-soft ${
+      className={`project-card group relative flex h-full w-full min-w-0 flex-col rounded-2xl border border-line bg-panel p-6 hover:border-brand-soft focus-within:border-brand-soft ${
         featured ? "lg:grid lg:grid-cols-2 lg:gap-8" : ""
       }`}
     >
@@ -53,7 +53,7 @@ export function ProjectCard({
         >
           <Link
             href={`/projects/${project.slug}`}
-            className="after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand-soft focus-visible:after:outline-offset-2"
+            className="after:absolute after:inset-0 after:rounded-2xl hover:underline underline-offset-4 focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand-soft focus-visible:after:outline-offset-2"
           >
             {project.name}
           </Link>
@@ -74,23 +74,21 @@ export function ProjectCard({
             <dt className="inline font-semibold text-white">Result: </dt>
             <dd className="inline text-muted">{project.result}</dd>
           </div>
+          <div>
+            <dt className="inline font-semibold text-white">Timeline: </dt>
+            <dd className="inline text-muted">{SPRINT_WEEKS} weeks</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-white">Stack: </dt>
+            <dd className="inline text-muted">{project.stack.join(", ")}</dd>
+          </div>
         </dl>
-
-        <p className="mt-4 max-w-[65ch] text-sm text-muted">
-          <span className="sr-only">Timeline: </span>
-          {SPRINT_WEEKS} weeks &middot;{" "}
-          <span className="sr-only">Stack: </span>
-          {project.stack.join(", ")}
-        </p>
 
         <p
           aria-hidden="true"
           className="type-label mt-auto inline-flex items-center gap-1.5 pt-6 text-brand-soft"
         >
-          <span>Read case study</span>
-          <span className="inline-block transition-transform duration-150 group-hover:translate-x-1">
-            &rarr;
-          </span>
+          Read case study
         </p>
       </div>
     </article>

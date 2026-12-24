@@ -68,7 +68,7 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors active:translate-y-px ${styles} ${className}`}
+      className={`pressable inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold ${styles} ${className}`}
     >
       {children}
     </Link>
@@ -77,7 +77,6 @@ export function ButtonLink({
 
 export function Section({
   id,
-  eyebrow,
   title,
   intro,
   glow = false,
@@ -86,7 +85,6 @@ export function Section({
   children,
 }: {
   id?: string;
-  eyebrow?: string;
   title?: string;
   intro?: string;
   glow?: boolean;
@@ -100,9 +98,8 @@ export function Section({
       className={`${noTopPadding ? "pt-0 pb-12 md:pb-16" : "py-12 md:py-16"} ${glow ? "glow" : ""} ${className}`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {(eyebrow || title || intro) && (
+        {(title || intro) && (
           <div className="mb-8 max-w-[65ch]">
-            {eyebrow && <Pill className="mb-4">{eyebrow}</Pill>}
             {title && <h2 className="type-title text-white">{title}</h2>}
             {intro && <p className="type-lead mt-3 text-muted">{intro}</p>}
           </div>
@@ -114,7 +111,6 @@ export function Section({
 }
 
 export function PageHero({
-  eyebrow,
   title,
   intro,
   primaryAction,
@@ -122,7 +118,6 @@ export function PageHero({
   illustration,
   compactBottom = false,
 }: {
-  eyebrow?: string;
   title: ReactNode;
   intro: string;
   primaryAction: { href: string; label: string };
@@ -136,7 +131,6 @@ export function PageHero({
     >
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          {eyebrow && <Pill className="mb-5">{eyebrow}</Pill>}
           <h1 className="type-hero text-white">{title}</h1>
           <p className="type-lead mt-4 max-w-[65ch] text-muted">{intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -230,7 +224,7 @@ export function Breadcrumbs({
               ) : (
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-brand-soft"
+                  className="hover:text-brand-soft hover:underline underline-offset-4"
                 >
                   {item.label}
                 </Link>

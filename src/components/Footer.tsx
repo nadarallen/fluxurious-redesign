@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Pill } from "@/components/ui";
+import { contact } from "@/data/site";
 
 const solutionLinks = [
   { href: "/services#ui-ux-design", label: "UI/UX Design" },
@@ -16,11 +17,6 @@ const companyLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },
-];
-
-const studioStandards = [
-  "You own the code",
-  "4-week production handover",
 ];
 
 export default function Footer() {
@@ -51,7 +47,10 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-muted">
               {solutionLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="hover:text-white">
+                  <Link
+                    href={item.href}
+                    className="hover:text-white hover:underline underline-offset-4"
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -66,7 +65,10 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-muted">
               {companyLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="hover:text-white">
+                  <Link
+                    href={item.href}
+                    className="hover:text-white hover:underline underline-offset-4"
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -76,12 +78,36 @@ export default function Footer() {
 
           <div className="min-w-0">
             <h2 className="font-display text-sm font-semibold text-white">
-              Studio standards
+              Contact
             </h2>
             <ul className="mt-3 space-y-2 text-sm text-muted">
-              {studioStandards.map((standard) => (
-                <li key={standard}>{standard}</li>
-              ))}
+              <li>
+                <a
+                  href={contact.phone.href}
+                  className="inline-block py-1 hover:text-white hover:underline underline-offset-4"
+                >
+                  {contact.phone.label}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={contact.email.href}
+                  className="inline-block py-1 hover:text-white hover:underline underline-offset-4"
+                >
+                  {contact.email.label}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={contact.whatsapp.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block py-1 hover:text-white hover:underline underline-offset-4"
+                >
+                  {contact.whatsapp.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>

@@ -11,6 +11,8 @@
   --color-brand-deep: #7e22ce;
   --color-brand-hover: #6b21a8;
   --color-brand-soft: #d8b4fe;
+  --color-danger: #fca5a5;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --font-display: var(--font-syne), sans-serif;
   --font-body: var(--font-plus-jakarta), sans-serif;
 }
@@ -20,7 +22,15 @@
     background-color: var(--color-ink);
     color: var(--color-text);
     font-family: var(--font-body);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 9rem;
+    -webkit-tap-highlight-color: transparent;
+    caret-color: var(--color-brand-soft);
+    accent-color: var(--color-brand-soft);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-deep);
+    color: white;
   }
 
   body {
@@ -71,6 +81,20 @@
 }
 
 @layer components {
+  .pressable {
+    transition:
+      transform 140ms var(--ease-out),
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .pressable:active {
+    transform: scale(0.97);
+  }
+
   .type-hero {
     font-family: var(--font-display);
     font-size: clamp(2.25rem, 6vw, 3.75rem);
@@ -126,15 +150,43 @@
 }
 
 .project-card-enter {
-  animation: project-card-enter 200ms ease-out both;
+  animation: project-card-enter 200ms var(--ease-out) both;
+}
+
+.project-card {
+  transition: border-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card {
+    transition:
+      transform 150ms var(--ease-out),
+      border-color 150ms ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-0.125rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  .pressable {
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .pressable:active,
+  .project-card:hover {
+    transform: none;
+  }
+
+  .project-card-enter {
+    animation: none;
+  }
+
+  .project-card {
+    transition: border-color 150ms ease;
   }
 }

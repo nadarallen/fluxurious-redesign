@@ -193,7 +193,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About"
         title="A focused product studio for small teams."
         intro="We design and build web and mobile products in fixed four-week sprints. You get weekly demos, direct access to the people building it, and full ownership of the code."
         primaryAction={{ href: "/contact", label: "Start a project" }}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Card, Pill } from "@/components/ui";
+import { Card } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
+import { contact } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact | Fluxurious",
@@ -26,17 +27,87 @@ const nextSteps = [
   },
 ];
 
+const contactLinks = [
+  { ...contact.phone, icon: "phone" },
+  { ...contact.email, icon: "email" },
+  { ...contact.whatsapp, icon: "whatsapp" },
+];
+
 export default function ContactPage() {
   return (
     <section className="glow py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Pill className="mb-5">Contact</Pill>
           <h1 className="type-hero text-white">Start your project</h1>
           <p className="type-lead mt-4 max-w-[65ch] text-muted">
             Tell us what you are building and when you want to launch. We keep
             kickoff simple and reply with concrete next steps.
           </p>
+
+          <div className="mt-8">
+            <h2 className="type-card text-white">
+              Contact the studio directly
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {contactLinks.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target={item.icon === "whatsapp" ? "_blank" : undefined}
+                    rel={
+                      item.icon === "whatsapp"
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="inline-flex min-h-11 items-center gap-3 text-white hover:underline underline-offset-4"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="h-5 w-5 shrink-0"
+                    >
+                      {item.icon === "phone" ? (
+                        <path
+                          d="M5 3.5h3l2 5-2 1.5a15 15 0 0 0 6 6l1.5-2 5 2v3c0 1-1 2-2 2C10 21 3 14 3 5.5c0-1 1-2 2-2Z"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      ) : item.icon === "email" ? (
+                        <path
+                          d="M3 6h18v12H3zM3 7l9 7 9-7"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      ) : (
+                        <path
+                          d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      )}
+                    </svg>
+                    <span>
+                      {item.label}
+                      {item.icon === "whatsapp" && (
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      )}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-muted">
+              These are Fluxurious Tech&apos;s own details, copied from their
+              live site. Messages go to them, not to this demo.
+            </p>
+          </div>
 
           <div className="mt-10">
             <h2 className="type-card text-white">What happens next</h2>

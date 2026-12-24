@@ -73,7 +73,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
         title="Design, engineering, and launch under one roof"
         intro="Eight focused capabilities you can combine into a single 4-week sprint or book as a standalone engagement."
         primaryAction={{ href: "/contact", label: "Start a project" }}
@@ -81,7 +80,6 @@ export default function ServicesPage() {
       />
 
       <Section
-        eyebrow="What we offer"
         title="Eight core services"
         intro="Each service ends with a concrete deliverable you can ship and maintain."
       >
@@ -124,7 +122,6 @@ export default function ServicesPage() {
       </Section>
 
       <Section
-        eyebrow="Method"
         title="Five steps from brief to launch"
         intro="A predictable sequence that keeps decisions clear and feedback grounded in working software."
       >
@@ -143,7 +140,6 @@ export default function ServicesPage() {
       </Section>
 
       <Section
-        eyebrow="FAQ"
         title="Common questions"
         intro="Straight answers on timelines, ownership, and how we work together."
       >

@@ -83,7 +83,6 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Pricing"
         title="Fixed-scope sprints with clear deliverables"
         intro="Pick the engagement that matches your stage, with no surprise retainers or open-ended billing."
         primaryAction={{ href: "/contact", label: "Start a project" }}
@@ -115,7 +114,7 @@ export default function PricingPage() {
                 <p className="mt-2 text-sm text-muted">{plan.audience}</p>
 
                 <div className="mt-6 border-y border-line py-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  <p className="text-xs font-semibold text-muted">
                     From
                   </p>
                   <p className="type-figure mt-1 text-white">
@@ -153,7 +152,6 @@ export default function PricingPage() {
       </Section>
 
       <Section
-        eyebrow="Scope"
         title="What changes the price"
         intro="Three things that move a project above the starting rate."
       >
@@ -172,7 +170,6 @@ export default function PricingPage() {
       <Section>
         <Card className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-[65ch]">
-            <Pill className="mb-3">Bundle</Pill>
             <h2 className="type-title text-white">
               Design, web, and mobile together
             </h2>

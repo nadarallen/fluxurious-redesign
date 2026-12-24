@@ -1,5 +1,17 @@
 export const SPRINT_WEEKS = 4;
 
+export const contact = {
+  phone: { label: "+91 8591903004", href: "tel:+918591903004" },
+  email: {
+    label: "fluxurioustech@gmail.com",
+    href: "mailto:fluxurioustech@gmail.com",
+  },
+  whatsapp: {
+    label: "WhatsApp Direct",
+    href: "https://wa.me/918591903004?text=Hi%20Fluxurious%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20new%20project.",
+  },
+} as const;
+
 export interface RoadmapStep {
   week: number;
   theme: string;

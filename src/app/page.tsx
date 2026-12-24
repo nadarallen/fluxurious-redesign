@@ -80,57 +80,41 @@ const capabilities = [
 ];
 
 const sprintSteps = roadmap.map((step) => ({
-  week: `Week ${step.week} · ${step.theme}`,
+  week: `Week ${step.week}: ${step.theme}`,
   title: step.title,
   text: step.summary,
   outputs: step.outputs,
 }));
 
-function DashboardIllustration() {
+function SprintPlanIllustration() {
   return (
     <div
       aria-hidden="true"
       className="rounded-2xl border border-line bg-panel p-5"
     >
-      <div className="flex items-center justify-between border-b border-line pb-3">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-brand-soft" />
-          <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-          <span className="h-2.5 w-2.5 rounded-full bg-line" />
-        </div>
-        <span className="type-label text-muted">Sprint 04 · Live</span>
-      </div>
-
-      <div className="mt-4 grid grid-cols-3 gap-3">
-        <div className="rounded-xl border border-line bg-ink p-3">
-          <p className="text-xs text-muted">Velocity</p>
-          <p className="mt-1 text-lg font-bold text-white">4 wks</p>
-        </div>
-        <div className="rounded-xl border border-line bg-ink p-3">
-          <p className="text-xs text-muted">Checks</p>
-          <p className="mt-1 text-lg font-bold text-brand-soft">100%</p>
-        </div>
-        <div className="rounded-xl border border-line bg-ink p-3">
-          <p className="text-xs text-muted">Demos</p>
-          <p className="mt-1 text-lg font-bold text-white">4 / 4</p>
-        </div>
-      </div>
-
-      <svg
-        viewBox="0 0 320 96"
-        className="mt-4 h-24 w-full rounded-xl border border-line bg-ink p-2"
-        fill="none"
-      >
-        <path
-          d="M12 76 L68 58 L124 62 L180 36 L236 42 L304 18"
-          stroke="#d8b4fe"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="180" cy="36" r="4" fill="#d8b4fe" />
-        <circle cx="304" cy="18" r="5" fill="#ffffff" />
-      </svg>
+      <h2 className="font-display text-lg font-semibold text-white">
+        4-week sprint plan
+      </h2>
+      <ol className="mt-4 space-y-4">
+        {roadmap.map((step) => (
+          <li key={step.week}>
+            <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-2 text-xs">
+              <span className="font-semibold text-brand-soft">
+                Week {step.week}
+              </span>
+              <span className="text-white">{step.title}</span>
+            </div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-ink">
+              <div
+                className={`h-full w-1/4 rounded-full ${
+                  step.week === 4 ? "bg-brand-soft" : "bg-brand-deep"
+                }`}
+                style={{ marginLeft: `${(step.week - 1) * 25}%` }}
+              />
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -139,7 +123,6 @@ export default function HomePage() {
   return (
     <>
       <PageHero
-        eyebrow="Digital product studio"
         title={
           <>
             Launch-ready websites and apps in{" "}
@@ -149,7 +132,7 @@ export default function HomePage() {
         intro="We design, build, and ship focused web and mobile products with weekly working demos and clean code you own from day one."
         primaryAction={{ href: "/contact", label: "Start a project" }}
         secondaryAction={{ href: "/projects", label: "See our work" }}
-        illustration={<DashboardIllustration />}
+        illustration={<SprintPlanIllustration />}
       />
 
       <Section title="Built for">
@@ -161,7 +144,6 @@ export default function HomePage() {
       </Section>
 
       <Section
-        eyebrow="Capabilities"
         title="What we build"
         intro="Three core disciplines, led by one team from first scope to production launch."
       >
@@ -177,9 +159,9 @@ export default function HomePage() {
               <div className="mt-6">
                 <Link
                   href={item.href}
-                  className="type-label inline-flex items-center gap-2 text-brand-soft transition-colors hover:text-white"
+                  className="type-label inline-flex items-center gap-2 text-brand-soft hover:text-white hover:underline underline-offset-4"
                 >
-                  {item.cta} <span aria-hidden="true">&rarr;</span>
+                  {item.cta}
                 </Link>
               </div>
             </Card>
@@ -188,7 +170,6 @@ export default function HomePage() {
       </Section>
 
       <Section
-        eyebrow="Selected work"
         title="Featured projects"
         intro="Representative builds across web, mobile, and backend systems."
       >
@@ -210,24 +191,22 @@ export default function HomePage() {
       </Section>
 
       <Section
-        eyebrow="Engineering"
         title="Under the hood"
         intro="Practical defaults that keep your product fast, accessible, and easy to maintain."
       >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {capabilities.map((cap) => (
-            <Card key={cap.title}>
-              <h3 className="type-card text-white">{cap.title}</h3>
-              <p className="mt-2 max-w-[65ch] text-sm text-muted">
+            <div key={cap.title} className="border-t border-line pt-4">
+              <dt className="font-semibold text-white">{cap.title}</dt>
+              <dd className="mt-2 max-w-[65ch] text-sm text-muted">
                 {cap.detail}
-              </p>
-            </Card>
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </Section>
 
       <Section
-        eyebrow="Process"
         title="How we deliver"
         intro="One fixed four-week rhythm with a live staging review every week."
       >
@@ -235,7 +214,6 @@ export default function HomePage() {
       </Section>
 
       <Section
-        eyebrow="Feedback"
         title="What clients say"
         intro="Sample placeholder quotes included for this assignment."
       >

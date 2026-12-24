@@ -28,12 +28,15 @@ function CheckIcon() {
   );
 }
 
-export function ProjectFilter() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [hasInteracted, setHasInteracted] = useState(false);
-  const rawCategory = searchParams.get("category");
-
+function ProjectFilterView({
+  rawCategory,
+  onSelect,
+  animate,
+}: {
+  rawCategory: string | null;
+  onSelect: (slug: string | null) => void;
+  animate: boolean;
+}) {
   const activeCategory = rawCategory
     ? categoriesInUse.find((cat) => toCategorySlug(cat) === rawCategory) ?? null
     : null;
@@ -48,12 +51,6 @@ export function ProjectFilter() {
         )
       : projects;
 
-  function selectCategory(slug: string | null) {
-    setHasInteracted(true);
-    const href = slug ? `/projects?category=${slug}` : "/projects";
-    router.replace(href, { scroll: false });
-  }
-
   return (
     <div>
       <div
@@ -64,8 +61,8 @@ export function ProjectFilter() {
         <button
           type="button"
           aria-pressed={rawCategory === null}
-          onClick={() => selectCategory(null)}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+          onClick={() => onSelect(null)}
+          className={`pressable inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${
             rawCategory === null
               ? "bg-brand-deep text-white"
               : "border border-line bg-panel text-muted hover:border-brand-soft hover:text-white"
@@ -87,8 +84,8 @@ export function ProjectFilter() {
               key={category}
               type="button"
               aria-pressed={isSelected}
-              onClick={() => selectCategory(slug)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+              onClick={() => onSelect(slug)}
+              className={`pressable inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${
                 isSelected
                   ? "bg-brand-deep text-white"
                   : "border border-line bg-panel text-muted hover:border-brand-soft hover:text-white"
@@ -117,7 +114,7 @@ export function ProjectFilter() {
             return (
               <div
                 key={project.slug}
-                className={`${hasInteracted ? "project-card-enter " : ""}flex ${
+                className={`${animate ? "project-card-enter " : ""}flex ${
                   isFeatured ? "md:col-span-2" : ""
                 } ${isLastUnfiltered ? "md:col-span-2 xl:col-span-1" : ""}`}
               >
@@ -158,13 +155,44 @@ export function ProjectFilter() {
           </p>
           <button
             type="button"
-            onClick={() => selectCategory(null)}
-            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-deep px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+            onClick={() => onSelect(null)}
+            className="pressable mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
           >
             Show all projects
           </button>
         </div>
       )}
     </div>
+  );
+}
+
+export function ProjectFilter() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const rawCategory = searchParams.get("category");
+
+  function selectCategory(slug: string | null) {
+    setHasInteracted(true);
+    const href = slug ? `/projects?category=${slug}` : "/projects";
+    router.replace(href, { scroll: false });
+  }
+
+  return (
+    <ProjectFilterView
+      rawCategory={rawCategory}
+      onSelect={selectCategory}
+      animate={hasInteracted}
+    />
+  );
+}
+
+export function ProjectFilterFallback() {
+  return (
+    <ProjectFilterView
+      rawCategory={null}
+      onSelect={() => {}}
+      animate={false}
+    />
   );
 }
