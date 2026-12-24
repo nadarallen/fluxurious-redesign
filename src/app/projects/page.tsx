@@ -32,7 +32,12 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
-        title="Projects built in four-week sprints"
+        title={
+          <>
+            Projects built in{" "}
+            <span className="whitespace-nowrap">4-week</span> sprints
+          </>
+        }
         intro="Each case study shows the problem we started with, what we shipped, and how the four weeks unfolded."
         primaryAction={{ href: "/contact", label: "Start a project" }}
         secondaryAction={{ href: "/about#how-we-work", label: "How we work" }}

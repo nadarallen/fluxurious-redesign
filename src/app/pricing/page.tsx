@@ -118,7 +118,7 @@ export default function PricingPage() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                     From
                   </p>
-                  <p className="type-figure mt-1 whitespace-nowrap text-white">
+                  <p className="type-figure mt-1 text-white">
                     {plan.price.replace("From ", "")}
                   </p>
                   <p className="type-label mt-1 text-brand-soft">

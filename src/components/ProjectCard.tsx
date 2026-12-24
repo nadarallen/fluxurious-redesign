@@ -14,17 +14,18 @@ export function ProjectCard({
   featured?: boolean;
 }) {
   const Heading = headingLevel;
+  const textSize = featured ? "text-sm lg:text-base" : "text-sm";
 
   return (
     <article
-      className={`group relative flex h-full w-full flex-col rounded-2xl border border-line bg-panel p-6 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-brand-soft focus-within:border-brand-soft ${
+      className={`group relative flex h-full w-full min-w-0 flex-col rounded-2xl border border-line bg-panel p-6 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-brand-soft focus-within:border-brand-soft ${
         featured ? "lg:grid lg:grid-cols-2 lg:gap-8" : ""
       }`}
     >
       <div>
         <ProjectVisual project={project} />
         {featured && (
-          <div className="mt-6 hidden text-sm lg:block">
+          <div className="mt-6 hidden lg:block">
             <p className="font-semibold text-white">What we built</p>
             <ul className="mt-2 space-y-1.5 text-muted">
               {project.built.map((item) => (
@@ -47,7 +48,9 @@ export function ProjectCard({
           ))}
         </div>
 
-        <Heading className="type-card mt-4 text-white">
+        <Heading
+          className={`type-card mt-4 text-white ${featured ? "lg:text-2xl" : ""}`}
+        >
           <Link
             href={`/projects/${project.slug}`}
             className="after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand-soft focus-visible:after:outline-offset-2"
@@ -56,9 +59,13 @@ export function ProjectCard({
           </Link>
         </Heading>
 
-        <p className="mt-2 max-w-[65ch] text-sm text-muted">{project.summary}</p>
+        <p className={`mt-2 max-w-[65ch] text-muted ${textSize}`}>
+          {project.summary}
+        </p>
 
-        <dl className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
+        <dl
+          className={`mt-5 space-y-2 border-t border-line pt-4 ${textSize}`}
+        >
           <div>
             <dt className="inline font-semibold text-white">Problem: </dt>
             <dd className="inline text-muted">{project.problem}</dd>

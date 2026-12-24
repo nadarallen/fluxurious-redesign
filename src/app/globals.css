@@ -29,6 +29,12 @@
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  /* Lets columns shrink so 200% text wraps instead of widening the page. */
+  :where(.grid) > * {
+    min-width: 0;
   }
 
   h1,

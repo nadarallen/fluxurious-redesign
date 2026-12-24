@@ -123,7 +123,7 @@ export function PageHero({
   compactBottom = false,
 }: {
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   intro: string;
   primaryAction: { href: string; label: string };
   secondaryAction: { href: string; label: string };
@@ -132,7 +132,7 @@ export function PageHero({
 }) {
   return (
     <section
-      className={`glow pt-14 ${compactBottom ? "pb-6" : "pb-10 md:pb-14"}`}
+      className={`glow pt-14 ${compactBottom ? "pb-10" : "pb-10 md:pb-14"}`}
     >
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-7">

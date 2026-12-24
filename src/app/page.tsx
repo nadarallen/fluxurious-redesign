@@ -140,7 +140,12 @@ export default function HomePage() {
     <>
       <PageHero
         eyebrow="Digital product studio"
-        title="Launch-ready websites and apps in 4-week sprints"
+        title={
+          <>
+            Launch-ready websites and apps in{" "}
+            <span className="whitespace-nowrap">4-week</span> sprints
+          </>
+        }
         intro="We design, build, and ship focused web and mobile products with weekly working demos and clean code you own from day one."
         primaryAction={{ href: "/contact", label: "Start a project" }}
         secondaryAction={{ href: "/projects", label: "See our work" }}
